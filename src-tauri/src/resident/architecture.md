@@ -1446,12 +1446,16 @@ virtual, RAID and bridged devices remain unavailable. Queries are bounded, run o
 the disk-sensor worker and do not block capacity, CPU/network sampling or the UI. Logs record source or failure transitions
 with the volume name and native stage/code, avoiding per-sample repetition.
 
-The network catalogue exposes connected physical Wi-Fi/Ethernet links, ordered
-by default-route preference and stable name/identity. It does not filter by
-instantaneous traffic. Saved manual identities remain visible across disconnects
-and may still refer to a VPN. Counters retain the full native interface set;
-automatic selection continues to avoid virtual double counting. On macOS,
-carrier flags additionally require a non-loopback, non-link-local assigned IP,
+The network catalogue exposes connected physical Wi-Fi/Ethernet links and connected
+routed virtual links, ordered by default-route preference and stable name/identity.
+It does not filter by instantaneous traffic. Saved manual identities remain visible
+across disconnects and may still refer to a VPN. Counters retain the full native
+interface set; automatic selection prefers physical links to avoid virtual double
+counting and falls back to a routed virtual link only when no physical link is
+connected. On Windows, routed virtual adapters whose NDIS miniport omits one byte
+counter direction in `GetIfTable2` (such as TAP-Windows Adapter V9 reporting zero
+`InOctets`) backfill the missing direction from IPv4/IPv6 subinterface counters. On
+macOS, carrier flags additionally require a non-loopback, non-link-local assigned IP,
 so unused Thunderbolt and Ethernet ports do not masquerade as usable links.
 
 ## Windows WebView process recovery
