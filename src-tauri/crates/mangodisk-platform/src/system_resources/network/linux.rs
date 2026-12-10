@@ -22,7 +22,7 @@ impl Reader {
             let physical = matches!(kind, InterfaceKind::Ethernet | InterfaceKind::Wifi);
             let connected = read_trimmed(root.join("operstate"))
                 .is_some_and(|state| matches!(state.as_str(), "up" | "unknown"));
-            let counters = if connected && physical {
+            let counters = if connected {
                 read_counter(root.join("statistics/rx_bytes"))
                     .zip(read_counter(root.join("statistics/tx_bytes")))
                     .map(|(received, transmitted)| NetworkCounters {

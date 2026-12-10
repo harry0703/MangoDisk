@@ -1519,7 +1519,8 @@ fn native_network_fallback_reports_measured_counters_without_a_matching_preferen
         let snapshot = cache.snapshot(time + 1);
         if let Some(rate) = snapshot.network.value {
             assert_eq!(snapshot.network.status, MetricStatus::Ready);
-            assert!(rate.interface.connected && rate.interface.physical);
+            assert!(rate.interface.connected);
+            assert!(rate.interface.physical || rate.interface.default_route_metric.is_some());
             assert_ne!(rate.selection_reason, super::NetworkSelectionReason::Manual);
             let counters = rows
                 .iter()
@@ -1544,8 +1545,7 @@ fn native_network_fallback_reports_measured_counters_without_a_matching_preferen
             }
         }
         let baseline = rows.iter().find(|row| {
-            row.interface.physical
-                && row.interface.connected
+            row.interface.connected
                 && Some(row.interface.id.as_str()) == cache.selected_interface.as_deref()
         });
         previous = baseline.and_then(|row| {
@@ -1570,5 +1570,5 @@ fn native_network_fallback_reports_measured_counters_without_a_matching_preferen
             .status,
         MetricStatus::Ready
     );
-    eprintln!("native_network_fallback verified=true samples=3 source=physical preference=missing");
+    eprintln!("native_network_fallback verified=true samples=3 preference=missing");
 }
