@@ -266,6 +266,7 @@ it.each([
   ['fr-FR', '1 fichier', '2 fichiers'],
   ['de-DE', '1 Datei', '2 Dateien'],
   ['es-ES', '1 archivo', '2 archivos'],
+  ['it-IT', '1 file', '2 file'],
 ] as const)('uses the numeric source count for %s plural selection', async (locale, singular, plural) => {
   const previousLocale = i18n.global.locale.value;
   i18n.global.locale.value = locale;

@@ -288,8 +288,8 @@ mod tests {
             DisplayId, FrequencyDisplayState, FrequencyPresentation,
         };
         for locale in [
-            "en-US", "zh-CN", "zh-TW", "ja-JP", "ko-KR", "de-DE", "es-ES", "fr-FR", "pt-BR",
-            "ru-RU", "tr-TR",
+            "en-US", "zh-CN", "zh-TW", "ja-JP", "ko-KR", "de-DE", "es-ES", "fr-FR", "it-IT",
+            "pt-BR", "ru-RU", "tr-TR",
         ] {
             let label = super::super::labels::Labels::for_locale(locale)
                 .text("frequencyIdle")

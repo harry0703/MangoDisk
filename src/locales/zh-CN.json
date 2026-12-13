@@ -2579,7 +2579,8 @@
       "ptBR": "Português (Brasil)",
       "frFR": "Français (France)",
       "deDE": "Deutsch (Deutschland)",
-      "esES": "Español (España)"
+      "esES": "Español (España)",
+      "itIT": "Italiano (Italia)"
     },
     "colorThemeTitle": "主题颜色",
     "colorThemeDescription": "选择界面配色，亮暗模式独立设置",
