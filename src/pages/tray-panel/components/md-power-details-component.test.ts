@@ -10,6 +10,7 @@ import ko from '@/locales/ko-KR.json';
 import de from '@/locales/de-DE.json';
 import fr from '@/locales/fr-FR.json';
 import es from '@/locales/es-ES.json';
+import itIT from '@/locales/it-IT.json';
 import pt from '@/locales/pt-BR.json';
 import ru from '@/locales/ru-RU.json';
 import tr from '@/locales/tr-TR.json';
@@ -59,6 +60,7 @@ describe.each([
   ['de-DE', de],
   ['fr-FR', fr],
   ['es-ES', es],
+  ['it-IT', itIT],
   ['pt-BR', pt],
   ['ru-RU', ru],
   ['tr-TR', tr],

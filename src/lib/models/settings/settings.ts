@@ -12,6 +12,7 @@ export const LANGUAGE_IDS = {
   frFR: 'fr-FR',
   deDE: 'de-DE',
   esES: 'es-ES',
+  itIT: 'it-IT',
 } as const;
 
 export type LanguageId = (typeof LANGUAGE_IDS)[keyof typeof LANGUAGE_IDS];
@@ -80,6 +81,12 @@ export const LANGUAGE_OPTIONS = [
     id: LANGUAGE_IDS.esES,
     labelKey: 'settings.languageNames.esES',
     browserLanguagePrefixes: ['es'],
+    websitePath: '',
+  },
+  {
+    id: LANGUAGE_IDS.itIT,
+    labelKey: 'settings.languageNames.itIT',
+    browserLanguagePrefixes: ['it'],
     websitePath: '',
   },
   {
