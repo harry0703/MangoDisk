@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>app.mangodisk.desktop</id>
+  <name>MangoDisk</name>
+  <summary>Disk cleanup and storage analysis</summary>
+  <developer id="app.mangodisk">
+    <name>harry0703</name>
+  </developer>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-only</project_license>
+  <launchable type="desktop-id">app.mangodisk.desktop.desktop</launchable>
+  <url type="homepage">https://mangodisk.app</url>
+  <url type="bugtracker">https://github.com/harry0703/MangoDisk/issues</url>
+  <url type="vcs-browser">https://github.com/harry0703/MangoDisk</url>
+  <description>
+    <p>
+      MangoDisk is an open-source tool for safe disk analysis and cleanup. It shows where your storage goes and lets you review what will change before anything is removed.
+    </p>
+    <ul>
+      <li>Deep cleanup: find caches, build artifacts, and local AI models left by apps and developer tools</li>
+      <li>Large files: find the files taking up the most space without digging through folders</li>
+      <li>Duplicate files: compare file contents to find exact duplicates, even when filenames differ</li>
+      <li>Disk space analysis: explore a treemap or sunburst chart and compare scans to see what grew or shrank</li>
+    </ul>
+    <p>
+      Scans are read-only by default. Before cleanup, file deletion, or system changes, MangoDisk shows what will change and asks for confirmation. Results are saved to Operation History.
+    </p>
+    <p>
+      In the Flatpak version, features that manage the host system, such as system maintenance, startup items, and application uninstallation, may be limited by the sandbox.
+    </p>
+  </description>
+  <screenshots>
+    <screenshot type="default">
+      <image type="source">https://assets.mangodisk.app/images/screenshots/en/light-00-overview.jpg?ver=3.0.0</image>
+      <caption>Overview dashboard</caption>
+    </screenshot>
+    <screenshot>
+      <image type="source">https://assets.mangodisk.app/images/screenshots/en/light-09-privacy-cleanup.jpg?ver=3.0.0</image>
+      <caption>Privacy cleanup</caption>
+    </screenshot>
+  </screenshots>
+  <categories>
+    <category>System</category>
+    <category>Filesystem</category>
+  </categories>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="3.0.1" date="2026-12-13">
+      <url type="details">https://github.com/harry0703/MangoDisk/releases/tag/v3.0.1</url>
+    </release>
+  </releases>
+</component>

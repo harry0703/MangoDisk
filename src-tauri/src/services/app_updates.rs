@@ -202,9 +202,22 @@ impl AppUpdates {
     }
 }
 
+/// The Flatpak bundle is built from the DEB, so the updater would try to run the
+/// host package manager inside a sandbox that cannot reach it. Flatpak updates
+/// are delivered through the Flatpak installation instead.
+fn managed_by_flatpak() -> bool {
+    // Flatpak mounts this file into every sandbox it creates; unlike FLATPAK_ID,
+    // it cannot be inherited by an unrelated process through the environment.
+    cfg!(target_os = "linux") && std::path::Path::new("/.flatpak-info").exists()
+}
+
 async fn discover(
     app: &tauri::AppHandle,
 ) -> tauri_plugin_updater::Result<Option<tauri_plugin_updater::Update>> {
+    if managed_by_flatpak() {
+        log::info!("app_update_discovery_skipped reason=flatpak_managed");
+        return Ok(None);
+    }
     let metadata = super::client_request_metadata::collect(app);
     discover_with(app.updater_builder(), &metadata).await
 }

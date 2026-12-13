@@ -11,6 +11,11 @@
 /output/
 *.tsbuildinfo
 
+# Flatpak build inputs and state
+/flatpak/*.deb
+/.flatpak-builder/
+/flatpak-build/
+
 # Local browser automation state
 /.playwright-cli/
 /.playwright-mcp/

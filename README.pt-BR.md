@@ -330,7 +330,7 @@ winget install --id MangoDisk.MangoDisk --exact --source winget
 
 **Recomendado** — Ubuntu 22.04 LTS ou posterior, em x64 ou ARM64.
 
-O MangoDisk está disponível como pacote `.deb` e AppImage. A compatibilidade com outras distribuições depende das bibliotecas do sistema e do ambiente gráfico.
+O MangoDisk está disponível como pacote `.deb`, AppImage e pacote Flatpak. A compatibilidade com outras distribuições depende das bibliotecas do sistema e do ambiente gráfico.
 
 **Pelo Homebrew** — use uma versão recente do Homebrew em um sistema com ambiente gráfico.
 
@@ -347,6 +347,7 @@ curl -fsSL https://get.mangodisk.app/linux | bash
 **Instalação manual** — escolha o pacote da sua arquitetura na [página oficial de downloads](https://mangodisk.app/download).
 
 - **Debian e Ubuntu** — instale o pacote `.deb` correspondente à sua arquitetura.
+- **Flatpak** — baixe o pacote `.flatpak` da sua arquitetura em [GitHub Releases](https://github.com/harry0703/MangoDisk/releases/latest) e execute `flatpak install --user ./MangoDisk-<version>-linux-x64.flatpak`. O sandbox pode limitar a manutenção do sistema, os itens de inicialização e a desinstalação de aplicativos; para atualizar, instale o pacote mais recente por cima. Consulte [flatpak/README.md](flatpak/README.md).
 - **Outras distribuições** — experimente o AppImage. Dê permissão de execução ao arquivo e abra-o.
 
 ## Linha de comando (CLI)

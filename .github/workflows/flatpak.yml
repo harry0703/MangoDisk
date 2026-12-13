@@ -1,0 +1,149 @@
+name: Flatpak
+
+on:
+  # A Flatpak bundle accompanies every published release.
+  release:
+    types: [published]
+  # Rebuild and re-attach the bundles for an existing release, for example after
+  # a manifest fix.
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to package, for example v3.0.1
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+env:
+  RELEASE_TAG: ${{ github.event.release.tag_name || inputs.tag }}
+
+jobs:
+  # The Flatpak repackages the release DEB so it ships the exact binary that was
+  # tested and published. The download runs outside the build container because
+  # the container image does not guarantee the GitHub CLI.
+  fetch-deb:
+    name: Fetch release DEB packages
+    runs-on: ubuntu-24.04
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - name: Resolve version
+        id: version
+        run: |
+          # The tag comes from user input, so reject anything that could not be
+          # a release version before it reaches a file name.
+          if [[ ! "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.]+)?$ ]]; then
+            echo "Unsupported release tag: $RELEASE_TAG" >&2
+            exit 1
+          fi
+          echo "version=${RELEASE_TAG#v}" >> "$GITHUB_OUTPUT"
+
+      # Release assets can be attached after the release is published, so retry
+      # briefly instead of failing on the first missing file.
+      - name: Download DEB assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          for attempt in 1 2 3 4 5 6 7 8 9 10; do
+            if gh release download "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" \
+              --dir debs --clobber \
+              --pattern "MangoDisk-$VERSION-linux-x64.deb" \
+              --pattern "MangoDisk-$VERSION-linux-arm64.deb" \
+              && [[ -f "debs/MangoDisk-$VERSION-linux-x64.deb" && -f "debs/MangoDisk-$VERSION-linux-arm64.deb" ]]; then
+              exit 0
+            fi
+            echo "DEB assets are not available yet (attempt $attempt of 10)" >&2
+            sleep 30
+          done
+          echo "Release $RELEASE_TAG does not provide both Linux DEB assets" >&2
+          exit 1
+
+      - name: Retain DEB packages for the build jobs
+        uses: actions/upload-artifact@v4
+        with:
+          name: mangodisk-deb
+          path: debs/*.deb
+          retention-days: 1
+          compression-level: 0
+
+  bundle:
+    name: Flatpak ${{ matrix.arch }}
+    needs: fetch-deb
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x86_64
+            asset-arch: x64
+            runner: ubuntu-24.04
+          - arch: aarch64
+            asset-arch: arm64
+            # Native ARM runners avoid emulating the whole Flatpak build.
+            runner: ubuntu-24.04-arm
+    runs-on: ${{ matrix.runner }}
+    container:
+      # Keep the image on the same GNOME release as runtime-version in the manifest.
+      image: ghcr.io/flathub-infra/flatpak-github-actions:gnome-51
+      # flatpak-builder needs to create sandboxes inside the container.
+      options: --privileged
+    env:
+      VERSION: ${{ needs.fetch-deb.outputs.version }}
+    steps:
+      # Build the manifest and metainfo that belong to the release, not the
+      # default branch, which may already describe a later version.
+      - name: Check out release
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ env.RELEASE_TAG }}
+
+      - name: Download DEB packages
+        uses: actions/download-artifact@v4
+        with:
+          name: mangodisk-deb
+          path: debs
+
+      - name: Stage DEB for this architecture
+        run: cp "debs/MangoDisk-$VERSION-linux-${{ matrix.asset-arch }}.deb" flatpak/mangodisk.deb
+
+      # The release entry in the metainfo is maintained with the release version.
+      # A mismatch does not break the bundle, so surface it without failing.
+      - name: Check metainfo release entry
+        run: |
+          if ! grep -q "<release version=\"$VERSION\"" flatpak/app.mangodisk.desktop.metainfo.xml; then
+            echo "::warning file=flatpak/app.mangodisk.desktop.metainfo.xml::No release entry for $VERSION"
+          fi
+
+      - name: Build Flatpak bundle
+        uses: flatpak/flatpak-github-actions/flatpak-builder@v6
+        with:
+          bundle: MangoDisk-${{ env.VERSION }}-linux-${{ matrix.asset-arch }}.flatpak
+          manifest-path: flatpak/app.mangodisk.desktop.yml
+          arch: ${{ matrix.arch }}
+          # The only changing input is the DEB, which the cache key does not
+          # cover, so a stale cache could hide a new binary.
+          cache: false
+          upload-artifact: true
+          artifact-name: flatpak-${{ matrix.asset-arch }}
+
+  publish:
+    name: Attach bundles to release
+    needs: bundle
+    runs-on: ubuntu-24.04
+    permissions:
+      # Uploading release assets is the only write this workflow needs.
+      contents: write
+    steps:
+      - name: Download Flatpak bundles
+        uses: actions/download-artifact@v4
+        with:
+          pattern: flatpak-*
+          merge-multiple: true
+          path: bundles
+
+      - name: Upload bundles to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$RELEASE_TAG" bundles/*.flatpak --repo "$GITHUB_REPOSITORY" --clobber

@@ -330,7 +330,7 @@ winget install --id MangoDisk.MangoDisk --exact --source winget
 
 **推荐系统：** Ubuntu 22.04 LTS 或更高版本，支持 x64 和 ARM64。
 
-提供 `.deb` 和 AppImage 安装包；其他发行版能否正常运行，取决于系统库和桌面环境。
+提供 `.deb`、AppImage 和 Flatpak 安装包；其他发行版能否正常运行，取决于系统库和桌面环境。
 
 **Homebrew 安装：** 需要较新版本的 Homebrew 和桌面环境。
 
@@ -347,6 +347,7 @@ curl -fsSL https://get.mangodisk.app/linux | bash
 **手动安装：** 从 [官网下载页](https://mangodisk.app/zh/download) 选择对应架构的安装包。
 
 - **Debian/Ubuntu**：安装对应架构的 `.deb` 包。
+- **Flatpak**：从 [GitHub Releases](https://github.com/harry0703/MangoDisk/releases/latest) 下载对应架构的 `.flatpak` 安装包，然后运行 `flatpak install --user ./MangoDisk-<version>-linux-x64.flatpak`。沙盒可能会限制系统维护、启动项和应用卸载功能；更新时请重新安装新版安装包。详见 [flatpak/README.md](flatpak/README.md)。
 - **其他发行版**：可尝试 AppImage，添加执行权限后直接运行。
 
 ## 命令行版（CLI）

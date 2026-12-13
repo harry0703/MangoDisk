@@ -19,3 +19,10 @@ Both checks run through the build script.
 Validate the resulting AppImage on Ubuntu 22.04 and a newer Mesa/Wayland system.
 Confirm the interface renders, WebKit processes remain alive, and HTTPS works.
 Building and checking ELF dependencies alone does not verify those runtime paths.
+
+## Flatpak
+
+The release workflow `.github/workflows/flatpak.yml` repackages the published DEB
+into a Flatpak bundle for each architecture and attaches it to the release. It
+does not rebuild MangoDisk, so the DEB built here is the only binary input.
+`flatpak/README.md` describes the manifest, the local build, and the sandbox limits.

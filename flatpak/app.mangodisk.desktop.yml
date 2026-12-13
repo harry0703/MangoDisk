@@ -1,0 +1,54 @@
+app-id: app.mangodisk.desktop
+runtime: org.gnome.Platform
+runtime-version: '51'
+sdk: org.gnome.Sdk
+command: MangoDisk
+
+finish-args:
+  - --share=ipc
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  # Update discovery, feedback, and AI model size lookups use the network.
+  - --share=network
+  # A disk analyzer and cleaner is useless without access to the user's files.
+  - --filesystem=host
+  # The tray icon is published through the StatusNotifierItem protocol.
+  - --talk-name=org.kde.StatusNotifierWatcher
+  - --talk-name=org.freedesktop.Notifications
+
+modules:
+  # Tauri dlopens libayatana-appindicator3 for the tray icon, and the GNOME
+  # runtime does not ship it. The recipe is vendored from flathub/shared-modules.
+  - shared-modules/libayatana-appindicator/libayatana-appindicator-gtk3.json
+
+  # The release DEB is repackaged instead of rebuilt so the Flatpak ships the
+  # exact binary that was tested and published for the same release. Place the
+  # DEB for the target architecture at flatpak/mangodisk.deb before building.
+  - name: mangodisk
+    buildsystem: simple
+    # The release binary keeps its symbols; strip it to keep the bundle small.
+    build-options:
+      strip: true
+    build-commands:
+      - ar x mangodisk.deb
+      - tar -xf data.tar.*
+      - install -Dm755 usr/bin/MangoDisk /app/bin/MangoDisk
+      # The DEB desktop entry has no categories and refers to the DEB icon name.
+      - >-
+        sed -e 's|^Categories=.*|Categories=System;Filesystem;|'
+        -e 's|^Icon=.*|Icon=app.mangodisk.desktop|'
+        usr/share/applications/MangoDisk.desktop
+        > app.mangodisk.desktop.desktop
+      - install -Dm644 app.mangodisk.desktop.desktop /app/share/applications/app.mangodisk.desktop.desktop
+      # Tauri names its 128x128@2x icon 256x256@2, a directory the icon theme
+      # specification does not know; the image itself is 256x256 pixels.
+      - install -Dm644 usr/share/icons/hicolor/32x32/apps/MangoDisk.png /app/share/icons/hicolor/32x32/apps/app.mangodisk.desktop.png
+      - install -Dm644 usr/share/icons/hicolor/128x128/apps/MangoDisk.png /app/share/icons/hicolor/128x128/apps/app.mangodisk.desktop.png
+      - install -Dm644 usr/share/icons/hicolor/256x256@2/apps/MangoDisk.png /app/share/icons/hicolor/256x256/apps/app.mangodisk.desktop.png
+      - install -Dm644 app.mangodisk.desktop.metainfo.xml /app/share/metainfo/app.mangodisk.desktop.metainfo.xml
+    sources:
+      - type: file
+        path: mangodisk.deb
+      - type: file
+        path: app.mangodisk.desktop.metainfo.xml
