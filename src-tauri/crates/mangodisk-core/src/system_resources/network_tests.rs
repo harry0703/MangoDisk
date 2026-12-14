@@ -182,14 +182,14 @@ fn selector_hides_internal_and_inactive_links_but_keeps_saved_identity() {
             .iter()
             .map(|row| row.id.as_str())
             .collect::<Vec<_>>(),
-        ["lan", "wifi"]
+        ["vpn", "lan", "wifi"]
     );
     assert_eq!(
         catalogue(&rows, Some("inactive")).last().unwrap().id,
         "inactive"
     );
     assert_eq!(catalogue(&rows, Some("vpn")).first().unwrap().id, "vpn");
-    assert_eq!(catalogue(&rows, Some("missing")).len(), 2);
+    assert_eq!(catalogue(&rows, Some("missing")).len(), 3);
     assert_eq!(
         select(&rows, Some("vpn"), None).0.unwrap().interface.id,
         "vpn"
@@ -220,6 +220,20 @@ fn automatic_selection_avoids_virtual_double_counting_and_is_stable() {
         select(&fallback, None, None).1,
         NetworkSelectionReason::PhysicalFallback
     );
+}
+
+#[test]
+fn virtual_default_route_is_used_only_when_no_physical_link_is_connected() {
+    let mut lan = interface("lan", true, Some(10));
+    lan.interface.connected = false;
+    let vpn = interface("vpn", false, Some(20));
+    let other = interface("other", false, None);
+    let rows = [lan, vpn, other];
+    let (selected, reason) = select(&rows, None, None);
+    assert_eq!(selected.unwrap().interface.id, "vpn");
+    assert_eq!(reason, NetworkSelectionReason::DefaultRoute);
+    assert_eq!(catalogue(&rows, None).len(), 1);
+    assert!(select(&rows[2..], None, None).0.is_none());
 }
 
 #[test]
@@ -430,10 +444,20 @@ fn explicit_preferences_take_effect_immediately_and_keep_virtual_manual_support(
         Some("lan")
     );
     let only_virtual = [interface("vpn", false, Some(0))];
-    assert_eq!(sequence.sample(&only_virtual, None, 400), None);
+    assert_eq!(sequence.sample(&only_virtual, Some("missing"), 400), None);
     assert_eq!(
-        sequence.sample(&only_virtual, Some("vpn"), 500).as_deref(),
+        sequence
+            .sample(&only_virtual, Some("missing"), 1400)
+            .as_deref(),
         Some("vpn")
+    );
+    let only_unrouted = [interface("tap", false, None)];
+    assert_eq!(sequence.sample(&only_unrouted, None, 1500), None);
+    assert_eq!(
+        sequence
+            .sample(&only_unrouted, Some("tap"), 1600)
+            .as_deref(),
+        Some("tap")
     );
 }
 

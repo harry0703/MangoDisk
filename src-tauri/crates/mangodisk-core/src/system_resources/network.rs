@@ -5,19 +5,20 @@ use mangodisk_platform::system_resources::network::{
 use serde::Serialize;
 use std::sync::Arc;
 
-/// Only usable physical links belong in the ordinary selector. Keep a saved
-/// manual identity visible even when disconnected or backed by a VPN.
+/// Show usable physical links and routed virtual links, while retaining a saved
+/// manual identity even when disconnected.
 pub fn catalogue(interfaces: &[InterfaceSample], manual: Option<&str>) -> Vec<NetworkInterface> {
     let mut rows = interfaces
         .iter()
         .filter(|sample| {
             let interface = &sample.interface;
             manual == Some(interface.id.as_str())
-                || (interface.physical
-                    && interface.connected
-                    && matches!(interface.kind,
-                mangodisk_platform::system_resources::network::InterfaceKind::Wifi
-                | mangodisk_platform::system_resources::network::InterfaceKind::Ethernet))
+                || (interface.connected
+                    && ((interface.physical
+                        && matches!(interface.kind,
+                            mangodisk_platform::system_resources::network::InterfaceKind::Wifi
+                            | mangodisk_platform::system_resources::network::InterfaceKind::Ethernet))
+                        || (!interface.physical && interface.default_route_metric.is_some())))
         })
         .map(|sample| sample.interface.clone())
         .collect::<Vec<_>>();
@@ -87,12 +88,22 @@ fn select<'a>(
     let chosen = previous
         .and_then(|id| candidates().find(|sample| sample.interface.id == id))
         .or_else(|| candidates().min_by_key(|sample| &sample.interface.id));
-    let reason = if chosen.is_some() {
-        NetworkSelectionReason::PhysicalFallback
+    if let Some(chosen) = chosen {
+        return (Some(chosen), NetworkSelectionReason::PhysicalFallback);
+    }
+    // A routed virtual interface may be the only connected link, such as a
+    // tethered TAP adapter. Never add it to a physical counter.
+    let routed = interfaces
+        .iter()
+        .filter(|sample| {
+            sample.interface.connected && sample.interface.default_route_metric.is_some()
+        })
+        .min_by_key(|sample| (sample.interface.default_route_metric, &sample.interface.id));
+    if routed.is_some() {
+        (routed, NetworkSelectionReason::DefaultRoute)
     } else {
-        NetworkSelectionReason::Disconnected
-    };
-    (chosen, reason)
+        (None, NetworkSelectionReason::Disconnected)
+    }
 }
 
 /// Debounce background source changes without modifying the persisted preference.
@@ -154,7 +165,8 @@ impl NetworkSelection {
                 interfaces.iter().find(|sample| {
                     sample.interface.id == pending.id
                         && sample.interface.connected
-                        && sample.interface.physical
+                        && (sample.interface.physical
+                            || sample.interface.default_route_metric.is_some())
                 })
             })
             .unwrap_or(candidate);
