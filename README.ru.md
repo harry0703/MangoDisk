@@ -2,10 +2,10 @@
   <img src="public/mangodisk.svg" width="40" alt="Значок приложения MangoDisk"> MangoDisk
 </h1>
 
-<p align="center">Очистка диска и анализ дискового пространства для <b>macOS</b>, <b>Windows</b> и <b>Linux</b></p>
+<p align="center">Приложение с открытым исходным кодом для очистки диска и анализа дискового пространства в <b>macOS</b>, <b>Windows</b> и <b>Linux</b></p>
 
 <p align="center">
-  <a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · Русский
+  <a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · Русский · <a href="README.pt-BR.md">Português (Brasil)</a>
 </p>
 
 <p align="center">
@@ -20,18 +20,26 @@
 <p align="center">
   <a href="https://mangodisk.app/">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://assets.mangodisk.app/images/screenshots/en/dark-00-overview.jpg?ver=2.1.1">
-      <source media="(prefers-color-scheme: light)" srcset="https://assets.mangodisk.app/images/screenshots/en/light-00-overview.jpg?ver=2.1.1">
-      <img src="https://assets.mangodisk.app/images/screenshots/en/light-00-overview.jpg?ver=2.1.1" width="1200" alt="Обзорная панель MangoDisk">
+      <source media="(prefers-color-scheme: dark)" srcset="https://assets.mangodisk.app/images/screenshots/ru/dark-00-overview.jpg">
+      <source media="(prefers-color-scheme: light)" srcset="https://assets.mangodisk.app/images/screenshots/ru/light-00-overview.jpg">
+      <img src="https://assets.mangodisk.app/images/screenshots/ru/light-00-overview.jpg" width="1200" alt="Обзорная панель MangoDisk">
     </picture>
   </a>
 </p>
 
+<p align="center">
+  <a href="https://mangodisk.app/download">
+    <img src="https://img.shields.io/badge/Скачать%20MangoDisk-238636?style=for-the-badge" alt="Скачать MangoDisk">
+  </a>
+  <br>
+  <a href="https://github.com/harry0703/MangoDisk/releases/latest">Релизы на GitHub</a> · <a href="#загрузка-и-установка">Инструкция по установке</a>
+</p>
+
 ## Возможности MangoDisk
 
-> **Хранилище**
+### Хранилище
 
-### 1. Глубокая очистка
+#### 1. Глубокая очистка
 
 Приложения, инструменты разработки и программы для работы с ИИ оставляют кэши, файлы сборки и локальные модели. MangoDisk собирает их в одном списке, избавляя от поисков по скрытым папкам.
 
@@ -40,92 +48,78 @@
 - **Данные браузеров**. Очистка кэшей и временных данных Chrome, Edge, Firefox, Brave, Arc, Opera и других браузеров.
 - **Инструменты разработки и Xcode**. Очистка кэшей менеджеров пакетов, IDE и компиляторов, а также данных разработки Xcode.
 - **Кэши контейнеров**. Очистка неиспользуемых кэшей сборки и других данных, которые Docker и похожие инструменты могут создать заново.
-- **Файлы сборки проектов**. Очистка зависимостей, кэшей и папок сборки, которые можно заново установить или сгенерировать в проектах Node.js, Rust, Gradle, Swift, Python, .NET, Godot и CMake.
+- **Файлы сборки проектов**. Очистка зависимостей, кэшей и папок сборки, которые можно заново установить или сгенерировать в проектах на Node.js, Rust, Gradle, Swift, Python, .NET, Godot, CMake и других технологиях.
 - **Инструменты ИИ**. Очистка кэшей, старых журналов и временных файлов загрузки ChatGPT, Codex, Claude и других приложений.
 - **Модели ИИ**. Можно проверить, сколько места занимают локальные модели Ollama, LM Studio, Hugging Face и ComfyUI, и вручную выбрать ненужные. Если удалённая модель снова понадобится, её нужно будет скачать заново.
 - **Оптимизация приложений**. Уменьшение размера поддерживаемых приложений с сохранением их работоспособности.
 
-Можно выбрать рекомендованные позиции или проверить каждую вручную. Примерный объём освобождаемого места виден до начала очистки.
+Можно выбрать рекомендованные пункты или проверить каждый вручную. Ещё до начала очистки видно, сколько места можно освободить.
 
-### 2. Очистка крупных файлов
+#### 2. Очистка больших файлов
 
 Найдите самые объёмные файлы — например, старые установщики, видео и архивы — без ручного обхода папок.
 
-### 3. Очистка дубликатов
+#### 3. Очистка дубликатов
 
 MangoDisk сравнивает файлы по содержимому и находит точные копии независимо от имени файла. При автоматическом выборе в каждой группе остаётся хотя бы одна копия.
 
-### 4. Анализ дискового пространства
+#### 4. Анализ дискового пространства
 
-#### Распределение места
+##### Распределение места
 
-Посмотрите, чем занят диск, на **древовидной карте** или **кольцевой диаграмме**. Настройте глубину отображения и просматривайте папки через список файлов, чтобы найти самые объёмные.
+Посмотрите, чем занят диск, на **древовидной карте (Treemap)** или **многоуровневой кольцевой диаграмме (Sunburst)**. Настройте глубину отображения и просматривайте папки через список файлов, чтобы найти самые объёмные.
 
-#### Изменения объёма
+##### Изменения объёма
 
 Свободного места вдруг стало меньше? Включите историю сканирования и сравните результаты двух проверок одного диска или папки. Так видно, какие файлы и папки стали занимать больше или меньше места и насколько. После очистки повторите сканирование, чтобы увидеть, где освободилось место.
 
-> **Конфиденциальность и безопасность**
+### Конфиденциальность и безопасность
 
-### 5. Очистка конфиденциальных данных
+#### 5. Удаление следов активности
 
 Удаляйте историю браузера и поиска, файлы cookie, списки недавних элементов и содержимое буфера обмена, чтобы убрать следы работы с браузерами, приложениями и системой.
 
-> **Системные инструменты**
+### Системные инструменты
 
-### 6. Удаление приложений и связанных данных
+#### 6. Удаление приложений и связанных данных
 
 Удаляйте приложения вместе с кэшами, настройками и оставшимися файлами. MangoDisk с особой осторожностью обрабатывает папки, в которых могут храниться личные файлы.
 
-### 7. Управление автозагрузкой
+#### 7. Управление автозагрузкой
 
 Отключайте ненужные программы в автозагрузке, чтобы ускорить запуск системы и снизить фоновую нагрузку. При необходимости их можно снова включить.
 
-### 8. Оптимизация системы
+#### 8. Оптимизация системы
 
 Настройте систему с учётом производительности, конфиденциальности и ваших привычек.
 
-### 9. Обслуживание системы
+#### 9. Обслуживание системы
 
 Устраняйте распространённые проблемы с поиском, значками, звуком или подключением к сети без ручной диагностики и команд в терминале.
 
-### 10. Контекстное меню (Windows)
+#### 10. Контекстное меню (Windows)
 
 Просматривайте пункты по расположению в меню или по приложению. Поддерживаемые пункты можно отключать, восстанавливать и удалять, в том числе отдельно для разных типов файлов.
 
 Добавляйте часто используемые действия, например копирование пути и открытие терминала, а также пункты для запуска системных инструментов.
 
-> **Активность**
+### Активность
 
-### 11. История операций
+#### 11. История операций
 
 Проверяйте результаты очистки и изменений в системе. В истории видно, сколько места освободилось, какие действия выполнены и что ещё требует внимания.
 
-## Использование ресурсов и управление памятью
+## Мониторинг системы
 
 Следите в реальном времени за нагрузкой на процессор и видеокарту, использованием памяти, работой сети и дисков. На совместимых устройствах также доступны сведения о температуре, энергопотреблении, аккумуляторе и состоянии дисков.
 
-Находите и закрывайте приложения с высоким потреблением ресурсов, освобождайте память вручную или автоматически.
-
-Показатели можно вывести в строку меню, на панель задач, в системный лоток или плавающее окно. Состав и вид показателей настраиваются.
+Показатели можно вывести в строку меню, на панель задач, в область уведомлений (системный трей) или плавающее окно. Состав и вид показателей настраиваются.
 
 ## Объяснения с помощью ИИ
 
-Если непонятно, для чего нужен элемент и что изменится после операции, откройте объяснение рядом с ним. ИИ использует описание элемента и результаты сканирования и подсказывает, что учесть перед действием. Объяснения доступны для встроенных правил глубокой очистки, очистки конфиденциальных данных, управления автозагрузкой, оптимизации и обслуживания системы.
+Если непонятно, для чего нужен элемент и что изменится после операции, откройте объяснение рядом с ним. ИИ использует описание элемента и результаты сканирования и подсказывает, что учесть перед действием.
 
-## Безопасность и правила
-
-> [!IMPORTANT]
-> **Безопасность данных — приоритет MangoDisk.**
-> В выпуски входят правила очистки и параметры оптимизации, для которых определены условия безопасного применения и проведена проверка на реальных системах.
-
-При сканировании MangoDisk по умолчанию только читает данные. Перед очисткой, удалением файлов или приложений либо изменением настроек можно проверить и подтвердить список действий. Результаты сохраняются в истории операций.
-
-Для оптимизации используются только встроенные и проверенные параметры. После изменения MangoDisk повторно считывает значение. Перед выполнением программа предупреждает о рисках, необходимости прав администратора или перезагрузки.
-
-MangoDisk ведёт собственный набор правил очистки. Сторонние проекты могут подсказать, что стоит изучить. Для каждого нового правила проверяются источники и условия безопасного применения, а затем проводятся испытания на реальных системах.
-
-Правила и история их изменений доступны всем. [Посмотреть правила очистки MangoDisk](https://github.com/harry0703/MangoDisk/tree/main/src-tauri/crates/mangodisk-core/rules).
+Объяснения доступны для встроенных правил глубокой очистки, удаления следов активности, управления автозагрузкой, оптимизации и обслуживания системы.
 
 ## Снимки экрана
 
@@ -136,9 +130,9 @@ MangoDisk ведёт собственный набор правил очистк
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://assets.mangodisk.app/images/screenshots/en/dark-01-deep-cleanup.jpg?ver=2.1.1">
-    <source media="(prefers-color-scheme: light)" srcset="https://assets.mangodisk.app/images/screenshots/en/light-01-deep-cleanup.jpg?ver=2.1.1">
-    <img src="https://assets.mangodisk.app/images/screenshots/en/light-01-deep-cleanup.jpg?ver=2.1.1" width="1200" alt="Интерфейс глубокой очистки MangoDisk">
+    <source media="(prefers-color-scheme: dark)" srcset="https://assets.mangodisk.app/images/screenshots/ru/dark-01-deep-cleanup.jpg">
+    <source media="(prefers-color-scheme: light)" srcset="https://assets.mangodisk.app/images/screenshots/ru/light-01-deep-cleanup.jpg">
+    <img src="https://assets.mangodisk.app/images/screenshots/ru/light-01-deep-cleanup.jpg" width="1200" alt="Интерфейс глубокой очистки MangoDisk">
   </picture>
 </p>
 
@@ -148,11 +142,11 @@ MangoDisk ведёт собственный набор правил очистк
 </p>
 
 <p align="center">
-  <a href="https://assets.mangodisk.app/images/screenshots/en/light-05-disk-space-analysis.jpg?ver=2.1.1" target="_blank" rel="noopener noreferrer">
+  <a href="https://assets.mangodisk.app/images/screenshots/ru/light-05-disk-space-analysis.jpg" target="_blank" rel="noopener noreferrer">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://assets.mangodisk.app/images/screenshots/en/dark-05-disk-space-analysis.jpg?ver=2.1.1">
-      <source media="(prefers-color-scheme: light)" srcset="https://assets.mangodisk.app/images/screenshots/en/light-05-disk-space-analysis.jpg?ver=2.1.1">
-      <img src="https://assets.mangodisk.app/images/screenshots/en/light-05-disk-space-analysis.jpg?ver=2.1.1" width="1200" alt="Интерфейс анализа дискового пространства MangoDisk">
+      <source media="(prefers-color-scheme: dark)" srcset="https://assets.mangodisk.app/images/screenshots/ru/dark-05-disk-space-analysis.jpg">
+      <source media="(prefers-color-scheme: light)" srcset="https://assets.mangodisk.app/images/screenshots/ru/light-05-disk-space-analysis.jpg">
+      <img src="https://assets.mangodisk.app/images/screenshots/ru/light-05-disk-space-analysis.jpg" width="1200" alt="Интерфейс анализа дискового пространства MangoDisk">
     </picture>
   </a>
 </p>
@@ -163,11 +157,11 @@ MangoDisk ведёт собственный набор правил очистк
 </p>
 
 <p align="center">
-  <a href="https://assets.mangodisk.app/images/screenshots/en/light-05-disk-space-analysis-space-changes.jpg?ver=2.1.1" target="_blank" rel="noopener noreferrer">
+  <a href="https://assets.mangodisk.app/images/screenshots/ru/light-05-disk-space-analysis-space-changes.jpg" target="_blank" rel="noopener noreferrer">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://assets.mangodisk.app/images/screenshots/en/dark-05-disk-space-analysis-space-changes.jpg?ver=2.1.1">
-      <source media="(prefers-color-scheme: light)" srcset="https://assets.mangodisk.app/images/screenshots/en/light-05-disk-space-analysis-space-changes.jpg?ver=2.1.1">
-      <img src="https://assets.mangodisk.app/images/screenshots/en/light-05-disk-space-analysis-space-changes.jpg?ver=2.1.1" width="1200" alt="Сравнение результатов сканирований на экране изменений объёма MangoDisk">
+      <source media="(prefers-color-scheme: dark)" srcset="https://assets.mangodisk.app/images/screenshots/ru/dark-05-disk-space-analysis-space-changes.jpg">
+      <source media="(prefers-color-scheme: light)" srcset="https://assets.mangodisk.app/images/screenshots/ru/light-05-disk-space-analysis-space-changes.jpg">
+      <img src="https://assets.mangodisk.app/images/screenshots/ru/light-05-disk-space-analysis-space-changes.jpg" width="1200" alt="Сравнение результатов сканирований на экране изменений объёма MangoDisk">
     </picture>
   </a>
 </p>
@@ -178,11 +172,11 @@ MangoDisk ведёт собственный набор правил очистк
 </p>
 
 <p align="center">
-  <a href="https://assets.mangodisk.app/images/screenshots/en/light-system-monitoring-memory.jpg?ver=2.1.1" target="_blank" rel="noopener noreferrer">
+  <a href="https://assets.mangodisk.app/images/screenshots/ru/light-system-monitoring-cpu-memory-disk.jpg?ver=3.0.0" target="_blank" rel="noopener noreferrer">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://assets.mangodisk.app/images/screenshots/en/dark-system-monitoring-memory.jpg?ver=2.1.1">
-      <source media="(prefers-color-scheme: light)" srcset="https://assets.mangodisk.app/images/screenshots/en/light-system-monitoring-memory.jpg?ver=2.1.1">
-      <img src="https://assets.mangodisk.app/images/screenshots/en/light-system-monitoring-memory.jpg?ver=2.1.1" width="720" alt="Мониторинг системы и управление памятью в MangoDisk">
+      <source media="(prefers-color-scheme: dark)" srcset="https://assets.mangodisk.app/images/screenshots/ru/dark-system-monitoring-cpu-memory-disk.jpg?ver=3.0.0">
+      <source media="(prefers-color-scheme: light)" srcset="https://assets.mangodisk.app/images/screenshots/ru/light-system-monitoring-cpu-memory-disk.jpg?ver=3.0.0">
+      <img src="https://assets.mangodisk.app/images/screenshots/ru/light-system-monitoring-cpu-memory-disk.jpg?ver=3.0.0" width="1200" alt="Строка меню macOS и панели MangoDisk для мониторинга процессора, памяти и диска">
     </picture>
   </a>
 </p>
@@ -190,24 +184,24 @@ MangoDisk ведёт собственный набор правил очистк
 <table>
   <tr>
     <td width="50%" align="center">
-      <strong>Очистка крупных файлов</strong><br>
+      <strong>Очистка больших файлов</strong><br>
       <sub>Быстрый поиск файлов, занимающих больше всего места</sub><br><br>
-      <a href="https://assets.mangodisk.app/images/screenshots/en/light-02-large-file-cleanup.jpg?ver=2.1.1" target="_blank" rel="noopener noreferrer">
+      <a href="https://assets.mangodisk.app/images/screenshots/en/light-02-large-file-cleanup.jpg?ver=3.0.0" target="_blank" rel="noopener noreferrer">
         <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="https://assets.mangodisk.app/images/screenshots/en/dark-02-large-file-cleanup.jpg?ver=2.1.1">
-          <source media="(prefers-color-scheme: light)" srcset="https://assets.mangodisk.app/images/screenshots/en/light-02-large-file-cleanup.jpg?ver=2.1.1">
-          <img src="https://assets.mangodisk.app/images/screenshots/en/light-02-large-file-cleanup.jpg?ver=2.1.1" width="100%" alt="Интерфейс очистки крупных файлов MangoDisk">
+          <source media="(prefers-color-scheme: dark)" srcset="https://assets.mangodisk.app/images/screenshots/en/dark-02-large-file-cleanup.jpg?ver=3.0.0">
+          <source media="(prefers-color-scheme: light)" srcset="https://assets.mangodisk.app/images/screenshots/en/light-02-large-file-cleanup.jpg?ver=3.0.0">
+          <img src="https://assets.mangodisk.app/images/screenshots/en/light-02-large-file-cleanup.jpg?ver=3.0.0" width="100%" alt="Интерфейс очистки больших файлов MangoDisk">
         </picture>
       </a>
     </td>
     <td width="50%" align="center">
       <strong>Очистка дубликатов</strong><br>
       <sub>Удаление точных дубликатов с сохранением хотя бы одной копии в каждой группе</sub><br><br>
-      <a href="https://assets.mangodisk.app/images/screenshots/en/light-03-duplicate-cleanup.jpg?ver=2.1.1" target="_blank" rel="noopener noreferrer">
+      <a href="https://assets.mangodisk.app/images/screenshots/en/light-03-duplicate-cleanup.jpg?ver=3.0.0" target="_blank" rel="noopener noreferrer">
         <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="https://assets.mangodisk.app/images/screenshots/en/dark-03-duplicate-cleanup.jpg?ver=2.1.1">
-          <source media="(prefers-color-scheme: light)" srcset="https://assets.mangodisk.app/images/screenshots/en/light-03-duplicate-cleanup.jpg?ver=2.1.1">
-          <img src="https://assets.mangodisk.app/images/screenshots/en/light-03-duplicate-cleanup.jpg?ver=2.1.1" width="100%" alt="Интерфейс очистки дубликатов MangoDisk">
+          <source media="(prefers-color-scheme: dark)" srcset="https://assets.mangodisk.app/images/screenshots/en/dark-03-duplicate-cleanup.jpg?ver=3.0.0">
+          <source media="(prefers-color-scheme: light)" srcset="https://assets.mangodisk.app/images/screenshots/en/light-03-duplicate-cleanup.jpg?ver=3.0.0">
+          <img src="https://assets.mangodisk.app/images/screenshots/en/light-03-duplicate-cleanup.jpg?ver=3.0.0" width="100%" alt="Интерфейс очистки дубликатов MangoDisk">
         </picture>
       </a>
     </td>
@@ -216,22 +210,22 @@ MangoDisk ведёт собственный набор правил очистк
     <td width="50%" align="center">
       <strong>Управление автозагрузкой</strong><br>
       <sub>Отключение ненужных программ в автозагрузке</sub><br><br>
-      <a href="https://assets.mangodisk.app/images/screenshots/en/light-06-startup-items.jpg?ver=2.1.1" target="_blank" rel="noopener noreferrer">
+      <a href="https://assets.mangodisk.app/images/screenshots/en/light-06-startup-items.jpg?ver=3.0.0" target="_blank" rel="noopener noreferrer">
         <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="https://assets.mangodisk.app/images/screenshots/en/dark-06-startup-items.jpg?ver=2.1.1">
-          <source media="(prefers-color-scheme: light)" srcset="https://assets.mangodisk.app/images/screenshots/en/light-06-startup-items.jpg?ver=2.1.1">
-          <img src="https://assets.mangodisk.app/images/screenshots/en/light-06-startup-items.jpg?ver=2.1.1" width="100%" alt="Интерфейс управления автозагрузкой MangoDisk">
+          <source media="(prefers-color-scheme: dark)" srcset="https://assets.mangodisk.app/images/screenshots/en/dark-06-startup-items.jpg?ver=3.0.0">
+          <source media="(prefers-color-scheme: light)" srcset="https://assets.mangodisk.app/images/screenshots/en/light-06-startup-items.jpg?ver=3.0.0">
+          <img src="https://assets.mangodisk.app/images/screenshots/en/light-06-startup-items.jpg?ver=3.0.0" width="100%" alt="Интерфейс управления автозагрузкой MangoDisk">
         </picture>
       </a>
     </td>
     <td width="50%" align="center">
       <strong>Удаление приложений и связанных данных</strong><br>
       <sub>Удаление приложений вместе с оставшимися файлами</sub><br><br>
-      <a href="https://assets.mangodisk.app/images/screenshots/en/light-04-app-uninstaller.jpg?ver=2.1.1" target="_blank" rel="noopener noreferrer">
+      <a href="https://assets.mangodisk.app/images/screenshots/en/light-04-app-uninstaller.jpg?ver=3.0.0" target="_blank" rel="noopener noreferrer">
         <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="https://assets.mangodisk.app/images/screenshots/en/dark-04-app-uninstaller.jpg?ver=2.1.1">
-          <source media="(prefers-color-scheme: light)" srcset="https://assets.mangodisk.app/images/screenshots/en/light-04-app-uninstaller.jpg?ver=2.1.1">
-          <img src="https://assets.mangodisk.app/images/screenshots/en/light-04-app-uninstaller.jpg?ver=2.1.1" width="100%" alt="Интерфейс удаления приложений MangoDisk">
+          <source media="(prefers-color-scheme: dark)" srcset="https://assets.mangodisk.app/images/screenshots/en/dark-04-app-uninstaller.jpg?ver=3.0.0">
+          <source media="(prefers-color-scheme: light)" srcset="https://assets.mangodisk.app/images/screenshots/en/light-04-app-uninstaller.jpg?ver=3.0.0">
+          <img src="https://assets.mangodisk.app/images/screenshots/en/light-04-app-uninstaller.jpg?ver=3.0.0" width="100%" alt="Интерфейс удаления приложений MangoDisk">
         </picture>
       </a>
     </td>
@@ -240,42 +234,57 @@ MangoDisk ведёт собственный набор правил очистк
     <td width="50%" align="center">
       <strong>Оптимизация системы</strong><br>
       <sub>Настройки производительности, конфиденциальности и удобства работы</sub><br><br>
-      <a href="https://assets.mangodisk.app/images/screenshots/en/light-07-system-optimization.jpg?ver=2.1.1" target="_blank" rel="noopener noreferrer">
+      <a href="https://assets.mangodisk.app/images/screenshots/en/light-07-system-optimization.jpg?ver=3.0.0" target="_blank" rel="noopener noreferrer">
         <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="https://assets.mangodisk.app/images/screenshots/en/dark-07-system-optimization.jpg?ver=2.1.1">
-          <source media="(prefers-color-scheme: light)" srcset="https://assets.mangodisk.app/images/screenshots/en/light-07-system-optimization.jpg?ver=2.1.1">
-          <img src="https://assets.mangodisk.app/images/screenshots/en/light-07-system-optimization.jpg?ver=2.1.1" width="100%" alt="Интерфейс оптимизации системы MangoDisk">
+          <source media="(prefers-color-scheme: dark)" srcset="https://assets.mangodisk.app/images/screenshots/en/dark-07-system-optimization.jpg?ver=3.0.0">
+          <source media="(prefers-color-scheme: light)" srcset="https://assets.mangodisk.app/images/screenshots/en/light-07-system-optimization.jpg?ver=3.0.0">
+          <img src="https://assets.mangodisk.app/images/screenshots/en/light-07-system-optimization.jpg?ver=3.0.0" width="100%" alt="Интерфейс оптимизации системы MangoDisk">
         </picture>
       </a>
     </td>
     <td width="50%" align="center">
       <strong>Обслуживание системы</strong><br>
       <sub>Исправление распространённых системных сбоев</sub><br><br>
-      <a href="https://assets.mangodisk.app/images/screenshots/en/light-08-system-maintenance.jpg?ver=2.1.1" target="_blank" rel="noopener noreferrer">
+      <a href="https://assets.mangodisk.app/images/screenshots/en/light-08-system-maintenance.jpg?ver=3.0.0" target="_blank" rel="noopener noreferrer">
         <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="https://assets.mangodisk.app/images/screenshots/en/dark-08-system-maintenance.jpg?ver=2.1.1">
-          <source media="(prefers-color-scheme: light)" srcset="https://assets.mangodisk.app/images/screenshots/en/light-08-system-maintenance.jpg?ver=2.1.1">
-          <img src="https://assets.mangodisk.app/images/screenshots/en/light-08-system-maintenance.jpg?ver=2.1.1" width="100%" alt="Интерфейс обслуживания системы MangoDisk">
+          <source media="(prefers-color-scheme: dark)" srcset="https://assets.mangodisk.app/images/screenshots/en/dark-08-system-maintenance.jpg?ver=3.0.0">
+          <source media="(prefers-color-scheme: light)" srcset="https://assets.mangodisk.app/images/screenshots/en/light-08-system-maintenance.jpg?ver=3.0.0">
+          <img src="https://assets.mangodisk.app/images/screenshots/en/light-08-system-maintenance.jpg?ver=3.0.0" width="100%" alt="Интерфейс обслуживания системы MangoDisk">
         </picture>
       </a>
     </td>
   </tr>
   <tr>
     <td width="50%" align="center">
-      <strong>Очистка конфиденциальных данных</strong><br>
+      <strong>Удаление следов активности</strong><br>
       <sub>Удаление следов работы с браузерами, приложениями и системой</sub><br><br>
-      <a href="https://assets.mangodisk.app/images/screenshots/en/light-09-privacy-cleanup.jpg?ver=2.1.1" target="_blank" rel="noopener noreferrer">
+      <a href="https://assets.mangodisk.app/images/screenshots/en/light-09-privacy-cleanup.jpg?ver=3.0.0" target="_blank" rel="noopener noreferrer">
         <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="https://assets.mangodisk.app/images/screenshots/en/dark-09-privacy-cleanup.jpg?ver=2.1.1">
-          <source media="(prefers-color-scheme: light)" srcset="https://assets.mangodisk.app/images/screenshots/en/light-09-privacy-cleanup.jpg?ver=2.1.1">
-          <img src="https://assets.mangodisk.app/images/screenshots/en/light-09-privacy-cleanup.jpg?ver=2.1.1" width="100%" alt="Интерфейс очистки конфиденциальных данных MangoDisk">
+          <source media="(prefers-color-scheme: dark)" srcset="https://assets.mangodisk.app/images/screenshots/en/dark-09-privacy-cleanup.jpg?ver=3.0.0">
+          <source media="(prefers-color-scheme: light)" srcset="https://assets.mangodisk.app/images/screenshots/en/light-09-privacy-cleanup.jpg?ver=3.0.0">
+          <img src="https://assets.mangodisk.app/images/screenshots/en/light-09-privacy-cleanup.jpg?ver=3.0.0" width="100%" alt="Интерфейс удаления следов активности MangoDisk">
         </picture>
       </a>
     </td>
   </tr>
 </table>
 
-## Перед началом работы
+## Безопасность и правила очистки
+
+> [!IMPORTANT]
+> **Безопасность данных — приоритет MangoDisk.**
+>
+> В выпуски входят правила очистки и параметры оптимизации, для которых определены условия безопасного применения и проведена проверка на реальных системах.
+
+При сканировании MangoDisk по умолчанию только читает данные. Перед очисткой, удалением файлов или приложений либо изменением системных настроек в интерактивном режиме MangoDisk показывает предстоящие изменения и запрашивает подтверждение. Результаты сохраняются в истории операций.
+
+Для оптимизации используются только встроенные и проверенные параметры. После изменения MangoDisk повторно считывает значение. Перед выполнением программа предупреждает о рисках, необходимости прав администратора или перезагрузки.
+
+MangoDisk ведёт собственный набор правил очистки. Сторонние проекты могут подсказать, что стоит изучить. Для каждого нового правила проверяются источники и условия безопасного применения, а затем проводятся испытания на реальных системах.
+
+Правила и история их изменений доступны всем. [Посмотреть правила очистки MangoDisk](https://github.com/harry0703/MangoDisk/tree/main/src-tauri/crates/mangodisk-core/rules).
+
+### Перед началом работы
 
 > [!CAUTION]
 >
@@ -283,7 +292,7 @@ MangoDisk ведёт собственный набор правил очистк
 > 2. Перед обслуживанием системы или изменением автозагрузки и системных настроек проверьте, для чего нужен элемент и на что повлияет действие.
 > 3. Некоторые настройки оптимизации могут повлиять на безопасность, конфиденциальность, время работы от батареи или обновления системы.
 
-## Настольное приложение
+## Загрузка и установка
 
 Загрузите MangoDisk с [официальной страницы](https://mangodisk.app/download) или из раздела [GitHub Releases](https://github.com/harry0703/MangoDisk/releases/latest), затем следуйте инструкции для своей операционной системы.
 
@@ -297,7 +306,7 @@ MangoDisk ведёт собственный набор правил очистк
 brew install --cask harry0703/tap/mangodisk
 ```
 
-**Установка вручную:** загрузите DMG с [официальной страницы](https://mangodisk.app/download), откройте его и перетащите MangoDisk в папку Applications.
+**Установка вручную:** загрузите DMG с [официальной страницы](https://mangodisk.app/download), откройте его и перетащите MangoDisk в папку «Программы» (Applications).
 
 ### Windows
 
@@ -309,7 +318,7 @@ brew install --cask harry0703/tap/mangodisk
 irm https://get.mangodisk.app | iex
 ```
 
-**Установка через WinGet (официальный источник):**
+**Установка через WinGet:**
 
 ```powershell
 winget install --id MangoDisk.MangoDisk --exact --source winget
@@ -360,7 +369,7 @@ brew install harry0703/tap/mangodisk-cli
 irm https://get.mangodisk.app/cli | iex
 ```
 
-**Установка через WinGet (официальный источник):**
+**Установка через WinGet:**
 
 ```powershell
 winget install --id MangoDisk.CLI --exact --source winget
@@ -368,7 +377,7 @@ winget install --id MangoDisk.CLI --exact --source winget
 
 ### Linux
 
-Готовые автономные сборки CLI для Linux пока недоступны. Соберите приложение самостоятельно по инструкции [«Сборка из исходного кода»](#сборка-из-исходного-кода).
+Готовые автономные сборки CLI для Linux пока недоступны. Соберите CLI самостоятельно по инструкции [«Сборка из исходного кода»](#сборка-из-исходного-кода).
 
 ### Примеры использования
 
@@ -394,11 +403,17 @@ mangodisk clean --apply --selection all --dry-run
 mangodisk clean --format json --no-progress
 ```
 
-По умолчанию `mangodisk clean` выполняет сканирование в режиме чтения. Для очистки без интерактивного запроса добавьте `--yes`: этот флаг подтверждает действие. Справку по всем параметрам можно открыть командой:
+По умолчанию `mangodisk clean` выполняет сканирование в режиме «только чтение». Для очистки без интерактивного запроса добавьте `--yes`: этот флаг подтверждает действие. Справку по всем параметрам можно открыть командой:
 
 ```sh
 mangodisk clean --help
 ```
+
+## Поддержать MangoDisk
+
+MangoDisk — бесплатное приложение с открытым исходным кодом и без рекламы. Все основные функции доступны бесплатно для личного и коммерческого использования на условиях GPL-3.0.
+
+Если MangoDisk вам полезен, [поддержите проект](https://mangodisk.app/supporter). Так вы поможете дальнейшей разработке и получите доступ к облачному ИИ-сервису MangoDisk.
 
 ## Сборка из исходного кода
 
@@ -440,10 +455,6 @@ pnpm cli:build
 
 Локальные сборки предназначены для разработки и проверки. Подпись, нотаризация и метаданные для обновлений добавляются при официальном выпуске.
 
-## Поддержать MangoDisk
-
-MangoDisk — бесплатное приложение с открытым исходным кодом и без рекламы. Основные функции доступны бесплатно для личного и коммерческого использования по GPL-3.0. Чтобы поддержать разработку и пользоваться облачным ИИ MangoDisk, [узнайте, как поддержать проект](https://mangodisk.app/supporter).
-
 ## Участие в разработке
 
 Сообщения о проблемах, правила очистки, исправления и новые функции приветствуются. Перед началом работы прочитайте [`CONTRIBUTING.md`](CONTRIBUTING.md) и [`AGENTS.md`](AGENTS.md).
@@ -457,7 +468,7 @@ pnpm check
 cargo test --manifest-path src-tauri/Cargo.toml -p mangodisk-core
 ```
 
-Сообщайте об уязвимостях конфиденциально через GitHub Security Advisories, как описано в [`SECURITY.md`](SECURITY.md). Не создавайте публичную issue для уязвимости безопасности.
+Сообщайте об уязвимостях конфиденциально через GitHub Security Advisories, как описано в [`SECURITY.md`](SECURITY.md). Не сообщайте об уязвимостях в открытых GitHub Issues.
 
 ## Технологический стек
 
@@ -467,4 +478,4 @@ cargo test --manifest-path src-tauri/Cargo.toml -p mangodisk-core
 
 ## Лицензия
 
-MangoDisk распространяется с открытым исходным кодом по лицензии [GNU General Public License v3.0](https://github.com/harry0703/MangoDisk/blob/main/LICENSE). Сторонние компоненты подчиняются условиям собственных лицензий.
+MangoDisk распространяется с открытым исходным кодом по лицензии [GNU General Public License v3.0](https://github.com/harry0703/MangoDisk/blob/main/LICENSE). На сторонние компоненты распространяются условия их собственных лицензий.
