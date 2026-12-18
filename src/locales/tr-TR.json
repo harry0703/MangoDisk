@@ -3322,6 +3322,11 @@
         "description": "Daha hızlı veya çevrimdışı kullanım için Chrome tarafından kaydedilen web sitesi verileri.",
         "impact": "Parolalar, geçmiş ve yer imleri korunur. Bazı siteler çevrimdışı içeriği yeniden indirebilir."
       },
+      "browser.chrome-on-device-model": {
+        "name": "Chrome cihaz içi yapay zekâ modeli",
+        "description": "Chrome'un yerleşik yapay zekâ özellikleri için indirdiği dil modeli.",
+        "impact": "chrome://flags#optimization-guide-on-device-model devre dışı bırakılmadıkça, bir özellik gerek duyduğunda Chrome modeli yeniden indirir. Profiller, yer imleri ve parolalar korunur. Önce Chrome'u kapatın."
+      },
       "browser.brave-origin-cache": {
         "name": "Brave Origin önbelleği",
         "description": "Bağımsız Brave Origin tarafından kaydedilen geçici web sitesi ve başlangıç dosyaları.",
@@ -3542,6 +3547,16 @@
         "description": "Android geliştirme araçları tarafından oluşturulan yeniden oluşturulabilir kullanıcı önbelleği.",
         "impact": "Projeler, SDK'lar ve emülatörler korunur. Geliştirme araçları gerekli verileri yeniden oluşturur."
       },
+      "dev.android-emulator-devices": {
+        "name": "Android emülatör cihazları",
+        "description": "Android Studio'da oluşturulan sanal cihazlar ve emülatör disk görüntüleri.",
+        "impact": "Seçilen sanal cihazlardaki her şey kaybolur: yüklü uygulamalar, hesaplar ve anlık görüntüler. Cihazlar yeniden oluşturulabilir ancak verileri geri getirilemez. Önce Android Studio'yu ve emülatörü kapatın."
+      },
+      "dev.android-system-images": {
+        "name": "Android emülatör sistem görüntüleri",
+        "description": "Android SDK Manager ile indirilen emülatör sistem görüntüleri.",
+        "impact": "Kaldırılan görüntüyü kullanan sanal cihazlar, görüntü SDK Manager'dan yeniden indirilene kadar açılmaz. Platformlar, derleme araçları ve lisanslar korunur."
+      },
       "dev.package-manager-cache": {
         "name": "Paket yöneticisi önbelleği",
         "description": "Composer, Deno ve vcpkg tarafından kaydedilen indirilmiş paketler.",
@@ -3732,6 +3747,11 @@
         "description": "Godot tarafından oluşturulan içe aktarılmış veriler ve düzenleyici önbelleği.",
         "impact": "Proje varlıkları ve ayarları korunur. Godot kaynakları yeniden içe aktarır."
       },
+      "project.final-cut-pro-generated-files": {
+        "name": "Final Cut Pro işleme ve analiz dosyaları",
+        "description": "Final Cut Pro kitaplık olaylarındaki işleme dosyaları ile Optical Flow ve sabitleme verileri gibi analiz dosyaları.",
+        "impact": "Orijinal medya, dönüştürülmüş ve proxy medya, projeler ve kitaplık korunur. Final Cut Pro gerektiğinde klipleri yeniden işler ve analiz eder; bu uzun sürebilir. Her kitaplığı gözden geçirin ve önce Final Cut Pro'yu kapatın. Bu öğe asla otomatik seçilmez."
+      },
       "project.elixir-build-artifacts": {
         "name": "Elixir derleme artıkları",
         "description": "Mix çıktıları ve dil sunucusu önbellekleri.",
@@ -3801,6 +3821,11 @@
         "name": "Ek Rust toolchain'leri",
         "description": "Varsayılan, aktif, override veya algılanmış proje yapılandırması tarafından gerektirilmeyen yüklü Rust sürümleri.",
         "impact": "Yalnızca seçili sürümler rustup üzerinden kaldırılır. Bunlara hâlâ ihtiyaç duyan projelerin sürümleri yeniden indirmesi gerekir."
+      },
+      "special.nvm-node-versions": {
+        "name": "nvm'deki eski Node.js sürümleri",
+        "description": "nvm ile kurulan Node.js sürümlerinden default takma adının işaret ettiği dışındakiler.",
+        "impact": "Yalnızca seçilen sürümler silinir. Kaldırılan sürümü, örneğin .nvmrc ile gerektiren bir proje onu nvm install ile yeniden kurmalıdır. Temizlemeden önce listeyi gözden geçirin."
       },
       "special.git-linked-worktrees": {
         "name": "Birleştirilmiş Git worktree'leri",

@@ -3322,6 +3322,11 @@
         "description": "Données du site Web enregistrées par Chrome pour une utilisation plus rapide ou hors ligne",
         "impact": "Les mots de passe, l'historique et les favoris sont conservés. Certains sites peuvent télécharger à nouveau du contenu hors ligne"
       },
+      "browser.chrome-on-device-model": {
+        "name": "Modèle d'IA local de Chrome",
+        "description": "Le modèle de langage que Chrome télécharge pour ses fonctions d'IA intégrées.",
+        "impact": "Chrome retélécharge le modèle quand une fonction en a besoin, sauf si chrome://flags#optimization-guide-on-device-model est désactivé. Profils, favoris et mots de passe sont conservés. Fermez d'abord Chrome."
+      },
       "browser.brave-origin-cache": {
         "name": "Cache Brave Origin",
         "description": "Site Web temporaire et fichiers de démarrage enregistrés par Brave Origin autonome",
@@ -3542,6 +3547,16 @@
         "description": "Cache utilisateur régénérable généré par les outils de développement Android",
         "impact": "Les projets, SDK et émulateurs sont conservés. Les outils de développement recréent les données requises"
       },
+      "dev.android-emulator-devices": {
+        "name": "Appareils de l'émulateur Android",
+        "description": "Appareils virtuels créés dans Android Studio, avec leurs images disque d'émulateur.",
+        "impact": "Tout ce que contiennent les appareils virtuels sélectionnés est perdu : applications installées, comptes et instantanés. Les appareils peuvent être recréés, mais leurs données ne peuvent pas être restaurées. Fermez d'abord Android Studio et l'émulateur."
+      },
+      "dev.android-system-images": {
+        "name": "Images système de l'émulateur Android",
+        "description": "Images système d'émulateur téléchargées par le SDK Manager d'Android.",
+        "impact": "Les appareils virtuels qui utilisent une image supprimée ne démarrent pas tant qu'elle n'est pas retéléchargée dans SDK Manager. Les plateformes, outils de compilation et licences sont conservés."
+      },
       "dev.package-manager-cache": {
         "name": "Cache du gestionnaire de packages",
         "description": "Packages téléchargés enregistrés par Composer, Deno et vcpkg",
@@ -3732,6 +3747,11 @@
         "description": "Données importées et cache de l'éditeur généré par Godot",
         "impact": "Les actifs et les paramètres du projet sont conservés. Godot importe à nouveau des ressources"
       },
+      "project.final-cut-pro-generated-files": {
+        "name": "Fichiers de rendu et d'analyse de Final Cut Pro",
+        "description": "Fichiers de rendu et d'analyse, comme Optical Flow et les données de stabilisation, dans les événements des bibliothèques Final Cut Pro.",
+        "impact": "Les médias d'origine, les médias transcodés et proxy, les projets et la bibliothèque sont conservés. Final Cut Pro refait le rendu et l'analyse des plans si nécessaire, ce qui peut être long. Vérifiez chaque bibliothèque et fermez d'abord Final Cut Pro. Cet élément n'est jamais sélectionné automatiquement."
+      },
       "project.elixir-build-artifacts": {
         "name": "Fichiers de compilation Elixir",
         "description": "Mélangez les caches de sortie et de service de langage",
@@ -3796,6 +3816,11 @@
         "name": "Chaînes d'outils Rust supplémentaires",
         "description": "Versions de Rust installées non requises par la configuration du projet par défaut, actif, remplacé ou découvert",
         "impact": "Seules les versions sélectionnées sont désinstallées via rustup. Les projets qui en ont encore besoin doivent les télécharger à nouveau"
+      },
+      "special.nvm-node-versions": {
+        "name": "Anciennes versions de Node.js de nvm",
+        "description": "Versions de Node.js installées par nvm, sauf celle vers laquelle pointe l'alias default.",
+        "impact": "Seules les versions sélectionnées sont supprimées. Un projet qui a besoin d'une version supprimée, par exemple via .nvmrc, devra la réinstaller avec nvm install. Vérifiez la liste avant de nettoyer."
       },
       "special.git-linked-worktrees": {
         "name": "Worktrees Git fusionnés",

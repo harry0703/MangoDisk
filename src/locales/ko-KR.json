@@ -3322,6 +3322,11 @@
         "description": "Chrome이 더 빠른 로드나 오프라인 사용을 위해 저장한 웹사이트 데이터입니다.",
         "impact": "암호, 기록, 북마크는 유지됩니다. 일부 사이트는 오프라인 콘텐츠를 다시 다운로드할 수 있습니다."
       },
+      "browser.chrome-on-device-model": {
+        "name": "Chrome 온디바이스 AI 모델",
+        "description": "Chrome이 내장 AI 기능을 위해 내려받는 언어 모델입니다.",
+        "impact": "chrome://flags#optimization-guide-on-device-model을 끄지 않으면 기능이 필요할 때 Chrome이 모델을 다시 내려받습니다. 프로필, 북마크, 비밀번호는 유지됩니다. 먼저 Chrome을 종료하세요."
+      },
       "browser.brave-origin-cache": {
         "name": "Brave Origin 캐시",
         "description": "독립형 Brave Origin이 저장한 웹사이트 및 시작 임시 파일입니다.",
@@ -3542,6 +3547,16 @@
         "description": "Android 개발 도구가 생성한 사용자 캐시로, 다시 생성할 수 있습니다.",
         "impact": "프로젝트, SDK, 에뮬레이터는 유지됩니다. 개발 도구가 필요한 데이터를 다시 생성합니다."
       },
+      "dev.android-emulator-devices": {
+        "name": "Android 에뮬레이터 기기",
+        "description": "Android Studio에서 만든 가상 기기와 에뮬레이터 디스크 이미지입니다.",
+        "impact": "선택한 가상 기기에 저장된 모든 것(설치된 앱, 계정, 스냅샷)이 사라집니다. 기기는 다시 만들 수 있지만 데이터는 복구할 수 없습니다. 먼저 Android Studio와 에뮬레이터를 종료하세요."
+      },
+      "dev.android-system-images": {
+        "name": "Android 에뮬레이터 시스템 이미지",
+        "description": "Android SDK Manager로 내려받은 에뮬레이터 시스템 이미지입니다.",
+        "impact": "삭제한 이미지를 쓰는 가상 기기는 SDK Manager에서 이미지를 다시 내려받을 때까지 시작되지 않습니다. 플랫폼, 빌드 도구, 라이선스는 유지됩니다."
+      },
       "dev.package-manager-cache": {
         "name": "패키지 관리자 캐시",
         "description": "Composer, Deno 및 vcpkg가 저장한 다운로드된 패키지입니다.",
@@ -3732,6 +3747,11 @@
         "description": "Godot가 생성한 가져온 데이터와 편집기 캐시입니다.",
         "impact": "프로젝트 에셋과 설정은 유지됩니다. Godot가 리소스를 다시 가져옵니다."
       },
+      "project.final-cut-pro-generated-files": {
+        "name": "Final Cut Pro 렌더링 및 분석 파일",
+        "description": "Final Cut Pro 라이브러리 이벤트 안의 렌더링 파일과 Optical Flow, 손떨림 보정 데이터 같은 분석 파일입니다.",
+        "impact": "원본 미디어, 트랜스코딩 및 프록시 미디어, 프로젝트, 라이브러리는 유지됩니다. Final Cut Pro는 필요할 때 클립을 다시 렌더링하고 분석하며 시간이 오래 걸릴 수 있습니다. 각 라이브러리를 검토하고 먼저 Final Cut Pro를 종료하세요. 이 항목은 자동으로 선택되지 않습니다."
+      },
       "project.elixir-build-artifacts": {
         "name": "Elixir 빌드 산출물",
         "description": "Mix 출력과 언어 서비스 캐시입니다.",
@@ -3801,6 +3821,11 @@
         "name": "추가 Rust 툴체인",
         "description": "기본, 활성, 재정의 또는 감지된 프로젝트 구성에서 필요로 하지 않는 설치된 Rust 버전입니다.",
         "impact": "선택한 버전만 rustup을 통해 제거됩니다. 해당 버전이 여전히 필요한 프로젝트는 다시 다운로드해야 합니다."
+      },
+      "special.nvm-node-versions": {
+        "name": "nvm의 이전 Node.js 버전",
+        "description": "nvm으로 설치한 Node.js 중 default 별칭이 가리키는 버전을 제외한 것입니다.",
+        "impact": "선택한 버전만 삭제됩니다. .nvmrc 등으로 삭제된 버전이 필요한 프로젝트는 nvm install로 다시 설치해야 합니다. 정리하기 전에 목록을 검토하세요."
       },
       "special.git-linked-worktrees": {
         "name": "병합된 Git 워크트리",

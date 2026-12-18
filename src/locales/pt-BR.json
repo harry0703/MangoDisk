@@ -3322,6 +3322,11 @@
         "description": "Dados de sites salvos pelo Chrome para uso mais rápido ou offline.",
         "impact": "Senhas, histórico e favoritos são mantidos. Alguns sites podem baixar conteúdos offline novamente."
       },
+      "browser.chrome-on-device-model": {
+        "name": "Modelo de IA local do Chrome",
+        "description": "O modelo de linguagem que o Chrome baixa para seus recursos de IA integrados.",
+        "impact": "O Chrome baixa o modelo de novo quando um recurso precisar dele, a menos que chrome://flags#optimization-guide-on-device-model esteja desativado. Perfis, favoritos e senhas são mantidos. Feche o Chrome antes."
+      },
       "browser.brave-origin-cache": {
         "name": "Cache do Brave Origin",
         "description": "Arquivos temporários de sites e inicialização salvos pelo Brave Origin independente.",
@@ -3542,6 +3547,16 @@
         "description": "Cache de usuário recriável gerado pelas ferramentas de desenvolvimento Android.",
         "impact": "Projetos, SDKs e emuladores são mantidos. As ferramentas de desenvolvimento recriam os dados necessários."
       },
+      "dev.android-emulator-devices": {
+        "name": "Dispositivos do emulador Android",
+        "description": "Dispositivos virtuais criados no Android Studio, com as imagens de disco do emulador.",
+        "impact": "Tudo o que está nos dispositivos virtuais selecionados é perdido: apps instalados, contas e snapshots. Os dispositivos podem ser criados de novo, mas os dados não podem ser restaurados. Feche antes o Android Studio e o emulador."
+      },
+      "dev.android-system-images": {
+        "name": "Imagens de sistema do emulador Android",
+        "description": "Imagens de sistema do emulador baixadas pelo Android SDK Manager.",
+        "impact": "Dispositivos virtuais que usam uma imagem removida não iniciam até que ela seja baixada de novo no SDK Manager. Plataformas, ferramentas de build e licenças são mantidas."
+      },
       "dev.package-manager-cache": {
         "name": "Cache do gerenciador de pacotes",
         "description": "Pacotes baixados salvos pelo Composer, Deno e vcpkg.",
@@ -3732,6 +3747,11 @@
         "description": "Dados importados e cache do editor gerados pelo Godot.",
         "impact": "Os assets e configurações do projeto são mantidos. O Godot importa os recursos novamente."
       },
+      "project.final-cut-pro-generated-files": {
+        "name": "Arquivos de renderização e análise do Final Cut Pro",
+        "description": "Arquivos de renderização e de análise, como Optical Flow e dados de estabilização, dentro dos eventos das bibliotecas do Final Cut Pro.",
+        "impact": "Mídia original, mídia transcodificada e proxy, projetos e a biblioteca são mantidos. O Final Cut Pro renderiza e analisa os clipes de novo quando necessário, o que pode demorar. Revise cada biblioteca e feche antes o Final Cut Pro. Este item nunca é selecionado automaticamente."
+      },
       "project.elixir-build-artifacts": {
         "name": "Artefatos de build do Elixir",
         "description": "Saída do Mix e caches do serviço de linguagem.",
@@ -3801,6 +3821,11 @@
         "name": "Toolchains adicionais do Rust",
         "description": "Versões do Rust instaladas que não são necessárias pela configuração padrão, ativa, de substituição ou descoberta do projeto.",
         "impact": "Apenas as versões selecionadas são desinstaladas pelo rustup. Projetos que ainda precisarem delas devem baixá-las novamente."
+      },
+      "special.nvm-node-versions": {
+        "name": "Versões antigas do Node.js do nvm",
+        "description": "Versões do Node.js instaladas pelo nvm, exceto a apontada pelo alias default.",
+        "impact": "Somente as versões selecionadas são excluídas. Um projeto que precise de uma versão removida, por exemplo via .nvmrc, terá de instalá-la de novo com nvm install. Revise a lista antes de limpar."
       },
       "special.git-linked-worktrees": {
         "name": "Worktrees do Git mesclados",

@@ -3322,6 +3322,11 @@
         "description": "Chrome 為加速存取或離線使用儲存的網站資料",
         "impact": "不會刪除密碼、歷史或書籤；部分網站之後需要重新下載離線內容。"
       },
+      "browser.chrome-on-device-model": {
+        "name": "Chrome 本機 AI 模型",
+        "description": "Chrome 為內建 AI 功能下載的語言模型。",
+        "impact": "除非停用 chrome://flags#optimization-guide-on-device-model，否則功能需要時 Chrome 會重新下載該模型。設定檔、書籤與密碼會保留。請先關閉 Chrome。"
+      },
       "browser.brave-origin-cache": {
         "name": "Brave Origin 快取",
         "description": "獨立版 Brave Origin 儲存的網頁及啟動暫存檔案。",
@@ -3542,6 +3547,16 @@
         "description": "Android 工具產生的下載和建置快取",
         "impact": "不會刪除 SDK、模擬器或專案；後續操作可能重新下載或產生所需資源。"
       },
+      "dev.android-emulator-devices": {
+        "name": "Android 模擬器裝置",
+        "description": "在 Android Studio 中建立的虛擬裝置及其模擬器磁碟映像。",
+        "impact": "所選虛擬裝置中的一切都會遺失：已安裝的 App、帳號與快照。裝置可以重新建立，但資料無法復原。請先關閉 Android Studio 與模擬器。"
+      },
+      "dev.android-system-images": {
+        "name": "Android 模擬器系統映像",
+        "description": "由 Android SDK Manager 下載的模擬器系統映像。",
+        "impact": "使用已刪除映像的虛擬裝置，在 SDK Manager 重新下載該映像之前無法啟動。平台、建置工具與授權會保留。"
+      },
       "dev.package-manager-cache": {
         "name": "其他套件管理工具快取",
         "description": "Composer、Deno 與 vcpkg 儲存的下載內容和二進位套件快取",
@@ -3732,6 +3747,11 @@
         "description": "Godot 專案產生的匯入資料與編輯器快取",
         "impact": "專案資源與設定會保留；重新開啟專案時會再次匯入。"
       },
+      "project.final-cut-pro-generated-files": {
+        "name": "Final Cut Pro 算圖與分析檔案",
+        "description": "Final Cut Pro 資料庫事件中的算圖檔案與分析檔案，例如 Optical Flow 與防手震資料。",
+        "impact": "原始媒體、轉碼媒體、代理媒體、專案與資料庫會保留。Final Cut Pro 會在需要時重新算圖並分析片段，可能需要較長時間。請檢查每個資料庫並先關閉 Final Cut Pro。此項目不會自動選取。"
+      },
       "project.elixir-build-artifacts": {
         "name": "Elixir 建置產物",
         "description": "Mix 編譯輸出與語言服務快取",
@@ -3801,6 +3821,11 @@
         "name": "附加 Rust 工具鏈",
         "description": "未被預設工具鏈、目前使用中的工具鏈、資料夾覆寫設定或已發現的專案設定使用的 Rust 版本",
         "impact": "只會透過 rustup 解除安裝明確選取的版本；仍需要這些版本的專案之後必須重新下載。"
+      },
+      "special.nvm-node-versions": {
+        "name": "nvm 中較舊的 Node.js 版本",
+        "description": "透過 nvm 安裝的 Node.js 版本，default 別名所指的版本除外。",
+        "impact": "只會刪除所選版本。需要已刪除版本的專案（例如透過 .nvmrc）必須以 nvm install 重新安裝。清理前請檢查清單。"
       },
       "special.git-linked-worktrees": {
         "name": "已合併的 Git 工作樹",

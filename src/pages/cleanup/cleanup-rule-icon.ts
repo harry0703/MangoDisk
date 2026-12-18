@@ -153,6 +153,7 @@ const CLEANUP_RULE_ICONS: Readonly<Record<string, IconName>> = {
 
   'browser.chrome-cache': ICON_NAMES.brandChrome,
   'browser.chrome-offline-cache': ICON_NAMES.brandChrome,
+  'browser.chrome-on-device-model': ICON_NAMES.brandChrome,
   'browser.uc-cache': ICON_NAMES.brandUcBrowser,
   'browser.360-speed-cache': ICON_NAMES.brand360Browser,
   'browser.sogou-cache': ICON_NAMES.brandSogou,
@@ -206,6 +207,8 @@ const CLEANUP_RULE_ICONS: Readonly<Record<string, IconName>> = {
   'dev.visual-studio-cache': ICON_NAMES.brandVisualStudio,
   'dev.android-cache': ICON_NAMES.brandAndroid,
   'dev.android-user-cache': ICON_NAMES.brandAndroid,
+  'dev.android-emulator-devices': ICON_NAMES.brandAndroid,
+  'dev.android-system-images': ICON_NAMES.brandAndroid,
   'dev.deno-cache': ICON_NAMES.brandDeno,
   'dev.copilot-cli-cache': ICON_NAMES.brandGithubCopilot,
   'dev.jetbrains-cache': ICON_NAMES.brandJetbrains,
@@ -244,6 +247,7 @@ const CLEANUP_RULE_ICONS: Readonly<Record<string, IconName>> = {
   'special.codex-archived-sessions': ICON_NAMES.brandOpenai,
   'app.codex-diagnostic-cache': ICON_NAMES.brandOpenai,
   'special.rust-toolchains': ICON_NAMES.brandRust,
+  'special.nvm-node-versions': ICON_NAMES.brandNodejs,
   'special.git-linked-worktrees': ICON_NAMES.brandGit,
   'special.dropbox-cache': ICON_NAMES.brandDropbox,
   'special.iqiyi-offline-videos': ICON_NAMES.brandIqiyi,
@@ -257,6 +261,7 @@ const CLEANUP_RULE_ICONS: Readonly<Record<string, IconName>> = {
 
   'project.rust-build-artifacts': ICON_NAMES.brandRust,
   'project.node-build-artifacts': ICON_NAMES.brandNodejs,
+  'project.final-cut-pro-generated-files': ICON_NAMES.brandApple,
   'project.react-native-build-artifacts': ICON_NAMES.brandReactNative,
   'project.python-build-artifacts': ICON_NAMES.brandPython,
   'project.dotnet-build-artifacts': ICON_NAMES.brandCSharp,

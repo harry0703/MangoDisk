@@ -3322,6 +3322,11 @@
         "description": "Chrome 为加速访问或离线使用保存的网站数据",
         "impact": "不会删除密码、历史或书签；部分网站之后需要重新下载离线内容。"
       },
+      "browser.chrome-on-device-model": {
+        "name": "Chrome 本地 AI 模型",
+        "description": "Chrome 为内置 AI 功能下载的语言模型。",
+        "impact": "除非禁用 chrome://flags#optimization-guide-on-device-model，否则功能需要时 Chrome 会重新下载该模型。个人资料、书签和密码会保留。请先关闭 Chrome。"
+      },
       "browser.brave-origin-cache": {
         "name": "Brave Origin 缓存",
         "description": "独立版 Brave Origin 保存的网页和启动临时文件。",
@@ -3542,6 +3547,16 @@
         "description": "Android 工具生成的下载和构建缓存",
         "impact": "不会删除 SDK、模拟器或项目；后续操作可能重新下载或生成资源。"
       },
+      "dev.android-emulator-devices": {
+        "name": "Android 模拟器设备",
+        "description": "在 Android Studio 中创建的虚拟设备及其模拟器磁盘映像。",
+        "impact": "所选虚拟设备中的一切都会丢失：已安装的应用、账户和快照。设备可以重新创建，但数据无法恢复。请先关闭 Android Studio 和模拟器。"
+      },
+      "dev.android-system-images": {
+        "name": "Android 模拟器系统映像",
+        "description": "由 Android SDK Manager 下载的模拟器系统映像。",
+        "impact": "使用已删除映像的虚拟设备在 SDK Manager 中重新下载该映像之前无法启动。平台、构建工具和许可证会保留。"
+      },
       "dev.package-manager-cache": {
         "name": "其他包管理器缓存",
         "description": "Composer、Deno 与 vcpkg 保存的下载和二进制包缓存",
@@ -3732,6 +3747,11 @@
         "description": "Godot 项目生成的导入与编辑器缓存",
         "impact": "项目资源与配置会保留；重新打开项目时会再次导入。"
       },
+      "project.final-cut-pro-generated-files": {
+        "name": "Final Cut Pro 渲染和分析文件",
+        "description": "Final Cut Pro 资源库事件中的渲染文件和分析文件，例如 Optical Flow 和防抖数据。",
+        "impact": "原始媒体、转码媒体、代理媒体、项目和资源库会保留。Final Cut Pro 会在需要时重新渲染和分析片段，这可能需要较长时间。请检查每个资源库并先关闭 Final Cut Pro。此项不会被自动选中。"
+      },
       "project.elixir-build-artifacts": {
         "name": "Elixir 构建产物",
         "description": "Mix 编译输出与语言服务缓存",
@@ -3801,6 +3821,11 @@
         "name": "附加 Rust 工具链",
         "description": "未被默认、当前活动、目录覆盖或已发现项目配置使用的 Rust 版本",
         "impact": "只会通过 rustup 卸载明确选择的版本；仍需要这些版本的项目之后必须重新下载。"
+      },
+      "special.nvm-node-versions": {
+        "name": "nvm 中较旧的 Node.js 版本",
+        "description": "通过 nvm 安装的 Node.js 版本，default 别名指向的版本除外。",
+        "impact": "只会删除所选版本。需要已删除版本的项目（例如通过 .nvmrc）必须用 nvm install 重新安装。清理前请检查列表。"
       },
       "special.git-linked-worktrees": {
         "name": "已合并的 Git 工作树",

@@ -3322,6 +3322,11 @@
         "description": "Website-Daten werden von Chrome für eine schnellere oder Offline-Nutzung gespeichert",
         "impact": "Passwörter, Verlauf und Lesezeichen bleiben erhalten. Einige Websites laden möglicherweise erneut Offline-Inhalte herunter"
       },
+      "browser.chrome-on-device-model": {
+        "name": "Chrome-KI-Modell auf dem Gerät",
+        "description": "Das Sprachmodell, das Chrome für seine integrierten KI-Funktionen herunterlädt.",
+        "impact": "Chrome lädt das Modell erneut, sobald eine Funktion es braucht, außer chrome://flags#optimization-guide-on-device-model ist deaktiviert. Profile, Lesezeichen und Passwörter bleiben erhalten. Schließen Sie zuerst Chrome."
+      },
       "browser.brave-origin-cache": {
         "name": "Brave Origin-Cache",
         "description": "Temporäre Website und Startdateien, die von der eigenständigen Brave Origin gespeichert werden",
@@ -3542,6 +3547,16 @@
         "description": "Wiederherstellbarer Benutzercache, der von Android-Entwicklungstools generiert wird",
         "impact": "Projekte, SDKs und Emulatoren bleiben erhalten. Entwicklungstools erstellen erforderliche Daten neu"
       },
+      "dev.android-emulator-devices": {
+        "name": "Android-Emulator-Geräte",
+        "description": "In Android Studio erstellte virtuelle Geräte samt ihren Emulator-Festplattenabbildern.",
+        "impact": "Alles in den ausgewählten virtuellen Geräten geht verloren: installierte Apps, Konten und Snapshots. Geräte lassen sich neu anlegen, ihre Daten aber nicht wiederherstellen. Schließen Sie zuerst Android Studio und den Emulator."
+      },
+      "dev.android-system-images": {
+        "name": "Android-Emulator-Systemabbilder",
+        "description": "Vom Android SDK Manager heruntergeladene Emulator-Systemabbilder.",
+        "impact": "Virtuelle Geräte mit einem entfernten Abbild starten erst wieder, wenn es im SDK Manager neu geladen wird. Plattformen, Build-Tools und Lizenzen bleiben erhalten."
+      },
       "dev.package-manager-cache": {
         "name": "Paketmanager-Cache",
         "description": "Heruntergeladene Pakete, gespeichert von Composer, Deno und vcpkg",
@@ -3732,6 +3747,11 @@
         "description": "Von Godot generierte importierte Daten und Editor-Cache",
         "impact": "Projektressourcen und -einstellungen bleiben erhalten. Godot importiert erneut Ressourcen"
       },
+      "project.final-cut-pro-generated-files": {
+        "name": "Final-Cut-Pro-Render- und Analysedateien",
+        "description": "Render- und Analysedateien, etwa Optical-Flow- und Stabilisierungsdaten, in den Events von Final-Cut-Pro-Mediatheken.",
+        "impact": "Originalmedien, transcodierte und Proxy-Medien, Projekte und die Mediathek bleiben erhalten. Final Cut Pro rendert und analysiert Clips bei Bedarf erneut, was lange dauern kann. Prüfen Sie jede Mediathek und schließen Sie zuerst Final Cut Pro. Dieser Eintrag wird nie automatisch ausgewählt."
+      },
       "project.elixir-build-artifacts": {
         "name": "Elixir-Build-Dateien",
         "description": "Mischen Sie Ausgabe- und Sprachdienst-Caches",
@@ -3796,6 +3816,11 @@
         "name": "Zusätzliche Rust-Toolchains",
         "description": "Installierte Rust-Versionen, die für die Standard-, Aktiv-, Überschreibungs- oder erkannte Projektkonfiguration nicht erforderlich sind",
         "impact": "Nur ausgewählte Versionen werden über Rustup deinstalliert. Projekte, die sie noch benötigen, müssen sie erneut herunterladen"
+      },
+      "special.nvm-node-versions": {
+        "name": "Ältere Node.js-Versionen aus nvm",
+        "description": "Mit nvm installierte Node.js-Versionen außer der, auf die der Alias default zeigt.",
+        "impact": "Nur ausgewählte Versionen werden gelöscht. Ein Projekt, das eine entfernte Version benötigt, etwa über .nvmrc, muss sie mit nvm install neu installieren. Prüfen Sie die Liste vor dem Bereinigen."
       },
       "special.git-linked-worktrees": {
         "name": "Zusammengeführte Git-Worktrees",

@@ -5,6 +5,7 @@ mod docker_build_cache;
 #[cfg(any(windows, target_os = "macos", test))]
 mod dropbox_cache;
 mod git_linked_worktrees;
+mod nvm_node_versions;
 mod project_artifact_protection;
 mod project_artifact_schema;
 mod project_artifacts;
@@ -279,6 +280,16 @@ pub(super) fn preview_all(request: CleanerPreviewRequest<'_>) -> CleanerScanPrev
         "cleanup_cleaner_group_preview_finished group=rustToolchains elapsed_ms={}",
         rust_toolchains_started.elapsed().as_millis()
     );
+    let nvm_started = Instant::now();
+    results.push(nvm_node_versions::preview(
+        &is_cancelled,
+        report_path,
+        report_files,
+    ));
+    log::debug!(
+        "cleanup_cleaner_group_preview_finished group=nvmNodeVersions elapsed_ms={}",
+        nvm_started.elapsed().as_millis()
+    );
     let git_worktrees_started = Instant::now();
     results.push(git_linked_worktrees::preview(
         inventory,
@@ -400,6 +411,7 @@ pub(crate) fn preview_limited_all() -> Vec<ScanRuleResult> {
     results.extend(ai_model_storage::preview_limited_all());
     results.push(codex_archived_sessions::limited_rule());
     results.push(rust_toolchains::limited_rule());
+    results.push(nvm_node_versions::limited_rule());
     results.push(git_linked_worktrees::limited_rule());
     results.push(macos_universal_binaries::limited_rule(0));
     #[cfg(target_os = "macos")]
@@ -433,6 +445,7 @@ pub(crate) fn contains(id: &str) -> bool {
     ai_model_storage::contains(id)
         || id == codex_archived_sessions::CLEANER_ID
         || id == rust_toolchains::CLEANER_ID
+        || id == nvm_node_versions::CLEANER_ID
         || id == git_linked_worktrees::CLEANER_ID
         || id == macos_universal_binaries::CLEANER_ID
         || cfg!(target_os = "macos") && macos_user_cache_inventory_contains(id)
@@ -624,6 +637,7 @@ where
             if operation.ensure_not_cancelled().is_err() {
                 let action_kind = if ai_model_storage::contains(id)
                     || id == codex_archived_sessions::CLEANER_ID
+                    || id == nvm_node_versions::CLEANER_ID
                     || dropbox_cache_cleaner_contains(id)
                     || video_offline_cleaner_contains(id)
                     || windows_video_playback_cleaner_contains(id)
@@ -660,6 +674,9 @@ where
                     dry_run,
                     operation,
                 );
+            }
+            if id == nvm_node_versions::CLEANER_ID {
+                return nvm_node_versions::execute(source_selections.scope(id), dry_run, operation);
             }
             if id == git_linked_worktrees::CLEANER_ID {
                 return git_linked_worktrees::execute(
@@ -873,6 +890,8 @@ pub(crate) fn catalog_digest() -> String {
     hasher.update(codex_archived_sessions::CLEANER_REVISION.as_bytes());
     hasher.update(rust_toolchains::CLEANER_ID.as_bytes());
     hasher.update(rust_toolchains::CLEANER_REVISION.as_bytes());
+    hasher.update(nvm_node_versions::CLEANER_ID.as_bytes());
+    hasher.update(nvm_node_versions::CLEANER_REVISION.as_bytes());
     hasher.update(git_linked_worktrees::CLEANER_ID.as_bytes());
     hasher.update(git_linked_worktrees::CLEANER_REVISION.as_bytes());
     hasher.update(macos_universal_binaries::CLEANER_ID.as_bytes());
@@ -927,6 +946,7 @@ mod tests {
         assert!(contains("special.ai-model-comfyui"));
         assert!(contains(codex_archived_sessions::CLEANER_ID));
         assert!(contains(rust_toolchains::CLEANER_ID));
+        assert!(contains(nvm_node_versions::CLEANER_ID));
         assert!(contains(git_linked_worktrees::CLEANER_ID));
         assert!(contains(macos_universal_binaries::CLEANER_ID));
         assert!(contains("project.rust-build-artifacts"));

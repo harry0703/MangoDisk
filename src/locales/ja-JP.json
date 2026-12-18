@@ -3322,6 +3322,11 @@
         "description": "Chrome が高速化またはオフライン使用のために保存したウェブサイトデータ。",
         "impact": "パスワード、履歴、ブックマークは保持されます。いくつかのサイトではオフラインコンテンツが再度ダウンロードされる場合があります。"
       },
+      "browser.chrome-on-device-model": {
+        "name": "Chrome のオンデバイス AI モデル",
+        "description": "Chrome が内蔵 AI 機能のためにダウンロードする言語モデル。",
+        "impact": "chrome://flags#optimization-guide-on-device-model を無効にしない限り、機能が必要とするときに Chrome がモデルを再ダウンロードします。プロファイル、ブックマーク、パスワードは保持されます。先に Chrome を終了してください。"
+      },
       "browser.brave-origin-cache": {
         "name": "Brave Origin のキャッシュ",
         "description": "単独版 Brave Origin が保存するウェブサイトと起動用の一時ファイル。",
@@ -3542,6 +3547,16 @@
         "description": "Android 開発ツールによって生成される再作成可能なユーザーキャッシュ。",
         "impact": "プロジェクト、SDK、およびエミュレーターは保持されます。開発ツールは必要なデータを再生成します。"
       },
+      "dev.android-emulator-devices": {
+        "name": "Android エミュレータのデバイス",
+        "description": "Android Studio で作成した仮想デバイスと、そのエミュレータのディスクイメージ。",
+        "impact": "選択した仮想デバイス内のすべて（インストール済みアプリ、アカウント、スナップショット）が失われます。デバイスは作り直せますが、データは復元できません。先に Android Studio とエミュレータを終了してください。"
+      },
+      "dev.android-system-images": {
+        "name": "Android エミュレータのシステムイメージ",
+        "description": "Android SDK Manager でダウンロードしたエミュレータのシステムイメージ。",
+        "impact": "削除したイメージを使う仮想デバイスは、SDK Manager で再ダウンロードするまで起動できません。プラットフォーム、ビルドツール、ライセンスは保持されます。"
+      },
       "dev.package-manager-cache": {
         "name": "パッケージマネージャーキャッシュ",
         "description": "Composer、Deno、および vcpkg によって保存されたダウンロード済みパッケージ。",
@@ -3732,6 +3747,11 @@
         "description": "Godotによって生成されるインポートデータおよびエディターキャッシュ。",
         "impact": "プロジェクトのアセットおよび設定は保持されます。Godotはリソースを再インポートします。"
       },
+      "project.final-cut-pro-generated-files": {
+        "name": "Final Cut Pro のレンダリングファイルと解析ファイル",
+        "description": "Final Cut Pro ライブラリのイベント内にある、レンダリングファイルとオプティカルフローや手ぶれ補正データなどの解析ファイル。",
+        "impact": "オリジナルメディア、トランスコードメディア、プロキシメディア、プロジェクト、ライブラリは保持されます。Final Cut Pro は必要に応じてクリップを再レンダリング・再解析しますが、時間がかかることがあります。各ライブラリを確認し、先に Final Cut Pro を終了してください。この項目は自動では選択されません。"
+      },
       "project.elixir-build-artifacts": {
         "name": "Elixir ビルド成果物",
         "description": "Mixの出力および言語サービスのキャッシュ。",
@@ -3801,6 +3821,11 @@
         "name": "追加のRustツールチェーン",
         "description": "デフォルト、アクティブ、オーバーライド、または検出されたプロジェクト構成によって必要とされないインストール済みのRustバージョン。",
         "impact": "選択されたバージョンのみがrustupを通じてアンインストールされます。まだ必要なプロジェクトは再度ダウンロードする必要があります。"
+      },
+      "special.nvm-node-versions": {
+        "name": "nvm の古い Node.js バージョン",
+        "description": "nvm でインストールした Node.js のうち、default エイリアスが指すもの以外のバージョン。",
+        "impact": "選択したバージョンだけが削除されます。.nvmrc などで削除したバージョンを必要とするプロジェクトは、nvm install で再インストールする必要があります。クリーンアップ前に一覧を確認してください。"
       },
       "special.git-linked-worktrees": {
         "name": "マージ済みの Git ワークツリー",

@@ -177,14 +177,20 @@ fn evaluate_container(
         .file_name()
         .map(|value| value.to_string_lossy())
         .ok_or_else(|| "container has no identifier".to_string())?;
-    if directory_identifier.as_ref() != identity.identifier {
+    // iOS and iPadOS apps running on Apple Silicon store their container under a
+    // UUID directory; the real bundle identifier exists only in the metadata
+    // plist. Any other name mismatch still fails closed.
+    if directory_identifier.as_ref() != identity.identifier
+        && !is_uuid_directory_name(&directory_identifier)
+    {
         return Err("container identifier does not match its directory"
             .to_string()
             .into());
     }
-    if inventory
-        .applications
-        .has_application_identifier(&identity.identifier)
+    // Apple-owned identifiers belong to system and Apple-distributed software,
+    // which the installed-application inventory does not fully describe.
+    if identity.identifier.starts_with("com.apple.")
+        || identifier_is_installed(inventory, &identity.identifier)
         || identity.former_bundle.exists()
     {
         return Ok(None);
@@ -233,6 +239,55 @@ fn evaluate_container(
             .into());
     }
     Ok(Some(candidates))
+}
+
+/// Matches the `8-4-4-4-12` hexadecimal form used for wrapped iOS app containers.
+fn is_uuid_directory_name(name: &str) -> bool {
+    let groups = name.split('-').collect::<Vec<_>>();
+    groups.len() == 5
+        && groups.iter().zip([8, 4, 4, 4, 12]).all(|(group, length)| {
+            group.len() == length && group.bytes().all(|byte| byte.is_ascii_hexdigit())
+        })
+}
+
+/// An extension or helper container (`com.vendor.app.widget`) belongs to an
+/// installed application whose identifier is a dot-delimited prefix. Its own
+/// bundle path may be an ephemeral wrapper location, so the prefix is the only
+/// ownership evidence available. At least two components are required so a
+/// vendor-only prefix can never claim unrelated containers.
+fn identifier_is_installed(inventory: &SystemInventorySnapshot, identifier: &str) -> bool {
+    if inventory
+        .applications
+        .has_application_identifier(identifier)
+    {
+        return true;
+    }
+    let mut prefix = identifier;
+    while let Some((parent, _)) = prefix.rsplit_once('.') {
+        if parent.contains('.') && inventory.applications.has_application_identifier(parent) {
+            return true;
+        }
+        prefix = parent;
+    }
+    false
+}
+
+/// Resolves the container directory that owns an identifier. The directory name
+/// equals the identifier for ordinary containers; wrapped iOS apps need a
+/// bounded metadata lookup among UUID-named directories.
+fn find_container_path(container_root: &Path, identifier: &str) -> Option<PathBuf> {
+    let direct = container_root.join(identifier);
+    if direct.is_dir() {
+        return Some(direct);
+    }
+    fs::read_dir(container_root)
+        .ok()?
+        .flatten()
+        .filter(|entry| is_uuid_directory_name(&entry.file_name().to_string_lossy()))
+        .map(|entry| entry.path())
+        .find(|path| {
+            read_container_identity(path).is_ok_and(|identity| identity.identifier == identifier)
+        })
 }
 
 fn associated_paths(library: &Path, identifier: &str) -> Vec<AssociatedPath> {
@@ -574,6 +629,23 @@ fn candidate_id(identifier: &str, path: &Path) -> String {
     format!("leftover-{}", &hasher.finalize().to_hex()[..24])
 }
 
+/// iOS and iPadOS apps keep user progress that is often not stored elsewhere, so
+/// their containers are reviewed explicitly and never joined to the smart
+/// recommendation.
+pub(super) fn is_wrapped_application_container(candidate: &ApplicationLeftoverCandidate) -> bool {
+    let container_root = current_platform()
+        .user_directories()
+        .ok()
+        .map(|directories| directories.home_directory().join("Library/Containers"));
+    container_root
+        .and_then(|root| find_container_path(&root, &candidate.application_identifier))
+        .and_then(|path| {
+            path.file_name()
+                .map(|name| name.to_string_lossy().into_owned())
+        })
+        .is_some_and(|name| is_uuid_directory_name(&name))
+}
+
 pub(super) fn candidate_process_names(candidate: &ApplicationLeftoverCandidate) -> Vec<String> {
     process_identity_names_from_parts(
         &candidate.application_name,
@@ -605,7 +677,8 @@ pub(super) fn revalidate_candidate(candidate: &ApplicationLeftoverCandidate) -> 
         .home_directory()
         .join("Library");
     let container_root = library.join("Containers");
-    let container_path = container_root.join(&candidate.application_identifier);
+    let container_path = find_container_path(&container_root, &candidate.application_identifier)
+        .ok_or_else(|| "application container is no longer available".to_string())?;
     let path_is_expected = if candidate.source == ApplicationLeftoverSource::SandboxContainer {
         path == container_path
     } else {
@@ -667,7 +740,16 @@ mod tests {
     }
 
     fn write_container(root: &Path, identifier: &str, former_bundle: &Path) -> PathBuf {
-        let container = root.join(identifier);
+        write_container_in(root, identifier, identifier, former_bundle)
+    }
+
+    fn write_container_in(
+        root: &Path,
+        directory_name: &str,
+        identifier: &str,
+        former_bundle: &Path,
+    ) -> PathBuf {
+        let container = root.join(directory_name);
         fs::create_dir_all(container.join("Data/Library"))
             .expect("the container fixture should be created");
         fs::write(container.join("Data/Library/cache.bin"), b"fixture")
@@ -761,6 +843,157 @@ mod tests {
                 .is_none()
         );
         fs::remove_dir_all(root).expect("the fixture should be removed");
+    }
+
+    /// Diagnostic only: evaluates the real containers against the real installed
+    /// application list without the completeness gate of the production scan, so
+    /// the identity resolution can be inspected on a machine whose inventory is
+    /// partial.
+    #[test]
+    #[ignore = "scans the real user Library containers and the installed application inventory"]
+    fn real_container_scan_reports_only_uninstalled_owners() {
+        let inventory = crate::system_inventory::SystemInventoryContext::capture().inventory;
+        let processes = ProcessSnapshot::capture().unwrap_or_default();
+        let scan = scan_candidates(&inventory, &processes).expect("the real scan should complete");
+        let wrapped = scan
+            .candidates
+            .iter()
+            .filter(|candidate| candidate.source == ApplicationLeftoverSource::SandboxContainer)
+            .filter(|candidate| {
+                Path::new(&candidate.path)
+                    .file_name()
+                    .is_some_and(|name| is_uuid_directory_name(&name.to_string_lossy()))
+            })
+            .count();
+        println!(
+            "leftover_scan candidates={} bytes={} wrapped_uuid_containers={} skipped={}",
+            scan.candidates.len(),
+            scan.candidates
+                .iter()
+                .map(|candidate| candidate.bytes)
+                .sum::<u64>(),
+            wrapped,
+            scan.skipped_count
+        );
+        for candidate in &scan.candidates {
+            println!(
+                "leftover_candidate source={} bytes={} id={}",
+                candidate.source.stable_code(),
+                candidate.bytes,
+                candidate.application_identifier
+            );
+        }
+    }
+
+    const WRAPPED_APP_DIRECTORY: &str = "192AE8F2-A269-451D-BB15-22AD702A35E0";
+
+    #[test]
+    fn uuid_container_resolves_identity_from_metadata_plist() {
+        let root = fixture_path("uuid-orphan");
+        fs::create_dir_all(&root).expect("the fixture root should be created");
+        let wrapper = root.join("Wrapper/Game.app");
+        let container = write_container_in(
+            &root,
+            WRAPPED_APP_DIRECTORY,
+            "com.example.game.ios",
+            &wrapper,
+        );
+        let inventory = SystemInventorySnapshot::fixture(Vec::new(), true);
+        let processes = ProcessSnapshot::default();
+
+        let candidates = evaluate_container(&root, &container, &inventory, &processes)
+            .expect("the UUID container should be evaluated")
+            .expect("the orphan should be reported");
+        let candidate = candidates
+            .iter()
+            .find(|candidate| candidate.source == ApplicationLeftoverSource::SandboxContainer)
+            .expect("the sandbox container should be reported");
+
+        assert_eq!(candidate.application_identifier, "com.example.game.ios");
+        assert_eq!(candidate.application_name, "Game");
+        assert!(candidate.path.ends_with(WRAPPED_APP_DIRECTORY));
+        assert!(!candidate.default_selected);
+        assert_eq!(
+            find_container_path(&root, "com.example.game.ios"),
+            Some(container)
+        );
+        fs::remove_dir_all(root).expect("the fixture should be removed");
+    }
+
+    #[test]
+    fn uuid_container_of_installed_application_or_extension_is_kept() {
+        let root = fixture_path("uuid-installed");
+        fs::create_dir_all(&root).expect("the fixture root should be created");
+        let app = write_container_in(
+            &root,
+            WRAPPED_APP_DIRECTORY,
+            "com.example.game.ios",
+            &root.join("Wrapper/Game.app"),
+        );
+        let extension = write_container_in(
+            &root,
+            "2F3AD7CD-0B19-400E-A79E-5A4D1F25CAA3",
+            "com.example.game.ios.widget",
+            &root.join("Wrapper/Game.app"),
+        );
+        let inventory = SystemInventorySnapshot::fixture(
+            vec![InstalledApplication {
+                uninstall_diagnostic: None,
+                catalog_identifier: "macos-bundle:/Applications/Game.app".to_string(),
+                source_identities: Vec::new(),
+                primary_identifier: "com.example.game.ios".to_string(),
+                identifiers: vec!["com.example.game.ios".to_string()],
+                name: "Game".to_string(),
+                version: None,
+                publisher: None,
+                estimated_bytes: 0,
+                last_used_at_ms: None,
+                installed_at_ms: None,
+                icon_path: None,
+                bundle_path: Some(PathBuf::from("/Applications/Game.app")),
+                executable_paths: Vec::new(),
+                uninstall_registration: None,
+            }],
+            true,
+        );
+        let processes = ProcessSnapshot::default();
+
+        for container in [app, extension] {
+            assert!(
+                evaluate_container(&root, &container, &inventory, &processes)
+                    .expect("the container should be evaluated")
+                    .is_none()
+            );
+        }
+        fs::remove_dir_all(root).expect("the fixture should be removed");
+    }
+
+    #[test]
+    fn apple_identifiers_are_never_orphans() {
+        let root = fixture_path("apple");
+        fs::create_dir_all(&root).expect("the fixture root should be created");
+        let container = write_container(&root, "com.apple.tips", &root.join("Removed.app"));
+        let inventory = SystemInventorySnapshot::fixture(Vec::new(), true);
+        let processes = ProcessSnapshot::default();
+
+        assert!(
+            evaluate_container(&root, &container, &inventory, &processes)
+                .expect("the container should be evaluated")
+                .is_none()
+        );
+        fs::remove_dir_all(root).expect("the fixture should be removed");
+    }
+
+    #[test]
+    fn uuid_directory_name_requires_the_canonical_shape() {
+        assert!(is_uuid_directory_name(WRAPPED_APP_DIRECTORY));
+        assert!(!is_uuid_directory_name("com.example.game.ios"));
+        assert!(!is_uuid_directory_name(
+            "192AE8F2-A269-451D-BB15-22AD702A35E"
+        ));
+        assert!(!is_uuid_directory_name(
+            "192AE8F2-A269-451D-BB15-22AD702A35EZ"
+        ));
     }
 
     #[test]
