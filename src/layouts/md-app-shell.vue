@@ -71,7 +71,7 @@ import { duplicateFileDeleteNotification } from './components/duplicate-file-del
 
 const MdFileDeleteResultDialog = defineAsyncComponent(() => import('./components/md-file-delete-result-dialog.vue'));
 
-// Cleanup is the startup page. Secondary pages remain separate chunks, while
+// Overview is the startup page and loads at once; cleanup stays eager because it is its main destination. Secondary pages remain separate chunks, while
 // idle preloading and guarded navigation prevent their first render from
 // replacing the current page with an empty async-component placeholder.
 const loadAnalysisPage = () => import('@/pages/analysis/index.vue');
@@ -80,6 +80,7 @@ const loadDeveloperEnvironmentsPage = () => import('@/pages/developer-environmen
 const loadDuplicateFilesPage = () => import('@/pages/duplicate-files/index.vue');
 const loadHistoryPage = () => import('@/pages/history/index.vue');
 const loadLargeFilesPage = () => import('@/pages/large-files/index.vue');
+const loadOverviewPage = () => import('@/pages/overview/index.vue');
 const loadMemoryAnalysisPage = () => import('@/pages/memory-analysis/index.vue');
 const loadOpenFileHoldersPage = () => import('@/pages/open-file-holders/index.vue');
 const loadPrivacyPage = () => import('@/pages/privacy/index.vue');
@@ -97,6 +98,7 @@ const pageLoaders: Partial<Record<PageId, () => Promise<unknown>>> = {
   [PAGE_IDS.largeFiles]: loadLargeFilesPage,
   [PAGE_IDS.memoryAnalysis]: loadMemoryAnalysisPage,
   [PAGE_IDS.openFileHolders]: loadOpenFileHoldersPage,
+  [PAGE_IDS.overview]: loadOverviewPage,
   [PAGE_IDS.privacy]: loadPrivacyPage,
   [PAGE_IDS.settings]: loadSettingsPage,
   [PAGE_IDS.staleAgentSessions]: loadStaleAgentSessionsPage,
@@ -112,6 +114,9 @@ const HistoryPage = defineAsyncComponent(loadHistoryPage);
 const LargeFilesPage = defineAsyncComponent(loadLargeFilesPage);
 const MemoryAnalysisPage = defineAsyncComponent(loadMemoryAnalysisPage);
 const OpenFileHoldersPage = defineAsyncComponent(loadOpenFileHoldersPage);
+const OverviewPage = defineAsyncComponent(loadOverviewPage);
+// The startup page must not wait for the idle preload before its first render.
+void loadOverviewPage();
 const PrivacyPage = defineAsyncComponent(loadPrivacyPage);
 const SettingsPage = defineAsyncComponent(loadSettingsPage);
 const StaleAgentSessionsPage = defineAsyncComponent(loadStaleAgentSessionsPage);
@@ -767,7 +772,16 @@ async function cancelDeepCleanup() {
     />
     <div class="content-shell">
       <KeepAlive>
-        <SystemOptimizationPage v-if="store.currentPage === PAGE_IDS.systemOptimization" />
+        <OverviewPage
+          v-if="store.currentPage === PAGE_IDS.overview"
+          :disk="store.disk"
+          :scan="cleanupStore.scan"
+          :scanning="cleanupBusy"
+          :history="localizedHistory"
+          @navigate="navigate"
+          @scan="scanCleanup(cleanupStore.scanScope)"
+        />
+        <SystemOptimizationPage v-else-if="store.currentPage === PAGE_IDS.systemOptimization" />
         <SystemMaintenancePage v-else-if="store.currentPage === PAGE_IDS.systemMaintenance" />
         <CleanupPage
           v-else-if="store.currentPage === PAGE_IDS.cleanup"

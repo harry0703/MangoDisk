@@ -127,6 +127,7 @@ pub use storage::analysis::{
     AnalysisRemainderRequest, AnalysisResult, AnalysisScanMode, AnalysisService,
     DirectoryEntryInfo, ANALYSIS_SCAN_POLICY_VERSION,
 };
+pub use storage::disk_space_history::{DiskSpaceHistory, DiskSpaceSample};
 pub use storage::duplicates::{
     DuplicateEntryDeletePolicy, DuplicateFileEntry, DuplicateFileService, DuplicateFilesResult,
     DuplicateGroup, DuplicateGroupBatch, DuplicateGroupPage, DuplicateScanLocation,

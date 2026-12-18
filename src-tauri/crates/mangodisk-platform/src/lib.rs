@@ -14,6 +14,7 @@ mod browser_profile;
 mod command;
 mod contracts;
 mod current;
+pub mod device_information;
 pub mod diagnostics;
 #[cfg(windows)]
 mod disk_cleanup_helper;

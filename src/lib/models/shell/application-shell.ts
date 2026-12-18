@@ -58,6 +58,7 @@ export const PROJECT_LINKS = {
 } as const;
 
 export const PAGE_IDS = {
+  overview: 'overview',
   systemOptimization: 'system-optimization',
   systemMaintenance: 'system-maintenance',
   cleanup: 'cleanup',
@@ -95,6 +96,13 @@ export function isPageAvailableOnPlatform(page: PageId, platform: string): boole
   if (MACOS_ONLY_PAGES.has(page)) return platform === 'macos';
   return platform !== 'linux' || !LINUX_UNAVAILABLE_PAGES.has(page);
 }
+
+/** The home page stands above the titled groups and has no group heading. */
+export const OVERVIEW_NAV_GROUP = {
+  id: 'overview',
+  titleKey: null,
+  items: [{ id: PAGE_IDS.overview, icon: ICON_NAMES.home }],
+} as const;
 
 export const PRIMARY_NAV_GROUPS = [
   {

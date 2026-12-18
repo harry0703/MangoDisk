@@ -106,6 +106,7 @@
     }
   },
   "navigation": {
+    "overview": "概览",
     "system-optimization": "系统优化",
     "system-maintenance": "系统维护",
     "cleanup": "深度清理",
@@ -301,6 +302,69 @@
     "storage": "存储空间",
     "privacy": "隐私与安全",
     "system": "系统工具"
+  },
+  "overviewPage": {
+    "title": "概览",
+    "memory": "内存",
+    "deviceStatus": {
+      "title": "设备状态",
+      "openPanel": "打开系统监视器",
+      "cpuTemperature": "CPU 温度",
+      "read": "读取",
+      "write": "写入",
+      "showDetails": "查看详情：{metric}"
+    },
+    "deviceInformation": {
+      "title": "设备信息",
+      "name": "名称",
+      "model": "型号",
+      "system": "系统",
+      "uptime": "运行时间",
+      "cores": "{count} 核心",
+      "threads": "{count} 线程",
+      "uptimeDays": "{count} 天",
+      "uptimeHours": "{count} 小时",
+      "uptimeMinutes": "{count} 分钟"
+    },
+    "cleanup": {
+      "title": "空间清理",
+      "hint": "此数值来自本次会话中最近一次深度清理扫描。实际释放的空间取决于清理结果",
+      "about": "关于此数值",
+      "recommended": "推荐清理",
+      "notChecked": "尚未检查",
+      "checkedAt": "{volume} · 检查时间：{time}",
+      "checkAndClean": "检查并清理",
+      "scan": "扫描",
+      "rescan": "重新扫描"
+    },
+    "disk": {
+      "title": "磁盘空间",
+      "free": "可用空间",
+      "total": "总计 {size}",
+      "used": "已用 {size}",
+      "analysis": "空间分析"
+    },
+    "history": {
+      "title": "历史",
+      "cleanups": "清理",
+      "diskSpace": "磁盘空间",
+      "period": "时间范围",
+      "days": "{count} 天",
+      "openHistory": "历史",
+      "removed": "已删除数据",
+      "cleanupCount": "清理次数：{count}",
+      "cleanupChart": "每日删除的数据量",
+      "emptyCleanups": "最近 {days} 天没有清理记录",
+      "emptyCleanupsHint": "在 MangoDisk 中执行的清理会显示在这里",
+      "available": "可用",
+      "lessOverPeriod": "此期间减少 {size}",
+      "moreOverPeriod": "此期间增加 {size}",
+      "unchanged": "此期间无变化",
+      "diskSpaceChart": "可用空间变化",
+      "emptyDisk": "数据尚不足",
+      "emptyDiskHint": "MangoDisk 运行时会记录可用空间。完成两次记录后将显示图表",
+      "loading": "正在加载…"
+    }
   },
   "systemMaintenance": {
     "title": "系统维护",

@@ -159,17 +159,19 @@ const localeChunkLimitOverrides = new Map([
   // are re-measured and rounded up to 32 raw / 16 gzip bytes; application limits stay fixed.
   // Junk-finder rules (Android emulator, Chrome model, Final Cut Pro, nvm) add five rule entries per
   // locale. Only exceeded locale sizes are re-measured and rounded up to 32 raw / 16 gzip bytes.
-  ['fr-fr', { bytes: 365568, gzipBytes: 74240 }],
-  ['de-de', { bytes: 353824, gzipBytes: 74720 }],
-  ['es-es', { bytes: 355552, gzipBytes: 72336 }],
-  ['pt-br', { bytes: 348832, gzipBytes: 71264 }],
-  ['ko-kr', { bytes: 349472, gzipBytes: 70832 }],
-  ['ja-jp', { bytes: 382560, gzipBytes: 73776 }],
-  ['ru-ru', { bytes: 460896, gzipBytes: 83440 }],
-  ['zh-cn', { bytes: 300832, gzipBytes: 68480 }],
-  ['zh-tw', { bytes: 306112, gzipBytes: 69024 }],
-  ['tr-tr', { bytes: 342304, gzipBytes: 69968 }],
-  ['en-us', { bytes: 313408, gzipBytes: 64080 }],
+  // The Overview page adds about 65 localized strings per locale. Measured sizes are rounded up
+  // to 32 raw / 16 gzip bytes; application chunk limits stay fixed.
+  ['fr-fr', { bytes: 369088, gzipBytes: 74976 }],
+  ['de-de', { bytes: 357248, gzipBytes: 75440 }],
+  ['es-es', { bytes: 358976, gzipBytes: 73088 }],
+  ['pt-br', { bytes: 352288, gzipBytes: 72000 }],
+  ['ko-kr', { bytes: 352832, gzipBytes: 71568 }],
+  ['ja-jp', { bytes: 386080, gzipBytes: 74512 }],
+  ['ru-ru', { bytes: 465184, gzipBytes: 84304 }],
+  ['zh-cn', { bytes: 303904, gzipBytes: 69152 }],
+  ['zh-tw', { bytes: 309248, gzipBytes: 69712 }],
+  ['tr-tr', { bytes: 345568, gzipBytes: 70688 }],
+  ['en-us', { bytes: 316672, gzipBytes: 64736 }],
 ]);
 
 function fail(message) {

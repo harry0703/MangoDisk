@@ -106,6 +106,7 @@
     }
   },
   "navigation": {
+    "overview": "Übersicht",
     "system-optimization": "Optimierung",
     "system-maintenance": "Wartung",
     "cleanup": "Bereinigung",
@@ -301,6 +302,69 @@
     "storage": "Speicher",
     "privacy": "Datenschutz und Sicherheit",
     "system": "Systemtools"
+  },
+  "overviewPage": {
+    "title": "Übersicht",
+    "memory": "RAM",
+    "deviceStatus": {
+      "title": "Gerätestatus",
+      "openPanel": "Systemmonitor öffnen",
+      "cpuTemperature": "CPU-Temp",
+      "read": "Lesen",
+      "write": "Schreiben",
+      "showDetails": "Details anzeigen: {metric}"
+    },
+    "deviceInformation": {
+      "title": "Geräteinformationen",
+      "name": "Name",
+      "model": "Modell",
+      "system": "System",
+      "uptime": "Betriebszeit",
+      "cores": "{count} Kern | {count} Kerne",
+      "threads": "{count} Thread | {count} Threads",
+      "uptimeDays": "{count} Tg",
+      "uptimeHours": "{count} Std",
+      "uptimeMinutes": "{count} Min"
+    },
+    "cleanup": {
+      "title": "Speicher bereinigen",
+      "hint": "Diese Zahl stammt vom letzten Deep-Cleanup-Scan in dieser Sitzung. Der tatsächlich freigegebene Speicher hängt vom Ergebnis der Bereinigung ab",
+      "about": "Zu dieser Zahl",
+      "recommended": "Empfohlene Bereinigung",
+      "notChecked": "Noch nicht geprüft",
+      "checkedAt": "{volume} · Geprüft: {time}",
+      "checkAndClean": "Prüfen und bereinigen",
+      "scan": "Scannen",
+      "rescan": "Erneut scannen"
+    },
+    "disk": {
+      "title": "Speicherplatz",
+      "free": "Freier Speicher",
+      "total": "Gesamt {size}",
+      "used": "Belegt {size}",
+      "analysis": "Speicheranalyse"
+    },
+    "history": {
+      "title": "Verlauf",
+      "cleanups": "Bereinigungen",
+      "diskSpace": "Speicherplatz",
+      "period": "Zeitraum",
+      "days": "{count} Tag | {count} Tage",
+      "openHistory": "Verlauf",
+      "removed": "Entfernte Daten",
+      "cleanupCount": "Bereinigungen: {count}",
+      "cleanupChart": "Entfernte Daten pro Tag",
+      "emptyCleanups": "Keine Bereinigungen in den letzten {days} Tagen",
+      "emptyCleanupsHint": "Bereinigungen, die Sie in MangoDisk ausführen, erscheinen hier",
+      "available": "verfügbar",
+      "lessOverPeriod": "{size} weniger im Zeitraum",
+      "moreOverPeriod": "{size} mehr im Zeitraum",
+      "unchanged": "Keine Änderung im Zeitraum",
+      "diskSpaceChart": "Freier Speicher im Zeitverlauf",
+      "emptyDisk": "Noch nicht genug Daten",
+      "emptyDiskHint": "MangoDisk erfasst den freien Speicher, solange es läuft. Das Diagramm erscheint nach zwei Messungen",
+      "loading": "Wird geladen …"
+    }
   },
   "systemMaintenance": {
     "title": "Systemwartung",

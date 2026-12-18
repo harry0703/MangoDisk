@@ -58,6 +58,7 @@ const dynamicKeyGroups = {
     'frequencyActive',
   ],
   navigation: [
+    'overview',
     'system-optimization',
     'system-maintenance',
     'cleanup',

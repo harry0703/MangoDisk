@@ -106,6 +106,7 @@
     }
   },
   "navigation": {
+    "overview": "總覽",
     "system-optimization": "系統最佳化",
     "system-maintenance": "系統維護",
     "cleanup": "深度清理",
@@ -301,6 +302,69 @@
     "storage": "儲存空間",
     "privacy": "隱私與安全",
     "system": "系統工具"
+  },
+  "overviewPage": {
+    "title": "總覽",
+    "memory": "記憶體",
+    "deviceStatus": {
+      "title": "裝置狀態",
+      "openPanel": "開啟系統監視器",
+      "cpuTemperature": "CPU 溫度",
+      "read": "讀取",
+      "write": "寫入",
+      "showDetails": "檢視詳細資料：{metric}"
+    },
+    "deviceInformation": {
+      "title": "裝置資訊",
+      "name": "名稱",
+      "model": "型號",
+      "system": "系統",
+      "uptime": "運作時間",
+      "cores": "{count} 核心",
+      "threads": "{count} 執行緒",
+      "uptimeDays": "{count} 天",
+      "uptimeHours": "{count} 小時",
+      "uptimeMinutes": "{count} 分鐘"
+    },
+    "cleanup": {
+      "title": "空間清理",
+      "hint": "此數值來自本次工作階段中最近一次深度清理掃描。實際釋放的空間取決於清理結果",
+      "about": "關於此數值",
+      "recommended": "建議清理",
+      "notChecked": "尚未檢查",
+      "checkedAt": "{volume} · 檢查時間：{time}",
+      "checkAndClean": "檢查並清理",
+      "scan": "掃描",
+      "rescan": "重新掃描"
+    },
+    "disk": {
+      "title": "磁碟空間",
+      "free": "可用空間",
+      "total": "總計 {size}",
+      "used": "已用 {size}",
+      "analysis": "空間分析"
+    },
+    "history": {
+      "title": "歷史記錄",
+      "cleanups": "清理",
+      "diskSpace": "磁碟空間",
+      "period": "時間範圍",
+      "days": "{count} 天",
+      "openHistory": "歷史記錄",
+      "removed": "已刪除資料",
+      "cleanupCount": "清理次數：{count}",
+      "cleanupChart": "每日刪除的資料量",
+      "emptyCleanups": "最近 {days} 天沒有清理記錄",
+      "emptyCleanupsHint": "在 MangoDisk 中執行的清理會顯示在這裡",
+      "available": "可用",
+      "lessOverPeriod": "此期間減少 {size}",
+      "moreOverPeriod": "此期間增加 {size}",
+      "unchanged": "此期間無變化",
+      "diskSpaceChart": "可用空間變化",
+      "emptyDisk": "資料尚不足",
+      "emptyDiskHint": "MangoDisk 執行時會記錄可用空間。完成兩次記錄後將顯示圖表",
+      "loading": "載入中…"
+    }
   },
   "systemMaintenance": {
     "title": "系統維護",
