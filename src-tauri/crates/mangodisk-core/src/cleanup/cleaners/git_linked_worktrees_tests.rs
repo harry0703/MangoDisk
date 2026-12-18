@@ -54,6 +54,14 @@ fn commit_file(directory: &Path, name: &str, contents: &str) {
     git(directory, &["commit", "--quiet", "-m", name]);
 }
 
+/// Canonicalizes to resolve macOS `/var` -> `/private/var`, then drops the Windows verbatim
+/// `\\?\` prefix: Git reads `\\?\C:\...` as a UNC host and prints worktrees without it.
+fn fixture_base(root: &Path) -> PathBuf {
+    PathBuf::from(crate::filesystem::metadata::display_path(
+        &fs::canonicalize(root).unwrap(),
+    ))
+}
+
 struct Fixture {
     root: tempfile::TempDir,
     repository: PathBuf,
@@ -65,11 +73,7 @@ impl Fixture {
     /// detached-local, and gone (directory deleted so Git marks it prunable).
     fn new() -> Self {
         let root = tempfile::tempdir().unwrap();
-        // Canonicalize to resolve macOS `/var` -> `/private/var`, then drop the Windows verbatim
-        // `\\?\` prefix: Git reads `\\?\C:\...` as a UNC host and rejects the remote URL.
-        let base = PathBuf::from(crate::filesystem::metadata::display_path(
-            &fs::canonicalize(root.path()).unwrap(),
-        ));
+        let base = fixture_base(root.path());
         let remote = base.join("remote.git");
         let repository = base.join("repository");
         fs::create_dir_all(&remote).unwrap();
@@ -132,7 +136,7 @@ impl Fixture {
     }
 
     fn path(&self, name: &str) -> PathBuf {
-        fs::canonicalize(self.root.path()).unwrap().join(name)
+        fixture_base(self.root.path()).join(name)
     }
 
     fn candidates(&self) -> Vec<WorktreeCandidate> {
