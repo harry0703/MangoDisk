@@ -2,10 +2,10 @@
   <img src="public/mangodisk.svg" width="40" alt="MangoDisk application icon"> MangoDisk
 </h1>
 
-<p align="center">Disk cleanup and storage analysis for <b>macOS</b>, <b>Windows</b>, and <b>Linux</b></p>
+<p align="center">Open-source disk cleanup and storage analysis for <b>macOS</b>, <b>Windows</b>, and <b>Linux</b></p>
 
 <p align="center">
-  English · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.ru.md">Русский</a>
+  English · <a href="README.zh-CN.md">简体中文</a> · <a href="README.zh-TW.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.ru.md">Русский</a> · <a href="README.pt-BR.md">Português (Brasil)</a>
 </p>
 
 <p align="center">
@@ -20,18 +20,26 @@
 <p align="center">
   <a href="https://mangodisk.app/">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://assets.mangodisk.app/images/screenshots/en/dark-00-overview.jpg?ver=2.1.1">
-      <source media="(prefers-color-scheme: light)" srcset="https://assets.mangodisk.app/images/screenshots/en/light-00-overview.jpg?ver=2.1.1">
-      <img src="https://assets.mangodisk.app/images/screenshots/en/light-00-overview.jpg?ver=2.1.1" width="1200" alt="MangoDisk Overview dashboard">
+      <source media="(prefers-color-scheme: dark)" srcset="https://assets.mangodisk.app/images/screenshots/en/dark-00-overview.jpg?ver=3.0.0">
+      <source media="(prefers-color-scheme: light)" srcset="https://assets.mangodisk.app/images/screenshots/en/light-00-overview.jpg?ver=3.0.0">
+      <img src="https://assets.mangodisk.app/images/screenshots/en/light-00-overview.jpg?ver=3.0.0" width="1200" alt="MangoDisk Overview dashboard">
     </picture>
   </a>
 </p>
 
+<p align="center">
+  <a href="https://mangodisk.app/download">
+    <img src="https://img.shields.io/badge/Download%20MangoDisk-238636?style=for-the-badge" alt="Download MangoDisk">
+  </a>
+  <br>
+  <a href="https://github.com/harry0703/MangoDisk/releases/latest">GitHub Releases</a> · <a href="#download-and-installation">Installation guide</a>
+</p>
+
 ## What MangoDisk Can Do
 
-> **Storage**
+### Storage
 
-### 1. Deep Cleanup
+#### 1. Deep Cleanup
 
 Find caches, build artifacts, and local AI models left by apps and developer tools, even in hidden folders.
 
@@ -47,85 +55,71 @@ Find caches, build artifacts, and local AI models left by apps and developer too
 
 Start with the recommended items or review them one by one. See how much space you can free before you clean.
 
-### 2. Large File Cleanup
+#### 2. Large File Cleanup
 
 Find the files taking up the most space, from old installers to videos and archives, without digging through folders.
 
-### 3. Duplicate File Cleanup
+#### 3. Duplicate File Cleanup
 
 MangoDisk compares file contents to find exact duplicates, even when filenames differ. Smart selection keeps at least one copy in each group.
 
-### 4. Disk Space Analysis
+#### 4. Disk Space Analysis
 
-#### Space Distribution
+##### Space Distribution
 
 See where your storage goes. Switch between a **treemap** and a **sunburst chart**, set the folder depth, and use the file list to drill down to the largest folders and files.
 
-#### Space Changes
+##### Space Changes
 
 Wondering where your free space went? Turn on scan history and compare two scans of the same drive or folder to see what grew or shrank. Scan again after cleaning to check where you freed up space.
 
-> **Privacy & Security**
+### Privacy & Security
 
-### 5. Privacy Cleanup
+#### 5. Privacy Cleanup
 
 Clear browsing and search history, cookies, recent items, and clipboard contents to remove traces of activity left by browsers, apps, and the system.
 
-> **System Tools**
+### System Tools
 
-### 6. Application Uninstall and Cleanup
+#### 6. Application Uninstall and Cleanup
 
 Remove apps along with their caches, settings, and leftover files. MangoDisk takes extra care with locations that may contain personal files.
 
-### 7. Startup Item Management
+#### 7. Startup Item Management
 
 Disable startup items you don’t need to shorten startup times and reduce background activity. You can enable them again whenever you need them.
 
-### 8. System Optimization
+#### 8. System Optimization
 
 Adjust system settings for better performance, more privacy, or a setup that suits the way you work.
 
-### 9. System Maintenance
+#### 9. System Maintenance
 
 Fix common issues with search, icons, audio, or network connections without troubleshooting manually or running commands.
 
-### 10. Context Menus (Windows)
+#### 10. Context Menus (Windows)
 
 Browse right-click menu entries by location or app. Disable, restore, or remove supported entries, and tailor menus to individual file types.
 
 Add shortcuts for everyday actions such as copying a path, opening a terminal, or launching system tools.
 
-> **Activity**
+### Activity
 
-### 11. Operation History
+#### 11. Operation History
 
 Review past cleanups and system changes. See how much space you freed, which actions completed, and what still needs attention.
 
-## Resource Usage and Memory Management
+## System Monitoring
 
 Track CPU, GPU, memory, network, and disk activity in real time. On supported hardware, check temperature, power use, battery status, and disk health.
-
-Find and quit apps using too many resources, or free memory manually or automatically.
 
 Keep an eye on your system from the menu bar, taskbar, system tray, or a floating desktop window. Choose which metrics to show and how they look.
 
 ## AI Explanations
 
-Unsure what an item does or what changing it might affect? Ask for an explanation next to the item. It uses the item’s description and scan results to explain its purpose and what to consider before acting. Available for built-in Deep Cleanup rules, Privacy Cleanup, Startup Item Management, System Optimization, and System Maintenance.
+Unsure what an item does or what changing it might affect? Ask for an explanation next to the item. It uses the item’s description and scan results to explain its purpose and what to consider before acting.
 
-## Safety and Rules
-
-> [!IMPORTANT]
-> **MangoDisk puts data safety first.**
-> Cleanup rules and system optimizations ship only after their safe operating limits are defined and tested on real systems.
-
-Scans are read-only by default. Before cleaning, deleting files, uninstalling apps, or changing system settings, MangoDisk shows what will change and asks for confirmation. Results are saved to Operation History.
-
-System Optimization runs only built-in, tested settings. MangoDisk checks the setting after applying it and warns you beforehand about risks, administrator access, or a restart.
-
-MangoDisk maintains its own cleanup rules. Third-party projects can suggest areas to investigate. Each new rule is checked against reliable sources and tested on real systems before inclusion.
-
-The rules and their revision history are public. [Browse the MangoDisk cleanup rules](https://github.com/harry0703/MangoDisk/tree/main/src-tauri/crates/mangodisk-core/rules).
+Available for built-in Deep Cleanup rules, Privacy Cleanup, Startup Item Management, System Optimization, and System Maintenance.
 
 ## Screenshots
 
@@ -136,9 +130,9 @@ The rules and their revision history are public. [Browse the MangoDisk cleanup r
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://assets.mangodisk.app/images/screenshots/en/dark-01-deep-cleanup.jpg?ver=2.1.1">
-    <source media="(prefers-color-scheme: light)" srcset="https://assets.mangodisk.app/images/screenshots/en/light-01-deep-cleanup.jpg?ver=2.1.1">
-    <img src="https://assets.mangodisk.app/images/screenshots/en/light-01-deep-cleanup.jpg?ver=2.1.1" width="1200" alt="MangoDisk Deep Cleanup interface">
+    <source media="(prefers-color-scheme: dark)" srcset="https://assets.mangodisk.app/images/screenshots/en/dark-01-deep-cleanup.jpg?ver=3.0.0">
+    <source media="(prefers-color-scheme: light)" srcset="https://assets.mangodisk.app/images/screenshots/en/light-01-deep-cleanup.jpg?ver=3.0.0">
+    <img src="https://assets.mangodisk.app/images/screenshots/en/light-01-deep-cleanup.jpg?ver=3.0.0" width="1200" alt="MangoDisk Deep Cleanup interface">
   </picture>
 </p>
 
@@ -148,11 +142,11 @@ The rules and their revision history are public. [Browse the MangoDisk cleanup r
 </p>
 
 <p align="center">
-  <a href="https://assets.mangodisk.app/images/screenshots/en/light-05-disk-space-analysis.jpg?ver=2.1.1" target="_blank" rel="noopener noreferrer">
+  <a href="https://assets.mangodisk.app/images/screenshots/en/light-05-disk-space-analysis.jpg?ver=3.0.0" target="_blank" rel="noopener noreferrer">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://assets.mangodisk.app/images/screenshots/en/dark-05-disk-space-analysis.jpg?ver=2.1.1">
-      <source media="(prefers-color-scheme: light)" srcset="https://assets.mangodisk.app/images/screenshots/en/light-05-disk-space-analysis.jpg?ver=2.1.1">
-      <img src="https://assets.mangodisk.app/images/screenshots/en/light-05-disk-space-analysis.jpg?ver=2.1.1" width="1200" alt="MangoDisk Disk Space Analysis interface">
+      <source media="(prefers-color-scheme: dark)" srcset="https://assets.mangodisk.app/images/screenshots/en/dark-05-disk-space-analysis.jpg?ver=3.0.0">
+      <source media="(prefers-color-scheme: light)" srcset="https://assets.mangodisk.app/images/screenshots/en/light-05-disk-space-analysis.jpg?ver=3.0.0">
+      <img src="https://assets.mangodisk.app/images/screenshots/en/light-05-disk-space-analysis.jpg?ver=3.0.0" width="1200" alt="MangoDisk Disk Space Analysis interface">
     </picture>
   </a>
 </p>
@@ -163,11 +157,11 @@ The rules and their revision history are public. [Browse the MangoDisk cleanup r
 </p>
 
 <p align="center">
-  <a href="https://assets.mangodisk.app/images/screenshots/en/light-05-disk-space-analysis-space-changes.jpg?ver=2.1.1" target="_blank" rel="noopener noreferrer">
+  <a href="https://assets.mangodisk.app/images/screenshots/en/light-05-disk-space-analysis-space-changes.jpg?ver=3.0.0" target="_blank" rel="noopener noreferrer">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://assets.mangodisk.app/images/screenshots/en/dark-05-disk-space-analysis-space-changes.jpg?ver=2.1.1">
-      <source media="(prefers-color-scheme: light)" srcset="https://assets.mangodisk.app/images/screenshots/en/light-05-disk-space-analysis-space-changes.jpg?ver=2.1.1">
-      <img src="https://assets.mangodisk.app/images/screenshots/en/light-05-disk-space-analysis-space-changes.jpg?ver=2.1.1" width="1200" alt="MangoDisk Space Changes view comparing two scans">
+      <source media="(prefers-color-scheme: dark)" srcset="https://assets.mangodisk.app/images/screenshots/en/dark-05-disk-space-analysis-space-changes.jpg?ver=3.0.0">
+      <source media="(prefers-color-scheme: light)" srcset="https://assets.mangodisk.app/images/screenshots/en/light-05-disk-space-analysis-space-changes.jpg?ver=3.0.0">
+      <img src="https://assets.mangodisk.app/images/screenshots/en/light-05-disk-space-analysis-space-changes.jpg?ver=3.0.0" width="1200" alt="MangoDisk Space Changes view comparing two scans">
     </picture>
   </a>
 </p>
@@ -178,11 +172,11 @@ The rules and their revision history are public. [Browse the MangoDisk cleanup r
 </p>
 
 <p align="center">
-  <a href="https://assets.mangodisk.app/images/screenshots/en/light-system-monitoring-memory.jpg?ver=2.1.1" target="_blank" rel="noopener noreferrer">
+  <a href="https://assets.mangodisk.app/images/screenshots/en/light-system-monitoring-cpu-memory-disk.jpg?ver=3.0.0" target="_blank" rel="noopener noreferrer">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://assets.mangodisk.app/images/screenshots/en/dark-system-monitoring-memory.jpg?ver=2.1.1">
-      <source media="(prefers-color-scheme: light)" srcset="https://assets.mangodisk.app/images/screenshots/en/light-system-monitoring-memory.jpg?ver=2.1.1">
-      <img src="https://assets.mangodisk.app/images/screenshots/en/light-system-monitoring-memory.jpg?ver=2.1.1" width="720" alt="MangoDisk system monitoring and memory management">
+      <source media="(prefers-color-scheme: dark)" srcset="https://assets.mangodisk.app/images/screenshots/en/dark-system-monitoring-cpu-memory-disk.jpg?ver=3.0.0">
+      <source media="(prefers-color-scheme: light)" srcset="https://assets.mangodisk.app/images/screenshots/en/light-system-monitoring-cpu-memory-disk.jpg?ver=3.0.0">
+      <img src="https://assets.mangodisk.app/images/screenshots/en/light-system-monitoring-cpu-memory-disk.jpg?ver=3.0.0" width="1200" alt="The macOS menu bar and MangoDisk’s CPU, memory, and disk monitors">
     </picture>
   </a>
 </p>
@@ -192,22 +186,22 @@ The rules and their revision history are public. [Browse the MangoDisk cleanup r
     <td width="50%" align="center">
       <strong>Large File Cleanup</strong><br>
       <sub>Find the files taking up the most space</sub><br><br>
-      <a href="https://assets.mangodisk.app/images/screenshots/en/light-02-large-file-cleanup.jpg?ver=2.1.1" target="_blank" rel="noopener noreferrer">
+      <a href="https://assets.mangodisk.app/images/screenshots/en/light-02-large-file-cleanup.jpg?ver=3.0.0" target="_blank" rel="noopener noreferrer">
         <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="https://assets.mangodisk.app/images/screenshots/en/dark-02-large-file-cleanup.jpg?ver=2.1.1">
-          <source media="(prefers-color-scheme: light)" srcset="https://assets.mangodisk.app/images/screenshots/en/light-02-large-file-cleanup.jpg?ver=2.1.1">
-          <img src="https://assets.mangodisk.app/images/screenshots/en/light-02-large-file-cleanup.jpg?ver=2.1.1" width="100%" alt="MangoDisk Large File Cleanup interface">
+          <source media="(prefers-color-scheme: dark)" srcset="https://assets.mangodisk.app/images/screenshots/en/dark-02-large-file-cleanup.jpg?ver=3.0.0">
+          <source media="(prefers-color-scheme: light)" srcset="https://assets.mangodisk.app/images/screenshots/en/light-02-large-file-cleanup.jpg?ver=3.0.0">
+          <img src="https://assets.mangodisk.app/images/screenshots/en/light-02-large-file-cleanup.jpg?ver=3.0.0" width="100%" alt="MangoDisk Large File Cleanup interface">
         </picture>
       </a>
     </td>
     <td width="50%" align="center">
       <strong>Duplicate File Cleanup</strong><br>
       <sub>Remove exact duplicates and keep at least one copy per group</sub><br><br>
-      <a href="https://assets.mangodisk.app/images/screenshots/en/light-03-duplicate-cleanup.jpg?ver=2.1.1" target="_blank" rel="noopener noreferrer">
+      <a href="https://assets.mangodisk.app/images/screenshots/en/light-03-duplicate-cleanup.jpg?ver=3.0.0" target="_blank" rel="noopener noreferrer">
         <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="https://assets.mangodisk.app/images/screenshots/en/dark-03-duplicate-cleanup.jpg?ver=2.1.1">
-          <source media="(prefers-color-scheme: light)" srcset="https://assets.mangodisk.app/images/screenshots/en/light-03-duplicate-cleanup.jpg?ver=2.1.1">
-          <img src="https://assets.mangodisk.app/images/screenshots/en/light-03-duplicate-cleanup.jpg?ver=2.1.1" width="100%" alt="MangoDisk Duplicate File Cleanup interface">
+          <source media="(prefers-color-scheme: dark)" srcset="https://assets.mangodisk.app/images/screenshots/en/dark-03-duplicate-cleanup.jpg?ver=3.0.0">
+          <source media="(prefers-color-scheme: light)" srcset="https://assets.mangodisk.app/images/screenshots/en/light-03-duplicate-cleanup.jpg?ver=3.0.0">
+          <img src="https://assets.mangodisk.app/images/screenshots/en/light-03-duplicate-cleanup.jpg?ver=3.0.0" width="100%" alt="MangoDisk Duplicate File Cleanup interface">
         </picture>
       </a>
     </td>
@@ -216,22 +210,22 @@ The rules and their revision history are public. [Browse the MangoDisk cleanup r
     <td width="50%" align="center">
       <strong>Startup Item Management</strong><br>
       <sub>Disable startup items you don’t need</sub><br><br>
-      <a href="https://assets.mangodisk.app/images/screenshots/en/light-06-startup-items.jpg?ver=2.1.1" target="_blank" rel="noopener noreferrer">
+      <a href="https://assets.mangodisk.app/images/screenshots/en/light-06-startup-items.jpg?ver=3.0.0" target="_blank" rel="noopener noreferrer">
         <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="https://assets.mangodisk.app/images/screenshots/en/dark-06-startup-items.jpg?ver=2.1.1">
-          <source media="(prefers-color-scheme: light)" srcset="https://assets.mangodisk.app/images/screenshots/en/light-06-startup-items.jpg?ver=2.1.1">
-          <img src="https://assets.mangodisk.app/images/screenshots/en/light-06-startup-items.jpg?ver=2.1.1" width="100%" alt="MangoDisk Startup Item Management interface">
+          <source media="(prefers-color-scheme: dark)" srcset="https://assets.mangodisk.app/images/screenshots/en/dark-06-startup-items.jpg?ver=3.0.0">
+          <source media="(prefers-color-scheme: light)" srcset="https://assets.mangodisk.app/images/screenshots/en/light-06-startup-items.jpg?ver=3.0.0">
+          <img src="https://assets.mangodisk.app/images/screenshots/en/light-06-startup-items.jpg?ver=3.0.0" width="100%" alt="MangoDisk Startup Item Management interface">
         </picture>
       </a>
     </td>
     <td width="50%" align="center">
       <strong>Application Uninstall and Cleanup</strong><br>
       <sub>Remove apps and the files they leave behind</sub><br><br>
-      <a href="https://assets.mangodisk.app/images/screenshots/en/light-04-app-uninstaller.jpg?ver=2.1.1" target="_blank" rel="noopener noreferrer">
+      <a href="https://assets.mangodisk.app/images/screenshots/en/light-04-app-uninstaller.jpg?ver=3.0.0" target="_blank" rel="noopener noreferrer">
         <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="https://assets.mangodisk.app/images/screenshots/en/dark-04-app-uninstaller.jpg?ver=2.1.1">
-          <source media="(prefers-color-scheme: light)" srcset="https://assets.mangodisk.app/images/screenshots/en/light-04-app-uninstaller.jpg?ver=2.1.1">
-          <img src="https://assets.mangodisk.app/images/screenshots/en/light-04-app-uninstaller.jpg?ver=2.1.1" width="100%" alt="MangoDisk Application Uninstaller interface">
+          <source media="(prefers-color-scheme: dark)" srcset="https://assets.mangodisk.app/images/screenshots/en/dark-04-app-uninstaller.jpg?ver=3.0.0">
+          <source media="(prefers-color-scheme: light)" srcset="https://assets.mangodisk.app/images/screenshots/en/light-04-app-uninstaller.jpg?ver=3.0.0">
+          <img src="https://assets.mangodisk.app/images/screenshots/en/light-04-app-uninstaller.jpg?ver=3.0.0" width="100%" alt="MangoDisk Application Uninstaller interface">
         </picture>
       </a>
     </td>
@@ -240,22 +234,22 @@ The rules and their revision history are public. [Browse the MangoDisk cleanup r
     <td width="50%" align="center">
       <strong>System Optimization</strong><br>
       <sub>Adjust system settings for performance, privacy, and everyday use</sub><br><br>
-      <a href="https://assets.mangodisk.app/images/screenshots/en/light-07-system-optimization.jpg?ver=2.1.1" target="_blank" rel="noopener noreferrer">
+      <a href="https://assets.mangodisk.app/images/screenshots/en/light-07-system-optimization.jpg?ver=3.0.0" target="_blank" rel="noopener noreferrer">
         <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="https://assets.mangodisk.app/images/screenshots/en/dark-07-system-optimization.jpg?ver=2.1.1">
-          <source media="(prefers-color-scheme: light)" srcset="https://assets.mangodisk.app/images/screenshots/en/light-07-system-optimization.jpg?ver=2.1.1">
-          <img src="https://assets.mangodisk.app/images/screenshots/en/light-07-system-optimization.jpg?ver=2.1.1" width="100%" alt="MangoDisk System Optimization interface">
+          <source media="(prefers-color-scheme: dark)" srcset="https://assets.mangodisk.app/images/screenshots/en/dark-07-system-optimization.jpg?ver=3.0.0">
+          <source media="(prefers-color-scheme: light)" srcset="https://assets.mangodisk.app/images/screenshots/en/light-07-system-optimization.jpg?ver=3.0.0">
+          <img src="https://assets.mangodisk.app/images/screenshots/en/light-07-system-optimization.jpg?ver=3.0.0" width="100%" alt="MangoDisk System Optimization interface">
         </picture>
       </a>
     </td>
     <td width="50%" align="center">
       <strong>System Maintenance</strong><br>
       <sub>Fix common system issues</sub><br><br>
-      <a href="https://assets.mangodisk.app/images/screenshots/en/light-08-system-maintenance.jpg?ver=2.1.1" target="_blank" rel="noopener noreferrer">
+      <a href="https://assets.mangodisk.app/images/screenshots/en/light-08-system-maintenance.jpg?ver=3.0.0" target="_blank" rel="noopener noreferrer">
         <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="https://assets.mangodisk.app/images/screenshots/en/dark-08-system-maintenance.jpg?ver=2.1.1">
-          <source media="(prefers-color-scheme: light)" srcset="https://assets.mangodisk.app/images/screenshots/en/light-08-system-maintenance.jpg?ver=2.1.1">
-          <img src="https://assets.mangodisk.app/images/screenshots/en/light-08-system-maintenance.jpg?ver=2.1.1" width="100%" alt="MangoDisk System Maintenance interface">
+          <source media="(prefers-color-scheme: dark)" srcset="https://assets.mangodisk.app/images/screenshots/en/dark-08-system-maintenance.jpg?ver=3.0.0">
+          <source media="(prefers-color-scheme: light)" srcset="https://assets.mangodisk.app/images/screenshots/en/light-08-system-maintenance.jpg?ver=3.0.0">
+          <img src="https://assets.mangodisk.app/images/screenshots/en/light-08-system-maintenance.jpg?ver=3.0.0" width="100%" alt="MangoDisk System Maintenance interface">
         </picture>
       </a>
     </td>
@@ -264,18 +258,33 @@ The rules and their revision history are public. [Browse the MangoDisk cleanup r
     <td width="50%" align="center">
       <strong>Privacy Cleanup</strong><br>
       <sub>Clear activity traces left by browsers, apps, and the system</sub><br><br>
-      <a href="https://assets.mangodisk.app/images/screenshots/en/light-09-privacy-cleanup.jpg?ver=2.1.1" target="_blank" rel="noopener noreferrer">
+      <a href="https://assets.mangodisk.app/images/screenshots/en/light-09-privacy-cleanup.jpg?ver=3.0.0" target="_blank" rel="noopener noreferrer">
         <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="https://assets.mangodisk.app/images/screenshots/en/dark-09-privacy-cleanup.jpg?ver=2.1.1">
-          <source media="(prefers-color-scheme: light)" srcset="https://assets.mangodisk.app/images/screenshots/en/light-09-privacy-cleanup.jpg?ver=2.1.1">
-          <img src="https://assets.mangodisk.app/images/screenshots/en/light-09-privacy-cleanup.jpg?ver=2.1.1" width="100%" alt="MangoDisk Privacy Cleanup interface">
+          <source media="(prefers-color-scheme: dark)" srcset="https://assets.mangodisk.app/images/screenshots/en/dark-09-privacy-cleanup.jpg?ver=3.0.0">
+          <source media="(prefers-color-scheme: light)" srcset="https://assets.mangodisk.app/images/screenshots/en/light-09-privacy-cleanup.jpg?ver=3.0.0">
+          <img src="https://assets.mangodisk.app/images/screenshots/en/light-09-privacy-cleanup.jpg?ver=3.0.0" width="100%" alt="MangoDisk Privacy Cleanup interface">
         </picture>
       </a>
     </td>
   </tr>
 </table>
 
-## Before You Begin
+## Safety and Cleanup Rules
+
+> [!IMPORTANT]
+> **MangoDisk puts data safety first.**
+>
+> Cleanup rules and system optimizations ship only after their safe operating limits are defined and tested on real systems.
+
+Scans are read-only by default. Before interactive cleanup, file deletion, app uninstallation, or system changes, MangoDisk shows what will change and asks for confirmation. Results are saved to Operation History.
+
+System Optimization runs only built-in, tested settings. MangoDisk checks the setting after applying it and warns you beforehand about risks, administrator access, or a restart.
+
+MangoDisk maintains its own cleanup rules. Third-party projects can suggest areas to investigate. Each new rule is checked against reliable sources and tested on real systems before inclusion.
+
+The rules and their revision history are public. [Browse the MangoDisk cleanup rules](https://github.com/harry0703/MangoDisk/tree/main/src-tauri/crates/mangodisk-core/rules).
+
+### Before You Begin
 
 > [!CAUTION]
 >
@@ -283,7 +292,7 @@ The rules and their revision history are public. [Browse the MangoDisk cleanup r
 > 2. Check what an item does and what may change before running system maintenance or adjusting startup items or system settings.
 > 3. Some system optimizations can affect security, privacy, battery life, or system updates.
 
-## Desktop App
+## Download and Installation
 
 Download MangoDisk from the [official download page](https://mangodisk.app/download) or [GitHub Releases](https://github.com/harry0703/MangoDisk/releases/latest), then follow the instructions for your operating system below.
 
@@ -309,7 +318,7 @@ brew install --cask harry0703/tap/mangodisk
 irm https://get.mangodisk.app | iex
 ```
 
-**Install with WinGet (official source):**
+**Install with WinGet:**
 
 ```powershell
 winget install --id MangoDisk.MangoDisk --exact --source winget
@@ -340,7 +349,7 @@ curl -fsSL https://get.mangodisk.app/linux | bash
 - **Debian/Ubuntu:** Install the `.deb` package for your architecture.
 - **Other distributions:** Try the AppImage by making it executable, then running it.
 
-## Command Line (CLI)
+## Command-Line Interface (CLI)
 
 Run MangoDisk from a terminal or a script using the same cleanup engine as the desktop app.
 
@@ -360,7 +369,7 @@ brew install harry0703/tap/mangodisk-cli
 irm https://get.mangodisk.app/cli | iex
 ```
 
-**Install with WinGet (official source):**
+**Install with WinGet:**
 
 ```powershell
 winget install --id MangoDisk.CLI --exact --source winget
@@ -399,6 +408,12 @@ mangodisk clean --format json --no-progress
 ```sh
 mangodisk clean --help
 ```
+
+## Support MangoDisk
+
+MangoDisk is free, open source, and ad-free. All core features are free for personal and commercial use under GPL-3.0.
+
+If you find MangoDisk useful, consider [becoming a supporter](https://mangodisk.app/supporter) to support its continued development and gain access to MangoDisk’s hosted AI service.
 
 ## Build from Source
 
@@ -439,10 +454,6 @@ pnpm cli:build
 ```
 
 Local builds are for development and verification. Release signing, notarization, and update metadata are handled by the official release process.
-
-## Support MangoDisk
-
-MangoDisk is free, open source, and ad-free. The core features are free for personal and commercial use under GPL-3.0. To support development and use MangoDisk’s hosted AI, [become a supporter](https://mangodisk.app/supporter).
 
 ## Contributing
 
