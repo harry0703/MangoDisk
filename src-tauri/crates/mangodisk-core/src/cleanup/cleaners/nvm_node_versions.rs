@@ -551,6 +551,8 @@ mod tests {
         fs::remove_dir_all(root).unwrap();
     }
 
+    // nvm's `lts/*` alias file exists only on Unix; `*` is not a valid Windows file name.
+    #[cfg(unix)]
     #[test]
     fn exact_and_chained_aliases_protect_one_version() {
         let root = nvm_fixture("chain", &["v18.0.0", "v20.1.0", "v20.9.0"], Some("lts/*"));

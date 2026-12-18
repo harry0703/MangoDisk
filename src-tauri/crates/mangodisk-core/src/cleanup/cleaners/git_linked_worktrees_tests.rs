@@ -65,7 +65,11 @@ impl Fixture {
     /// detached-local, and gone (directory deleted so Git marks it prunable).
     fn new() -> Self {
         let root = tempfile::tempdir().unwrap();
-        let base = fs::canonicalize(root.path()).unwrap();
+        // Canonicalize to resolve macOS `/var` -> `/private/var`, then drop the Windows verbatim
+        // `\\?\` prefix: Git reads `\\?\C:\...` as a UNC host and rejects the remote URL.
+        let base = PathBuf::from(crate::filesystem::metadata::display_path(
+            &fs::canonicalize(root.path()).unwrap(),
+        ));
         let remote = base.join("remote.git");
         let repository = base.join("repository");
         fs::create_dir_all(&remote).unwrap();
