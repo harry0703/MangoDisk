@@ -749,7 +749,9 @@ fn parse_worktree_list(text: &str) -> Vec<ListedWorktree> {
         if let Some(path) = line.strip_prefix("worktree ") {
             listed.extend(current.take());
             current = Some(ListedWorktree {
-                path: PathBuf::from(path),
+                // Git for Windows prints `C:/repo/wt`; use native separators so the path
+                // matches scan roots and user selections. A no-op on Unix.
+                path: PathBuf::from(path.replace('/', std::path::MAIN_SEPARATOR_STR)),
                 ..ListedWorktree::default()
             });
             continue;
