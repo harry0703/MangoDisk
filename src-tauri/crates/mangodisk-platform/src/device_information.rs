@@ -178,6 +178,24 @@ mod hardware {
     }
 
     fn marketing_model() -> Option<String> {
+        platform_product_name().or_else(cached_marketing_model)
+    }
+
+    /// Apple silicon publishes the marketing name, e.g. "MacBook Air (15-inch, M2, 2023)",
+    /// in the device tree. Intel Macs do not, so they fall back to System Profiler's cache.
+    fn platform_product_name() -> Option<String> {
+        let output = command_text(
+            "/usr/sbin/ioreg",
+            &["-rd1", "-c", "IOPlatformDevice", "-k", "product-name"],
+        )?;
+        let line = output
+            .lines()
+            .find(|line| line.contains("\"product-name\""))?;
+        let name = line.split_once("<\"")?.1.split('"').next()?;
+        non_empty(super::compact_marketing_name(name))
+    }
+
+    fn cached_marketing_model() -> Option<String> {
         let serial = serial_number()?;
         let path = dirs::home_dir()?.join("Library/Preferences/com.apple.SystemProfiler.plist");
         let value = plist::Value::from_file(path).ok()?;
