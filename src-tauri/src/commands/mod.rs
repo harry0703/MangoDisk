@@ -6,6 +6,7 @@ pub(crate) mod application_restart;
 pub(crate) mod applications;
 pub(crate) mod cleanup;
 pub(crate) mod developer_environments;
+pub(crate) mod device_information;
 pub(crate) mod duplicate_files;
 pub(crate) mod error;
 pub(crate) mod explorer_integration;

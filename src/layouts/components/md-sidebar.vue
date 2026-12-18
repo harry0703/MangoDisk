@@ -3,7 +3,12 @@ import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import MdIcon from '@/components/icons/md-icon.vue';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
-import { APP_NAME, primaryNavGroupsForPlatform, SECONDARY_NAV_ITEMS } from '@/lib/models/shell/application-shell';
+import {
+  APP_NAME,
+  OVERVIEW_NAV_GROUP,
+  primaryNavGroupsForPlatform,
+  SECONDARY_NAV_ITEMS,
+} from '@/lib/models/shell/application-shell';
 import type { PageId } from '@/lib/models/shell/application-shell';
 import { ICON_NAMES } from '@/lib/models/presentation/ui';
 
@@ -25,7 +30,7 @@ const emit = defineEmits<{
   navigate: [page: PageId];
   toggle: [];
 }>();
-const primaryNavGroups = computed(() => primaryNavGroupsForPlatform(props.platform));
+const primaryNavGroups = computed(() => [OVERVIEW_NAV_GROUP, ...primaryNavGroupsForPlatform(props.platform)]);
 const openTooltipPage = ref<PageId | null>(null);
 
 function updateTooltip(page: PageId, open: boolean) {
@@ -66,9 +71,9 @@ watch(
         :key="group.id"
         class="nav-group"
         role="group"
-        :aria-label="t(group.titleKey)"
+        :aria-label="group.titleKey ? t(group.titleKey) : undefined"
       >
-        <span class="nav-group-label" aria-hidden="true">{{ t(group.titleKey) }}</span>
+        <span v-if="group.titleKey" class="nav-group-label" aria-hidden="true">{{ t(group.titleKey) }}</span>
         <div class="nav-group-items">
           <Tooltip
             v-for="item in group.items"

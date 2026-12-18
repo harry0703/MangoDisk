@@ -106,6 +106,7 @@
     }
   },
   "navigation": {
+    "overview": "Обзор",
     "system-optimization": "Оптимизация системы",
     "system-maintenance": "Техническое обслуживание системы",
     "cleanup": "Глубокая очистка",
@@ -301,6 +302,69 @@
     "storage": "Хранилище",
     "privacy": "Конфиденциальность и безопасность",
     "system": "Системные инструменты"
+  },
+  "overviewPage": {
+    "title": "Обзор",
+    "memory": "Оперативная память",
+    "deviceStatus": {
+      "title": "Состояние устройства",
+      "openPanel": "Открыть монитор системы",
+      "cpuTemperature": "Темп. CPU",
+      "read": "Чтение",
+      "write": "Запись",
+      "showDetails": "Подробнее: {metric}"
+    },
+    "deviceInformation": {
+      "title": "Сведения об устройстве",
+      "name": "Имя",
+      "model": "Модель",
+      "system": "Система",
+      "uptime": "Время работы",
+      "cores": "{count} ядро | {count} ядра | {count} ядер",
+      "threads": "{count} поток | {count} потока | {count} потоков",
+      "uptimeDays": "{count} дн",
+      "uptimeHours": "{count} ч",
+      "uptimeMinutes": "{count} мин"
+    },
+    "cleanup": {
+      "title": "Очистка места",
+      "hint": "Это число получено при последней проверке глубокой очистки в этом сеансе. Фактически освобождённое место зависит от результата очистки",
+      "about": "Об этом значении",
+      "recommended": "Рекомендуемая очистка",
+      "notChecked": "Ещё не проверено",
+      "checkedAt": "{volume} · Проверено: {time}",
+      "checkAndClean": "Проверить и очистить",
+      "scan": "Проверить",
+      "rescan": "Проверить снова"
+    },
+    "disk": {
+      "title": "Место на диске",
+      "free": "Свободное место",
+      "total": "Всего {size}",
+      "used": "Занято {size}",
+      "analysis": "Анализ места"
+    },
+    "history": {
+      "title": "История",
+      "cleanups": "Очистки",
+      "diskSpace": "Место на диске",
+      "period": "Период",
+      "days": "{count} день | {count} дня | {count} дней",
+      "openHistory": "История",
+      "removed": "Данные удалены",
+      "cleanupCount": "Очисток: {count}",
+      "cleanupChart": "Удалённые данные по дням",
+      "emptyCleanups": "Нет записей об очистке за последние {days} дней",
+      "emptyCleanupsHint": "Очистки, выполненные в MangoDisk, появятся здесь",
+      "available": "доступно",
+      "lessOverPeriod": "За период на {size} меньше",
+      "moreOverPeriod": "За период на {size} больше",
+      "unchanged": "За период без изменений",
+      "diskSpaceChart": "Свободное место по времени",
+      "emptyDisk": "Пока недостаточно данных",
+      "emptyDiskHint": "MangoDisk записывает свободное место, пока работает. График появится после двух измерений",
+      "loading": "Загрузка…"
+    }
   },
   "systemMaintenance": {
     "title": "Техническое обслуживание системы",

@@ -106,6 +106,7 @@
     }
   },
   "navigation": {
+    "overview": "Genel Bakış",
     "system-optimization": "Sistem iyileştirme",
     "system-maintenance": "Sistem bakımı",
     "cleanup": "Derin Temizlik",
@@ -301,6 +302,69 @@
     "storage": "Depolama",
     "privacy": "Gizlilik ve güvenlik",
     "system": "Sistem araçları"
+  },
+  "overviewPage": {
+    "title": "Genel Bakış",
+    "memory": "RAM",
+    "deviceStatus": {
+      "title": "Cihaz durumu",
+      "openPanel": "Sistem izleyiciyi aç",
+      "cpuTemperature": "CPU sıc",
+      "read": "Okuma",
+      "write": "Yazma",
+      "showDetails": "Ayrıntıları göster: {metric}"
+    },
+    "deviceInformation": {
+      "title": "Cihaz bilgileri",
+      "name": "Ad",
+      "model": "Model",
+      "system": "Sistem",
+      "uptime": "Çalışma süresi",
+      "cores": "{count} çekirdek",
+      "threads": "{count} iş parçacığı",
+      "uptimeDays": "{count} g",
+      "uptimeHours": "{count} sa",
+      "uptimeMinutes": "{count} dk"
+    },
+    "cleanup": {
+      "title": "Alan temizliği",
+      "hint": "Bu sayı, bu oturumdaki en son Derin Temizlik taramasından gelir. Gerçekte boşaltılan alan temizliğin sonucuna bağlıdır",
+      "about": "Bu sayı hakkında",
+      "recommended": "Önerilen temizlik",
+      "notChecked": "Henüz denetlenmedi",
+      "checkedAt": "{volume} · Denetlendi: {time}",
+      "checkAndClean": "Denetle ve temizle",
+      "scan": "Tara",
+      "rescan": "Yeniden tara"
+    },
+    "disk": {
+      "title": "Disk alanı",
+      "free": "Boş alan",
+      "total": "Toplam {size}",
+      "used": "Kullanılan {size}",
+      "analysis": "Alan analizi"
+    },
+    "history": {
+      "title": "Geçmiş",
+      "cleanups": "Temizlikler",
+      "diskSpace": "Disk alanı",
+      "period": "Dönem",
+      "days": "{count} gün",
+      "openHistory": "Geçmiş",
+      "removed": "Kaldırılan veri",
+      "cleanupCount": "Temizlik sayısı: {count}",
+      "cleanupChart": "Günlük kaldırılan veri",
+      "emptyCleanups": "Son {days} günde temizlik kaydı yok",
+      "emptyCleanupsHint": "MangoDisk’te yaptığınız temizlikler burada görünür",
+      "available": "kullanılabilir",
+      "lessOverPeriod": "Dönemde {size} daha az",
+      "moreOverPeriod": "Dönemde {size} daha fazla",
+      "unchanged": "Dönemde değişiklik yok",
+      "diskSpaceChart": "Zaman içinde boş alan",
+      "emptyDisk": "Henüz yeterli veri yok",
+      "emptyDiskHint": "MangoDisk çalışırken boş alanı kaydeder. Grafik iki ölçümden sonra görünür",
+      "loading": "Yükleniyor…"
+    }
   },
   "systemMaintenance": {
     "title": "Sistem bakımı",

@@ -106,6 +106,7 @@
     }
   },
   "navigation": {
+    "overview": "概要",
     "system-optimization": "システム最適化",
     "system-maintenance": "システムメンテナンス",
     "cleanup": "ディープクリーン",
@@ -301,6 +302,69 @@
     "storage": "ストレージ",
     "privacy": "プライバシーとセキュリティ",
     "system": "システムツール"
+  },
+  "overviewPage": {
+    "title": "概要",
+    "memory": "RAM",
+    "deviceStatus": {
+      "title": "デバイスの状態",
+      "openPanel": "システムモニターを開く",
+      "cpuTemperature": "CPU温度",
+      "read": "読み取り",
+      "write": "書き込み",
+      "showDetails": "詳細を表示: {metric}"
+    },
+    "deviceInformation": {
+      "title": "デバイス情報",
+      "name": "名前",
+      "model": "モデル",
+      "system": "システム",
+      "uptime": "稼働時間",
+      "cores": "{count} コア",
+      "threads": "{count} スレッド",
+      "uptimeDays": "{count}日",
+      "uptimeHours": "{count}時間",
+      "uptimeMinutes": "{count}分"
+    },
+    "cleanup": {
+      "title": "容量のクリーンアップ",
+      "hint": "この数値は、このセッションでの直近のディープクリーンアップのスキャン結果です。実際に解放される容量はクリーンアップの結果によって異なります",
+      "about": "この数値について",
+      "recommended": "推奨クリーンアップ",
+      "notChecked": "未チェック",
+      "checkedAt": "{volume} · チェック日時: {time}",
+      "checkAndClean": "チェックしてクリーンアップ",
+      "scan": "スキャン",
+      "rescan": "再スキャン"
+    },
+    "disk": {
+      "title": "ディスク容量",
+      "free": "空き容量",
+      "total": "合計 {size}",
+      "used": "使用済み {size}",
+      "analysis": "容量分析"
+    },
+    "history": {
+      "title": "履歴",
+      "cleanups": "クリーンアップ",
+      "diskSpace": "ディスク容量",
+      "period": "期間",
+      "days": "{count}日",
+      "openHistory": "履歴",
+      "removed": "削除したデータ",
+      "cleanupCount": "クリーンアップ: {count}回",
+      "cleanupChart": "日別の削除データ量",
+      "emptyCleanups": "過去{days}日間のクリーンアップ記録はありません",
+      "emptyCleanupsHint": "MangoDiskで実行したクリーンアップがここに表示されます",
+      "available": "空き",
+      "lessOverPeriod": "期間中に{size}減少",
+      "moreOverPeriod": "期間中に{size}増加",
+      "unchanged": "期間中の変化なし",
+      "diskSpaceChart": "空き容量の推移",
+      "emptyDisk": "データがまだ足りません",
+      "emptyDiskHint": "MangoDiskは起動中に空き容量を記録します。2回の測定後にグラフが表示されます",
+      "loading": "読み込み中…"
+    }
   },
   "systemMaintenance": {
     "title": "システムメンテナンス",

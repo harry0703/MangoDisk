@@ -106,6 +106,7 @@
     }
   },
   "navigation": {
+    "overview": "Resumen",
     "system-optimization": "Optimización",
     "system-maintenance": "Mantenimiento",
     "cleanup": "Limpieza",
@@ -301,6 +302,69 @@
     "storage": "Almacenamiento",
     "privacy": "Privacidad y seguridad",
     "system": "Herramientas del sistema"
+  },
+  "overviewPage": {
+    "title": "Resumen",
+    "memory": "RAM",
+    "deviceStatus": {
+      "title": "Estado del dispositivo",
+      "openPanel": "Abrir el monitor del sistema",
+      "cpuTemperature": "Temp. CPU",
+      "read": "Lectura",
+      "write": "Escritura",
+      "showDetails": "Ver detalles: {metric}"
+    },
+    "deviceInformation": {
+      "title": "Información del dispositivo",
+      "name": "Nombre",
+      "model": "Modelo",
+      "system": "Sistema",
+      "uptime": "Tiempo activo",
+      "cores": "{count} núcleo | {count} núcleos",
+      "threads": "{count} hilo | {count} hilos",
+      "uptimeDays": "{count} d",
+      "uptimeHours": "{count} h",
+      "uptimeMinutes": "{count} min"
+    },
+    "cleanup": {
+      "title": "Limpieza de espacio",
+      "hint": "Este número procede del análisis de Limpieza profunda más reciente de esta sesión. El espacio realmente liberado depende del resultado de la limpieza",
+      "about": "Sobre este número",
+      "recommended": "Limpieza recomendada",
+      "notChecked": "Aún sin comprobar",
+      "checkedAt": "{volume} · Comprobado: {time}",
+      "checkAndClean": "Comprobar y limpiar",
+      "scan": "Analizar",
+      "rescan": "Analizar de nuevo"
+    },
+    "disk": {
+      "title": "Espacio en disco",
+      "free": "Espacio libre",
+      "total": "Total {size}",
+      "used": "Usado {size}",
+      "analysis": "Análisis de espacio"
+    },
+    "history": {
+      "title": "Historial",
+      "cleanups": "Limpiezas",
+      "diskSpace": "Espacio en disco",
+      "period": "Periodo",
+      "days": "{count} día | {count} días",
+      "openHistory": "Historial",
+      "removed": "Datos eliminados",
+      "cleanupCount": "Limpiezas: {count}",
+      "cleanupChart": "Datos eliminados por día",
+      "emptyCleanups": "No hay limpiezas en los últimos {days} días",
+      "emptyCleanupsHint": "Las limpiezas que realices en MangoDisk aparecerán aquí",
+      "available": "disponible",
+      "lessOverPeriod": "{size} menos en el periodo",
+      "moreOverPeriod": "{size} más en el periodo",
+      "unchanged": "Sin cambios en el periodo",
+      "diskSpaceChart": "Espacio libre a lo largo del tiempo",
+      "emptyDisk": "Aún no hay suficientes datos",
+      "emptyDiskHint": "MangoDisk registra el espacio libre mientras se ejecuta. El gráfico aparece tras dos mediciones",
+      "loading": "Cargando…"
+    }
   },
   "systemMaintenance": {
     "title": "Mantenimiento del sistema",

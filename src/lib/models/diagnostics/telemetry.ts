@@ -27,6 +27,7 @@ export const LOG_DOMAINS = {
   largeFiles: 'large-files',
   macosPermissions: 'macos-permissions',
   openFileHolders: 'open-file-holders',
+  overview: 'overview',
   privacy: 'privacy',
   settings: 'settings',
   staleAgentSessions: 'stale-agent-sessions',

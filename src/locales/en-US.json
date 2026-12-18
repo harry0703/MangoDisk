@@ -106,6 +106,7 @@
     }
   },
   "navigation": {
+    "overview": "Overview",
     "system-optimization": "System Optimization",
     "system-maintenance": "System Maintenance",
     "cleanup": "Deep Cleanup",
@@ -301,6 +302,69 @@
     "storage": "Storage",
     "privacy": "Privacy & Security",
     "system": "System Tools"
+  },
+  "overviewPage": {
+    "title": "Overview",
+    "memory": "RAM",
+    "deviceStatus": {
+      "title": "Device status",
+      "openPanel": "Open system monitor",
+      "cpuTemperature": "CPU temp",
+      "read": "Read",
+      "write": "Write",
+      "showDetails": "Show details: {metric}"
+    },
+    "deviceInformation": {
+      "title": "Device information",
+      "name": "Name",
+      "model": "Model",
+      "system": "System",
+      "uptime": "Uptime",
+      "cores": "{count} core | {count} cores",
+      "threads": "{count} thread | {count} threads",
+      "uptimeDays": "{count} d",
+      "uptimeHours": "{count} h",
+      "uptimeMinutes": "{count} min"
+    },
+    "cleanup": {
+      "title": "Space cleanup",
+      "hint": "This number comes from the most recent Deep Cleanup scan in this session. The space actually freed depends on the cleanup result",
+      "about": "About this number",
+      "recommended": "Recommended cleanup",
+      "notChecked": "Not checked yet",
+      "checkedAt": "{volume} · Checked: {time}",
+      "checkAndClean": "Check and clean",
+      "scan": "Scan",
+      "rescan": "Scan again"
+    },
+    "disk": {
+      "title": "Disk space",
+      "free": "Free space",
+      "total": "Total {size}",
+      "used": "Used {size}",
+      "analysis": "Space analysis"
+    },
+    "history": {
+      "title": "History",
+      "cleanups": "Cleanups",
+      "diskSpace": "Disk space",
+      "period": "Period",
+      "days": "{count} day | {count} days",
+      "openHistory": "History",
+      "removed": "Data removed",
+      "cleanupCount": "Cleanups: {count}",
+      "cleanupChart": "Data removed per day",
+      "emptyCleanups": "No cleanup records in the last {days} days",
+      "emptyCleanupsHint": "Cleanups you run in MangoDisk appear here",
+      "available": "available",
+      "lessOverPeriod": "{size} less over the period",
+      "moreOverPeriod": "{size} more over the period",
+      "unchanged": "No change over the period",
+      "diskSpaceChart": "Free space over time",
+      "emptyDisk": "Not enough data yet",
+      "emptyDiskHint": "MangoDisk records free space while it is running. The chart appears after two measurements",
+      "loading": "Loading…"
+    }
   },
   "systemMaintenance": {
     "title": "System Maintenance",
