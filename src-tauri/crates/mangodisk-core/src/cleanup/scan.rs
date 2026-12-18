@@ -57,7 +57,7 @@ const MAX_CLEANUP_SOURCE_DETAILS: usize = 256;
 // unbounded in-memory filesystem index. Overflow fails closed and marks the
 // rule limited instead of authorizing directories that were not retained.
 const MAX_EMPTY_DIRECTORY_AUTHORIZATIONS_PER_RULE: usize = 4_096;
-const CLEANUP_SCAN_SCHEMA_VERSION: &str = "1.13";
+const CLEANUP_SCAN_SCHEMA_VERSION: &str = "1.14";
 
 pub struct CleanupScanService;
 
@@ -1383,6 +1383,7 @@ fn summarize_cleanup_sources(
             file_count: source.file_count,
             modified_at_ms: source.modified_at_ms,
             block_reason: None,
+            worktree: None,
         })
         .collect::<Vec<_>>();
     sources.sort_by(|left, right| {

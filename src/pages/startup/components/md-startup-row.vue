@@ -26,6 +26,7 @@ import {
   manualCleanupToolForStartupArtifacts,
   nextStartupDesiredState,
   startupArtifactRevealPath,
+  startupOrphanReason,
   supportsStartupRemoval,
   type StartupManageableState,
 } from '../startup-view';
@@ -71,6 +72,7 @@ const protectedService = computed(
       artifact => artifact.sourceKind === 'service' && artifact.controlCapability === 'systemManaged'
     )
 );
+const orphanReason = computed(() => startupOrphanReason(props.artifacts));
 const hasMultipleArtifacts = computed(() => props.artifacts.length > 1);
 const sourceKinds = computed(() => [...new Set(props.artifacts.map(artifact => artifact.sourceKind))]);
 const removableItems = computed(() => props.artifacts.filter(supportsStartupRemoval));
@@ -122,6 +124,11 @@ function detailDiagnostics(artifact: StartupArtifact): string {
           <span class="startup-identity">
             <MdTooltip :text="group.name"
               ><strong class="md-result-primary">{{ group.name }}</strong></MdTooltip
+            >
+            <MdTooltip v-if="orphanReason" :text="t(`startup.leftover.reasons.${orphanReason}`)"
+              ><MdStatusBadge class="startup-leftover-badge" tone="warning" size="compact">{{
+                t('startup.leftover.badge')
+              }}</MdStatusBadge></MdTooltip
             >
           </span>
         </button>

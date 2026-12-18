@@ -231,6 +231,44 @@ pub struct CleanupSourceDetail {
     /// rule. Keeping it in the scan result lets the UI explain temporary
     /// execution requirements without promoting them to separate rules.
     pub block_reason: Option<CleanupSourceBlockReason>,
+    /// Git linked-worktree context. Added in scan schema 1.14; other cleaners leave it empty.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub worktree: Option<CleanupWorktreeDetail>,
+}
+
+/// Typed outcome of inspecting one linked Git worktree. Only `Merged` and `Stale` rows can be
+/// selected; every other state explains why the worktree is shown for review only.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub enum CleanupWorktreeState {
+    /// Clean, unlocked, and its HEAD commit is contained in a remote-tracking branch.
+    Merged,
+    /// Git metadata points to a directory that no longer exists.
+    Stale,
+    /// Tracked files have uncommitted changes.
+    Dirty,
+    /// Only untracked files differ from a clean checkout.
+    Untracked,
+    Locked,
+    /// The branch has commits ahead of its upstream.
+    Unpushed,
+    /// HEAD is not contained in any remote-tracking branch (including detached HEAD).
+    NotOnRemote,
+    /// Ignored local files whose names suggest secrets or data (for example `.env`, keys,
+    /// databases) would be deleted together with the worktree.
+    LocalSecrets,
+    /// Git could not be asked, or the location is not a plain linked checkout.
+    Unknown,
+}
+
+/// Repository and branch context shown beside a worktree source row.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CleanupWorktreeDetail {
+    /// Main working directory of the repository that owns the worktree.
+    pub repository: String,
+    pub branch: Option<String>,
+    pub state: CleanupWorktreeState,
 }
 
 /// Native application-icon source associated with a running process identity.
@@ -263,6 +301,8 @@ pub enum CleanupSourceBlockReason {
     /// crossing an access or filesystem safety boundary. Other complete
     /// sources in the same rule may still remain selectable.
     IncompleteMeasurement,
+    /// The source is shown for inspection only and can never be added to a cleanup request.
+    ReviewOnly,
 }
 
 #[derive(Debug, Clone, Serialize)]

@@ -2,6 +2,7 @@ import type {
   StartupArtifact,
   StartupChangePlan,
   StartupDesiredState,
+  StartupOrphanReason,
   StartupOwnerGroup,
   StartupSourceCoverage,
 } from '@/lib/models/startup/startup';
@@ -71,7 +72,15 @@ export function isManualCleanupStartupArtifact(artifact: StartupArtifact): boole
 }
 
 export function isLeftoverStartupArtifact(artifact: StartupArtifact): boolean {
-  return isRemovableOrphanStartupArtifact(artifact) || isManualCleanupStartupArtifact(artifact);
+  return (
+    isRemovableOrphanStartupArtifact(artifact) ||
+    isManualCleanupStartupArtifact(artifact) ||
+    artifact.orphanReason !== null
+  );
+}
+
+export function startupOrphanReason(artifacts: readonly StartupArtifact[]): StartupOrphanReason | null {
+  return artifacts.find(artifact => artifact.orphanReason !== null)?.orphanReason ?? null;
 }
 
 export function manualCleanupToolForStartupArtifacts(
@@ -137,6 +146,7 @@ export function displayedArtifactsForGroup(
       supportsStartupRemoval(artifact) ||
       isRemovableOrphanStartupArtifact(artifact) ||
       isManualCleanupStartupArtifact(artifact) ||
+      artifact.orphanReason !== null ||
       isInformativeReadOnlyStartupArtifact(artifact)
   );
 }

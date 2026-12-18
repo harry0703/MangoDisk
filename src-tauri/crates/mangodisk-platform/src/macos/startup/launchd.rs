@@ -226,6 +226,13 @@ fn change_with_context(
     if request.desired_state == PlatformStartupDesiredState::Removed {
         return remove_item(&source, &current);
     }
+    if current.configured_state == PlatformStartupConfiguredState::NotApplicable {
+        // Broken links and stray files have no launchd job whose state could be toggled.
+        return Err(PlatformError::new(
+            PlatformErrorCode::Unsupported,
+            "launchd leftover supports removal only",
+        ));
+    }
     let desired = match request.desired_state {
         PlatformStartupDesiredState::Enabled => PlatformStartupConfiguredState::Enabled,
         PlatformStartupDesiredState::Disabled => PlatformStartupConfiguredState::Disabled,
@@ -295,17 +302,24 @@ fn remove_item(
         .paths
         .iter()
         .any(|directory| configuration_path.parent() == Some(directory.as_path()));
-    let is_property_list = configuration_path
-        .extension()
-        .and_then(|extension| extension.to_str())
-        .is_some_and(|extension| extension.eq_ignore_ascii_case("plist"));
+    let is_property_list = is_property_list_name(configuration_path);
     let metadata = fs::symlink_metadata(configuration_path)
         .map_err(|error| PlatformError::io("inspect launchd item for removal", &error))?;
-    if !parent_is_allowlisted
-        || !is_property_list
-        || !metadata.is_file()
-        || metadata.file_type().is_symlink()
+    let removable_kind = if current
+        .diagnostics
+        .contains(&PlatformStartupDiagnosticCode::BrokenLink)
     {
+        // Unlinking removes only the symbolic link; it never follows into the old target.
+        metadata.file_type().is_symlink() && link_target_is_missing(configuration_path)
+    } else if current
+        .diagnostics
+        .contains(&PlatformStartupDiagnosticCode::StrayFile)
+    {
+        !is_property_list && metadata.is_file() && !metadata.file_type().is_symlink()
+    } else {
+        is_property_list && metadata.is_file() && !metadata.file_type().is_symlink()
+    };
+    if !parent_is_allowlisted || !removable_kind {
         return Err(PlatformError::invalid_path(
             "launchd configuration is outside the removable source boundary",
         ));
@@ -341,6 +355,12 @@ fn find_item(
                 continue;
             };
             let path = entry.path();
+            if let Some(leftover) = leftover_entry_artifact(&path, source) {
+                if leftover.provider_item_id == provider_item_id {
+                    return Ok(Some((leftover.display_name.clone(), leftover)));
+                }
+                continue;
+            }
             if !path
                 .extension()
                 .is_some_and(|extension| extension.eq_ignore_ascii_case("plist"))
@@ -458,6 +478,10 @@ fn scan_source(
                 }
             };
             let plist_path = entry.path();
+            if let Some(leftover) = leftover_entry_artifact(&plist_path, source) {
+                items.push(leftover);
+                continue;
+            }
             if !plist_path
                 .extension()
                 .is_some_and(|extension| extension.eq_ignore_ascii_case("plist"))
@@ -569,7 +593,14 @@ fn artifact_from_dictionary(
         .map(target_presence)
         .unwrap_or(TargetPresence::Missing);
     let target_exists = target_presence == TargetPresence::Present;
-    let target_is_missing = target_presence == TargetPresence::Missing;
+    // Apple jobs and `sh -c` wrappers are never reported as leftovers: the former may ship
+    // optional components, and the latter hides the real command inside a script string.
+    let leftover_candidate = !source.system_owned
+        && !label
+            .as_deref()
+            .is_some_and(|label| label.starts_with("com.apple."))
+        && !is_shell_command(&arguments);
+    let target_is_missing = target_presence == TargetPresence::Missing && leftover_candidate;
     let (mut owner, trust) = target_path
         .as_deref()
         .map(|target| {
@@ -614,6 +645,18 @@ fn artifact_from_dictionary(
     }
     if target_is_missing {
         diagnostics.push(PlatformStartupDiagnosticCode::MissingTarget);
+    }
+    if leftover_candidate
+        && target_presence != TargetPresence::Unknown
+        && !(target_exists
+            && target_path
+                .as_deref()
+                .is_some_and(is_inside_application_bundle))
+        && missing_application(dictionary, |identifier| {
+            bundle_index.has_application(identifier)
+        })
+    {
+        diagnostics.push(PlatformStartupDiagnosticCode::MissingApplication);
     }
     if overrides.is_none() {
         diagnostics.push(PlatformStartupDiagnosticCode::StateUnavailable);
@@ -665,6 +708,116 @@ fn artifact_from_dictionary(
         modified_at_ms: modified.and_then(system_time_ms),
         diagnostics,
     }
+}
+
+fn is_property_list_name(path: &Path) -> bool {
+    path.extension()
+        .and_then(|extension| extension.to_str())
+        .is_some_and(|extension| extension.eq_ignore_ascii_case("plist"))
+}
+
+fn is_inside_application_bundle(path: &Path) -> bool {
+    path.ancestors().any(|candidate| {
+        candidate
+            .extension()
+            .is_some_and(|extension| extension.eq_ignore_ascii_case("app"))
+    })
+}
+
+/// `sh -c "..."` style jobs: the executable is a shell that always exists, and the real command
+/// is an opaque script string, so no executable check is meaningful.
+fn is_shell_command(arguments: &[String]) -> bool {
+    arguments
+        .first()
+        .is_some_and(|program| matches!(program.as_str(), "/bin/sh" | "/bin/bash" | "/bin/zsh"))
+        && arguments.iter().skip(1).any(|argument| argument == "-c")
+}
+
+/// Returns true only when every associated bundle identifier is non-Apple and none resolves to an
+/// installed application. The lookup is injected so callers can combine the scan index with
+/// LaunchServices and tests stay deterministic.
+fn missing_application(dictionary: &Dictionary, is_installed: impl Fn(&str) -> bool) -> bool {
+    let identifiers = match dictionary.get("AssociatedBundleIdentifiers") {
+        Some(Value::String(identifier)) => vec![identifier.trim().to_owned()],
+        Some(Value::Array(values)) => values
+            .iter()
+            .filter_map(Value::as_string)
+            .map(|identifier| identifier.trim().to_owned())
+            .collect(),
+        _ => return false,
+    };
+    !identifiers.is_empty()
+        && identifiers.iter().all(|identifier| {
+            !identifier.is_empty()
+                && !identifier.starts_with("com.apple.")
+                && !is_installed(identifier)
+        })
+}
+
+fn link_target_is_missing(path: &Path) -> bool {
+    // Only a definite NotFound counts; permission errors and unavailable volumes are not proof.
+    if !matches!(fs::metadata(path), Err(error) if error.kind() == std::io::ErrorKind::NotFound) {
+        return false;
+    }
+    let Ok(target) = fs::read_link(path) else {
+        return false;
+    };
+    let resolved = if target.is_absolute() {
+        target
+    } else {
+        path.parent()
+            .map(|parent| parent.join(&target))
+            .unwrap_or(target)
+    };
+    !external_volume_is_unavailable(&resolved)
+}
+
+/// Builds a removable leftover entry for launchd directory entries that the property-list path
+/// cannot represent: dangling symbolic links and files that launchd never loads. Returns `None`
+/// for everything else, so ordinary entries keep their existing handling.
+fn leftover_entry_artifact(path: &Path, source: &LaunchdSource) -> Option<PlatformStartupArtifact> {
+    if source.system_owned {
+        return None;
+    }
+    let file_name = path.file_name()?.to_string_lossy().into_owned();
+    // Hidden files such as `.DS_Store` and `.localized` are directory housekeeping, not leftovers.
+    if file_name.starts_with('.') {
+        return None;
+    }
+    let metadata = fs::symlink_metadata(path).ok()?;
+    let (kind, diagnostic) = if metadata.file_type().is_symlink() {
+        if !is_property_list_name(path) || !link_target_is_missing(path) {
+            return None;
+        }
+        ("broken-link", PlatformStartupDiagnosticCode::BrokenLink)
+    } else if metadata.is_file() && !is_property_list_name(path) {
+        ("stray-file", PlatformStartupDiagnosticCode::StrayFile)
+    } else {
+        return None;
+    };
+    Some(PlatformStartupArtifact {
+        provider_item_id: format!("{kind}:{}", path.to_string_lossy()),
+        source_kind: source.source_kind,
+        scope: source.scope,
+        triggers: vec![PlatformStartupTrigger::Unknown],
+        display_name: file_name,
+        configuration_path: Some(path.to_path_buf()),
+        target: PlatformStartupTarget {
+            kind: PlatformStartupTargetKind::Other,
+            identity_key: path.to_string_lossy().into_owned(),
+            path: None,
+            executable_name: None,
+            arguments: Vec::new(),
+        },
+        owner: unresolved_owner(),
+        configured_state: PlatformStartupConfiguredState::NotApplicable,
+        runtime_state: PlatformStartupRuntimeState::Unknown,
+        // Keep the source capability so /Library leftovers use the existing privileged removal path.
+        control_capability: source.capability,
+        trust: PlatformStartupTrustState::Unknown,
+        modified_at_ms: metadata.modified().ok().and_then(system_time_ms),
+        diagnostics: vec![diagnostic],
+    })
 }
 
 fn target_presence(path: &Path) -> TargetPresence {
@@ -1201,7 +1354,7 @@ disabled services = {
     }
 
     #[test]
-    fn unresolved_bundle_association_keeps_an_existing_target_safe() {
+    fn unresolved_bundle_association_flags_the_missing_application_only() {
         let mut dictionary = Dictionary::new();
         dictionary.insert(
             "Label".to_owned(),
@@ -1225,6 +1378,9 @@ disabled services = {
         assert!(!artifact
             .diagnostics
             .contains(&PlatformStartupDiagnosticCode::MissingTarget));
+        assert!(artifact
+            .diagnostics
+            .contains(&PlatformStartupDiagnosticCode::MissingApplication));
         assert_eq!(
             artifact.owner.identity_key.as_deref(),
             Some("bundle:com.example.ExternalApplication")
@@ -1352,5 +1508,322 @@ disabled services = {
             Value::Array(vec![Value::String("/usr/bin/example".to_owned())]),
         );
         assert!(has_launchd_identity(&argument_only));
+    }
+
+    fn fixture_artifact(
+        label: &str,
+        program: Option<&str>,
+        arguments: &[&str],
+        associated: Option<&str>,
+        source: &LaunchdSource,
+    ) -> PlatformStartupArtifact {
+        let mut dictionary = Dictionary::new();
+        dictionary.insert("Label".to_owned(), Value::String(label.to_owned()));
+        if let Some(program) = program {
+            dictionary.insert("Program".to_owned(), Value::String(program.to_owned()));
+        }
+        if !arguments.is_empty() {
+            dictionary.insert(
+                "ProgramArguments".to_owned(),
+                Value::Array(
+                    arguments
+                        .iter()
+                        .map(|argument| Value::String((*argument).to_owned()))
+                        .collect(),
+                ),
+            );
+        }
+        if let Some(associated) = associated {
+            dictionary.insert(
+                "AssociatedBundleIdentifiers".to_owned(),
+                Value::String(associated.to_owned()),
+            );
+        }
+        artifact_from_dictionary(
+            &dictionary,
+            Path::new("/Library/LaunchAgents/fixture.plist"),
+            None,
+            source,
+            Some(&BTreeMap::new()),
+            &BundleIndex::default(),
+        )
+    }
+
+    fn diagnostics_of(artifact: &PlatformStartupArtifact) -> (bool, bool) {
+        (
+            artifact
+                .diagnostics
+                .contains(&PlatformStartupDiagnosticCode::MissingTarget),
+            artifact
+                .diagnostics
+                .contains(&PlatformStartupDiagnosticCode::MissingApplication),
+        )
+    }
+
+    #[test]
+    fn missing_absolute_executable_is_a_leftover_and_existing_one_is_not() {
+        let launchd_source = source(PlatformStartupSourceKind::LaunchAgent);
+        let missing = fixture_artifact(
+            "com.example.gone",
+            Some("/nonexistent-mangodisk/agent"),
+            &[],
+            None,
+            &launchd_source,
+        );
+        let present = fixture_artifact(
+            "com.example.here",
+            None,
+            &["/usr/bin/true"],
+            None,
+            &launchd_source,
+        );
+
+        assert_eq!(diagnostics_of(&missing), (true, false));
+        assert_eq!(diagnostics_of(&present), (false, false));
+    }
+
+    #[test]
+    fn shell_command_wrappers_skip_the_executable_check() {
+        let launchd_source = source(PlatformStartupSourceKind::LaunchAgent);
+        let wrapper = fixture_artifact(
+            "com.example.wrapper",
+            Some("/nonexistent-mangodisk/agent"),
+            &["/bin/sh", "-c", "/nonexistent-mangodisk/agent --run"],
+            None,
+            &launchd_source,
+        );
+
+        assert_eq!(diagnostics_of(&wrapper), (false, false));
+        assert!(is_shell_command(&[
+            "/bin/zsh".to_owned(),
+            "-c".to_owned(),
+            "true".to_owned()
+        ]));
+        assert!(!is_shell_command(&[
+            "/bin/sh".to_owned(),
+            "script.sh".to_owned()
+        ]));
+    }
+
+    #[test]
+    fn associated_applications_must_all_be_missing_and_non_apple() {
+        let dictionary = |identifiers: &[&str]| {
+            let mut dictionary = Dictionary::new();
+            dictionary.insert(
+                "AssociatedBundleIdentifiers".to_owned(),
+                Value::Array(
+                    identifiers
+                        .iter()
+                        .map(|identifier| Value::String((*identifier).to_owned()))
+                        .collect(),
+                ),
+            );
+            dictionary
+        };
+
+        assert!(missing_application(
+            &dictionary(&["com.example.One", "com.example.Two"]),
+            |_| false
+        ));
+        assert!(!missing_application(
+            &dictionary(&["com.example.One", "com.example.Two"]),
+            |identifier| identifier == "com.example.Two"
+        ));
+        assert!(!missing_application(
+            &dictionary(&["com.apple.Safari"]),
+            |_| false
+        ));
+        assert!(!missing_application(&dictionary(&[]), |_| false));
+        assert!(!missing_application(&Dictionary::new(), |_| false));
+    }
+
+    #[test]
+    fn missing_application_is_flagged_for_an_existing_non_bundle_target() {
+        let launchd_source = source(PlatformStartupSourceKind::LaunchAgent);
+        let orphan = fixture_artifact(
+            "com.example.mangodisk-fixture.updater",
+            Some("/usr/bin/true"),
+            &[],
+            Some("com.example.mangodisk-fixture-never-installed"),
+            &launchd_source,
+        );
+        let unassociated = fixture_artifact(
+            "com.example.mangodisk-fixture.plain",
+            Some("/usr/bin/true"),
+            &[],
+            None,
+            &launchd_source,
+        );
+
+        assert_eq!(diagnostics_of(&orphan), (false, true));
+        assert_eq!(diagnostics_of(&unassociated), (false, false));
+    }
+
+    #[test]
+    fn apple_and_system_items_are_never_leftovers() {
+        let launchd_source = source(PlatformStartupSourceKind::LaunchAgent);
+        let apple = fixture_artifact(
+            "com.apple.example",
+            Some("/nonexistent-mangodisk/agent"),
+            &[],
+            Some("com.example.mangodisk-fixture-never-installed"),
+            &launchd_source,
+        );
+        let mut system_source = source(PlatformStartupSourceKind::LaunchDaemon);
+        system_source.system_owned = true;
+        let system = fixture_artifact(
+            "com.example.system",
+            Some("/nonexistent-mangodisk/agent"),
+            &[],
+            Some("com.example.mangodisk-fixture-never-installed"),
+            &system_source,
+        );
+
+        assert_eq!(diagnostics_of(&apple), (false, false));
+        assert_eq!(diagnostics_of(&system), (false, false));
+    }
+
+    fn scan_directory(directory: &Path) -> Vec<PlatformStartupArtifact> {
+        let mut launchd_source = source(PlatformStartupSourceKind::LaunchAgent);
+        launchd_source.paths = vec![directory.to_path_buf()];
+        let result = scan_source(
+            &launchd_source,
+            Some(&BTreeMap::new()),
+            &PlatformCancellation::new(|| false),
+            &BundleIndex::default(),
+        );
+        result.items
+    }
+
+    #[test]
+    fn dangling_plist_symlink_is_reported_and_removed_without_touching_a_valid_link() {
+        let directory = tempfile::tempdir().expect("fixture directory must be created");
+        let target_directory = tempfile::tempdir().expect("target directory must be created");
+        let live_target = target_directory.path().join("live-target");
+        fs::write(&live_target, "kept").expect("live target must be written");
+        let dangling = directory.path().join("com.example.dangling.plist");
+        let valid = directory.path().join("com.example.valid.plist");
+        std::os::unix::fs::symlink(directory.path().join("missing-target"), &dangling)
+            .expect("dangling link must be created");
+        std::os::unix::fs::symlink(&live_target, &valid).expect("valid link must be created");
+
+        let items = scan_directory(directory.path());
+
+        assert_eq!(items.len(), 1);
+        assert_eq!(
+            items[0].configuration_path.as_deref(),
+            Some(dangling.as_path())
+        );
+        assert_eq!(
+            items[0].diagnostics,
+            vec![PlatformStartupDiagnosticCode::BrokenLink]
+        );
+        let mut launchd_source = source(PlatformStartupSourceKind::LaunchAgent);
+        launchd_source.paths = vec![directory.path().to_path_buf()];
+        let result = remove_item(&launchd_source, &items[0]).expect("dangling link is removable");
+        assert!(result.verified);
+        assert!(fs::symlink_metadata(&dangling).is_err());
+        assert!(fs::symlink_metadata(&valid).is_ok());
+        assert!(live_target.exists());
+    }
+
+    #[test]
+    fn stray_files_are_reported_but_plists_and_housekeeping_files_are_not() {
+        let directory = tempfile::tempdir().expect("fixture directory must be created");
+        let stray = directory
+            .path()
+            .join("com.example.agent.plist.before-process-fix");
+        fs::write(&stray, "backup").expect("stray file must be written");
+        fs::write(directory.path().join(".DS_Store"), "x").expect("housekeeping file");
+        fs::create_dir(directory.path().join("nested.dir")).expect("directory");
+        let mut dictionary = Dictionary::new();
+        dictionary.insert(
+            "Label".to_owned(),
+            Value::String("com.example.live".to_owned()),
+        );
+        dictionary.insert(
+            "Program".to_owned(),
+            Value::String("/usr/bin/true".to_owned()),
+        );
+        Value::Dictionary(dictionary)
+            .to_file_xml(directory.path().join("com.example.live.plist"))
+            .expect("live plist must be written");
+
+        let items = scan_directory(directory.path());
+
+        let leftovers: Vec<_> = items
+            .iter()
+            .filter(|item| {
+                item.diagnostics
+                    .contains(&PlatformStartupDiagnosticCode::StrayFile)
+            })
+            .collect();
+        assert_eq!(items.len(), 2);
+        assert_eq!(leftovers.len(), 1);
+        assert_eq!(
+            leftovers[0].configuration_path.as_deref(),
+            Some(stray.as_path())
+        );
+        assert_eq!(
+            leftovers[0].configured_state,
+            PlatformStartupConfiguredState::NotApplicable
+        );
+        let mut launchd_source = source(PlatformStartupSourceKind::LaunchAgent);
+        launchd_source.paths = vec![directory.path().to_path_buf()];
+        let result = remove_item(&launchd_source, leftovers[0]).expect("stray file is removable");
+        assert!(result.verified);
+        assert!(!stray.exists());
+        assert!(directory.path().join("com.example.live.plist").exists());
+    }
+
+    #[test]
+    fn stray_diagnostic_cannot_remove_a_property_list() {
+        let directory = tempfile::tempdir().expect("fixture directory must be created");
+        let plist = directory.path().join("com.example.live.plist");
+        fs::write(&plist, "x").expect("plist must be written");
+        let mut launchd_source = source(PlatformStartupSourceKind::LaunchAgent);
+        launchd_source.paths = vec![directory.path().to_path_buf()];
+        let mut forged = fixture_artifact(
+            "com.example.live",
+            None,
+            &["/usr/bin/true"],
+            None,
+            &launchd_source,
+        );
+        forged.configuration_path = Some(plist.clone());
+        forged
+            .diagnostics
+            .push(PlatformStartupDiagnosticCode::StrayFile);
+
+        assert!(remove_item(&launchd_source, &forged).is_err());
+        assert!(plist.exists());
+    }
+
+    #[test]
+    #[ignore = "read-only scan of this Mac's launchd folders; prints the items flagged as leftovers"]
+    fn real_machine_leftover_report() {
+        let results = scan(&PlatformCancellation::new(|| false));
+        let mut total = 0;
+        for source in &results {
+            for item in &source.items {
+                total += 1;
+                let flagged = item.diagnostics.iter().any(|code| {
+                    matches!(
+                        code,
+                        PlatformStartupDiagnosticCode::MissingTarget
+                            | PlatformStartupDiagnosticCode::MissingApplication
+                            | PlatformStartupDiagnosticCode::BrokenLink
+                            | PlatformStartupDiagnosticCode::StrayFile
+                    )
+                });
+                if flagged {
+                    println!(
+                        "LEFTOVER source={} diagnostics={:?} path={:?}",
+                        source.source_id, item.diagnostics, item.configuration_path
+                    );
+                }
+            }
+        }
+        println!("SCANNED total_items={total}");
     }
 }

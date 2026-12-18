@@ -1,6 +1,6 @@
 use serde::{Deserialize, Serialize};
 
-pub const STARTUP_CATALOG_SCHEMA_VERSION: u32 = 3;
+pub const STARTUP_CATALOG_SCHEMA_VERSION: u32 = 4;
 pub const STARTUP_CHANGE_PLAN_SCHEMA_VERSION: u32 = 2;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
@@ -122,8 +122,22 @@ pub enum StartupDiagnosticCode {
     InvalidData,
     MissingIdentity,
     MissingTarget,
+    MissingApplication,
+    BrokenLink,
+    StrayFile,
     StateUnavailable,
     UnsupportedFormat,
+}
+
+/// Why a launchd item is reported as a leftover. Derived from native diagnostics so the UI never
+/// has to infer the reason from free-form text.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub enum StartupOrphanReason {
+    MissingExecutable,
+    MissingApplication,
+    BrokenPlistLink,
+    StrayFile,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
@@ -201,6 +215,7 @@ pub struct StartupArtifact {
     pub diagnostics: Vec<StartupDiagnosticCode>,
     pub removal_supported: bool,
     pub removable_orphan: bool,
+    pub orphan_reason: Option<StartupOrphanReason>,
     #[serde(skip)]
     pub(crate) group_identity_key: String,
     #[serde(skip)]

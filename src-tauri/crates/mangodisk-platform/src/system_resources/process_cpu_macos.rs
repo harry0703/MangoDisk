@@ -196,7 +196,7 @@ fn parse_cpu_time(value: &str) -> Option<u64> {
         .checked_add(seconds * 1000 + fraction * 10)
 }
 
-pub(super) fn read_usage(pid: u32) -> Option<libc::rusage_info_v2> {
+pub(crate) fn read_usage(pid: u32) -> Option<libc::rusage_info_v2> {
     let mut usage = std::mem::MaybeUninit::<libc::rusage_info_v2>::zeroed();
     // rusage CPU times use Mach ticks, including on Apple silicon; convert with the native timebase.
     // Do not turn a permission failure or an exited process into an idle reading.
@@ -209,7 +209,7 @@ pub(super) fn read_usage(pid: u32) -> Option<libc::rusage_info_v2> {
     Some(unsafe { usage.assume_init() })
 }
 
-pub(super) fn cpu_time_ms(usage: &libc::rusage_info_v2) -> Option<u64> {
+pub(crate) fn cpu_time_ms(usage: &libc::rusage_info_v2) -> Option<u64> {
     static TIMEBASE: std::sync::OnceLock<Option<(u32, u32)>> = std::sync::OnceLock::new();
     let (numer, denom) = (*TIMEBASE.get_or_init(|| {
         #[repr(C)]

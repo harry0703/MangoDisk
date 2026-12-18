@@ -31,6 +31,7 @@ const service: StartupArtifact = {
   diagnostics: [],
   removalSupported: false,
   removableOrphan: false,
+  orphanReason: null,
 };
 const group: StartupOwnerGroup = {
   groupId: 'fixture-group',
@@ -124,6 +125,7 @@ describe('startup row source badges and service controls', () => {
       diagnostics: ['missingTarget'],
       removalSupported: true,
       removableOrphan: true,
+      orphanReason: null,
     };
     const liveAgent: StartupArtifact = {
       ...service,

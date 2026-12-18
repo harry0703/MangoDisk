@@ -26,6 +26,7 @@ import {
   startupGroupManageableState,
   startupGroupStartTiming,
   startupGroupSubtitle,
+  startupOrphanReason,
   startupRevealPath,
   startupPlanRequiresReview,
   supportsStartupRemoval,
@@ -56,6 +57,7 @@ function artifact(overrides: Partial<StartupArtifact> = {}): StartupArtifact {
     diagnostics: [],
     removalSupported: false,
     removableOrphan: false,
+    orphanReason: null,
     ...overrides,
   };
 }
@@ -206,6 +208,7 @@ describe('startup default view', () => {
       diagnostics: ['missingTarget'],
       removalSupported: true,
       removableOrphan: true,
+      orphanReason: null,
     });
     const service = artifact({
       itemId: 'b'.repeat(64),
@@ -224,6 +227,44 @@ describe('startup default view', () => {
     expect(removableOrphanArtifactsForGroup(owner, artifacts)).toEqual([orphan]);
     expect(removableStartupArtifactsForGroup(owner, artifacts)).toEqual([orphan]);
     expect(displayedArtifactsForGroup(owner, artifacts)).toEqual([orphan, service]);
+  });
+
+  it('lists launchd leftovers by reason in the leftover filter, including informational ones', () => {
+    const stray = artifact({
+      itemId: 'c'.repeat(64),
+      displayName: 'com.example.agent.plist.bak',
+      configurationPath: '/Users/fixture/Library/LaunchAgents/com.example.agent.plist.bak',
+      configuredState: 'notApplicable',
+      diagnostics: ['strayFile'],
+      removalSupported: true,
+      removableOrphan: true,
+      orphanReason: 'strayFile',
+    });
+    const informational = artifact({
+      itemId: 'd'.repeat(64),
+      controlCapability: 'viewOnly',
+      configuredState: 'unknown',
+      diagnostics: ['missingApplication'],
+      orphanReason: 'missingApplication',
+    });
+    const live = artifact({ itemId: 'e'.repeat(64) });
+    const artifacts = indexStartupArtifacts([stray, informational, live]);
+    const groups = [
+      group({ groupId: 'g-stray', name: 'Stray', itemIds: [stray.itemId] }),
+      group({ groupId: 'g-info', name: 'Info', itemIds: [informational.itemId] }),
+      group({ groupId: 'g-live', name: 'Live', itemIds: [live.itemId] }),
+    ];
+
+    expect(isLeftoverStartupArtifact(stray)).toBe(true);
+    expect(isLeftoverStartupArtifact(informational)).toBe(true);
+    expect(isLeftoverStartupArtifact(live)).toBe(false);
+    expect(displayedArtifactsForGroup(groups[1], artifacts)).toEqual([informational]);
+    expect(startupOrphanReason([live, stray])).toBe('strayFile');
+    expect(startupOrphanReason([live])).toBeNull();
+    expect(filterAndSortStartupGroups(groups, artifacts, '', 'leftover', 'en-US').map(entry => entry.groupId)).toEqual([
+      'g-info',
+      'g-stray',
+    ]);
   });
 
   it('offers exact startup configuration removal even when the target still exists', () => {
@@ -318,6 +359,7 @@ describe('startup default view', () => {
       diagnostics: ['missingTarget'],
       removalSupported: true,
       removableOrphan: true,
+      orphanReason: null,
     });
     const artifacts = indexStartupArtifacts([orphan]);
     const owner = group({ itemIds: [orphan.itemId] });

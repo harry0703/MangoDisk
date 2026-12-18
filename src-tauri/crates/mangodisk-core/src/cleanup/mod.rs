@@ -19,9 +19,9 @@ pub use models::{
     CleanupAutomationProfile, CleanupCategory, CleanupExecutionProgress,
     CleanupExecutionRuleResult, CleanupExecutionStage, CleanupGroup, CleanupPlan, CleanupRequest,
     CleanupResult, CleanupScanEngineInfo, CleanupScanResult, CleanupSourceBlockReason,
-    CleanupSourceDetail, CleanupSourceSelection, CleanupSourceSelectionMode,
-    CustomCleanupModifiedTime, CustomCleanupRule, RiskLevel, ScanItemStatus, ScanRuleResult,
-    CLEANUP_AUTOMATION_PROFILE_SCHEMA_VERSION, CLEANUP_PLAN_SCHEMA_VERSION,
+    CleanupSourceDetail, CleanupSourceSelection, CleanupSourceSelectionMode, CleanupWorktreeDetail,
+    CleanupWorktreeState, CustomCleanupModifiedTime, CustomCleanupRule, RiskLevel, ScanItemStatus,
+    ScanRuleResult, CLEANUP_AUTOMATION_PROFILE_SCHEMA_VERSION, CLEANUP_PLAN_SCHEMA_VERSION,
     CUSTOM_CLEANUP_RULE_SCHEMA_VERSION,
 };
 pub use plan::CleanupPlanService;

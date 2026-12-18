@@ -682,6 +682,7 @@ fn runtime_rule(
                     file_count: 1,
                     modified_at_ms: None,
                     block_reason: None,
+                    worktree: None,
                 })
                 .collect::<Vec<_>>();
             ScanRuleResult {
@@ -1024,6 +1025,7 @@ fn summarize_sources(candidates: &[CandidateIdentity]) -> (Vec<CleanupSourceDeta
             file_count: candidate.file_count,
             modified_at_ms: candidate.modified_at_ms,
             block_reason: None,
+            worktree: None,
         })
         .collect::<Vec<_>>();
     (sources, source_count)

@@ -452,6 +452,7 @@ fn scan_rule(
                     .ok()
                     .and_then(|metadata| modified_ms(&metadata)),
                 block_reason: None,
+                worktree: None,
             }
         })
         .collect::<Vec<_>>();

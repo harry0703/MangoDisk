@@ -139,6 +139,7 @@ pub(super) fn preview(
             file_count: candidate.file_count,
             modified_at_ms: candidate.modified_at_ms,
             block_reason: None,
+            worktree: None,
         })
         .collect::<Vec<_>>();
     sources.sort_by(|left, right| {

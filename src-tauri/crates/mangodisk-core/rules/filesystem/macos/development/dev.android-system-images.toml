@@ -1,0 +1,33 @@
+id = "dev.android-system-images"
+schema_version = 3
+rule_version = 1
+platform = "macos"
+category = "development"
+risk = "recoverable"
+default_selected = false
+recommended_selected = false
+required_stopped_processes = ["Android Studio", "emulator", "qemu-system-aarch64", "qemu-system-x86_64"]
+
+[[applicability]]
+kind = "anyRootExists"
+
+# Only emulator system images are selected. Platforms, build tools, platform
+# tools, and licenses remain in their own SDK directories. Virtual devices that
+# use a removed image cannot start until the image is installed again.
+[[roots]]
+template = "${user_library}/Android/sdk/system-images"
+verified_rebuildable = true
+
+[matcher]
+kind = "all"
+
+[execution]
+kind = "deleteWholeRoot"
+requires_app_close = true
+
+[verification]
+lifecycle = "verified"
+evidence = "SDK Manager installs emulator system images under sdk/system-images and downloads them again on request. Devices using a removed image need it reinstalled, so the rule is opt-in; platforms and licenses stay"
+verified_at = "2026-12-03"
+verified_platform = "macos"
+references = ["https://developer.android.com/tools/sdkmanager"]
