@@ -322,7 +322,7 @@ impl CleanupBaselineService {
             .ok_or_else(|| "the baseline scan produced no results".to_string())?;
         let disk = representative.disk.clone();
         let cleanup_scan_schema_version = representative.schema_version.clone();
-        let report = build_report(
+        let report = build_report(BuildReportInput {
             options,
             generated_at_ms,
             generated_at_local,
@@ -332,7 +332,7 @@ impl CleanupBaselineService {
             rule_catalog_digest,
             special_cleaner_catalog_digest,
             cleanup_scan_schema_version,
-        );
+        });
         let file_stem = format!(
             "deep-clean-{}-{}-{}",
             std::env::consts::OS,
@@ -407,8 +407,7 @@ fn validate_options(options: &CleanupBaselineOptions) -> Result<(), String> {
     Ok(())
 }
 
-#[allow(clippy::too_many_arguments)]
-fn build_report(
+struct BuildReportInput {
     options: CleanupBaselineOptions,
     generated_at_ms: u64,
     generated_at_local: String,
@@ -418,7 +417,20 @@ fn build_report(
     rule_catalog_digest: String,
     special_cleaner_catalog_digest: String,
     cleanup_scan_schema_version: String,
-) -> CleanupBaselineReport {
+}
+
+fn build_report(input: BuildReportInput) -> CleanupBaselineReport {
+    let BuildReportInput {
+        options,
+        generated_at_ms,
+        generated_at_local,
+        snapshots,
+        runs,
+        disk,
+        rule_catalog_digest,
+        special_cleaner_catalog_digest,
+        cleanup_scan_schema_version,
+    } = input;
     let representative = snapshots
         .last()
         .expect("the caller guarantees at least one scan result");

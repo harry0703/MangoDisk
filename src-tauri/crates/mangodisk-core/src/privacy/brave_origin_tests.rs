@@ -28,34 +28,30 @@ fn brave_origin_cleanup_preserves_regular_brave_and_account_state() {
             fs::create_dir(cache).unwrap();
             fs::write(cache.join("payload"), b"regenerable cache").unwrap();
         }
+        let profile_context = ProfileScanContext {
+            scan_nonce: "origin-isolation",
+            source_id: source,
+            source_name: source,
+            profile_id: &format!("{source}:Default"),
+            profile_name: "Default",
+            browser: PlatformPrivacyBrowserKind::Chromium,
+            range: PrivacyTimeRange::AllTime,
+            observed_at_ms: 1,
+            browser_running: false,
+            process_names: &[],
+        };
         add_directory_candidate(
-            "origin-isolation",
-            source,
-            source,
-            &format!("{source}:Default"),
-            "Default",
+            &profile_context,
             PrivacyDataKind::BrowserCache,
             caches.to_vec(),
-            PrivacyTimeRange::AllTime,
-            false,
-            &[],
             &PlatformCancellation::new(|| false),
             &mut candidates,
             &mut items,
         );
         add_database_candidate(
-            "origin-isolation",
-            source,
-            source,
-            &format!("{source}:Default"),
-            "Default",
-            &history,
-            PlatformPrivacyBrowserKind::Chromium,
+            &profile_context,
             PrivacyDataKind::BrowsingHistory,
-            PrivacyTimeRange::AllTime,
-            1,
-            false,
-            &[],
+            &history,
             &mut candidates,
             &mut items,
         );

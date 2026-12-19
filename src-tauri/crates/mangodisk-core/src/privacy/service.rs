@@ -239,55 +239,40 @@ impl PrivacyService {
             let mut browser_item_count = 0_u64;
             for profile in browser.profiles {
                 operation.ensure_not_cancelled()?;
+                let profile_context = ProfileScanContext {
+                    scan_nonce: &scan_nonce,
+                    source_id: &browser.provider_key,
+                    source_name: &browser.display_name,
+                    profile_id: &profile.provider_key,
+                    profile_name: &profile.display_name,
+                    browser: browser.kind,
+                    range: request.time_range,
+                    observed_at_ms,
+                    browser_running,
+                    process_names: &browser.process_names,
+                };
                 if let Some(path) = &profile.history_database {
                     add_database_candidate(
-                        &scan_nonce,
-                        &browser.provider_key,
-                        &browser.display_name,
-                        &profile.provider_key,
-                        &profile.display_name,
-                        path,
-                        browser.kind,
+                        &profile_context,
                         PrivacyDataKind::BrowsingHistory,
-                        request.time_range,
-                        observed_at_ms,
-                        browser_running,
-                        &browser.process_names,
+                        path,
                         &mut candidates,
                         &mut items,
                     );
                     if browser.kind != PlatformPrivacyBrowserKind::Safari {
                         add_database_candidate(
-                            &scan_nonce,
-                            &browser.provider_key,
-                            &browser.display_name,
-                            &profile.provider_key,
-                            &profile.display_name,
-                            path,
-                            browser.kind,
+                            &profile_context,
                             PrivacyDataKind::DownloadHistory,
-                            request.time_range,
-                            observed_at_ms,
-                            browser_running,
-                            &browser.process_names,
+                            path,
                             &mut candidates,
                             &mut items,
                         );
                     }
                     if browser.kind == PlatformPrivacyBrowserKind::Chromium {
                         add_database_candidate(
-                            &scan_nonce,
-                            &browser.provider_key,
-                            &browser.display_name,
-                            &profile.provider_key,
-                            &profile.display_name,
-                            path,
-                            browser.kind,
+                            &profile_context,
                             PrivacyDataKind::SearchHistory,
-                            request.time_range,
-                            observed_at_ms,
-                            browser_running,
-                            &browser.process_names,
+                            path,
                             &mut candidates,
                             &mut items,
                         );
@@ -295,171 +280,87 @@ impl PrivacyService {
                 }
                 if let Some(path) = &profile.cookie_database {
                     add_database_candidate(
-                        &scan_nonce,
-                        &browser.provider_key,
-                        &browser.display_name,
-                        &profile.provider_key,
-                        &profile.display_name,
-                        path,
-                        browser.kind,
+                        &profile_context,
                         PrivacyDataKind::Cookies,
-                        request.time_range,
-                        observed_at_ms,
-                        browser_running,
-                        &browser.process_names,
+                        path,
                         &mut candidates,
                         &mut items,
                     );
                 }
                 if let Some(path) = &profile.permission_database {
                     add_database_candidate(
-                        &scan_nonce,
-                        &browser.provider_key,
-                        &browser.display_name,
-                        &profile.provider_key,
-                        &profile.display_name,
-                        path,
-                        browser.kind,
+                        &profile_context,
                         PrivacyDataKind::SitePermissions,
-                        request.time_range,
-                        observed_at_ms,
-                        browser_running,
-                        &browser.process_names,
+                        path,
                         &mut candidates,
                         &mut items,
                     );
                 }
                 if let Some(path) = &profile.saved_password_source {
                     add_database_candidate(
-                        &scan_nonce,
-                        &browser.provider_key,
-                        &browser.display_name,
-                        &profile.provider_key,
-                        &profile.display_name,
-                        path,
-                        browser.kind,
+                        &profile_context,
                         PrivacyDataKind::SavedPasswords,
-                        request.time_range,
-                        observed_at_ms,
-                        browser_running,
-                        &browser.process_names,
+                        path,
                         &mut candidates,
                         &mut items,
                     );
                 }
                 if let Some(path) = &profile.autofill_database {
                     add_database_candidate(
-                        &scan_nonce,
-                        &browser.provider_key,
-                        &browser.display_name,
-                        &profile.provider_key,
-                        &profile.display_name,
-                        path,
-                        browser.kind,
+                        &profile_context,
                         PrivacyDataKind::AutofillData,
-                        request.time_range,
-                        observed_at_ms,
-                        browser_running,
-                        &browser.process_names,
+                        path,
                         &mut candidates,
                         &mut items,
                     );
                 }
                 if let Some(path) = &profile.top_sites_database {
                     add_database_candidate(
-                        &scan_nonce,
-                        &browser.provider_key,
-                        &browser.display_name,
-                        &profile.provider_key,
-                        &profile.display_name,
-                        path,
-                        browser.kind,
+                        &profile_context,
                         PrivacyDataKind::FrequentlyVisitedSites,
-                        request.time_range,
-                        observed_at_ms,
-                        browser_running,
-                        &browser.process_names,
+                        path,
                         &mut candidates,
                         &mut items,
                     );
                 }
                 if let Some(path) = &profile.shortcut_database {
                     add_database_candidate(
-                        &scan_nonce,
-                        &browser.provider_key,
-                        &browser.display_name,
-                        &profile.provider_key,
-                        &profile.display_name,
-                        path,
-                        browser.kind,
+                        &profile_context,
                         PrivacyDataKind::AddressBarShortcuts,
-                        request.time_range,
-                        observed_at_ms,
-                        browser_running,
-                        &browser.process_names,
+                        path,
                         &mut candidates,
                         &mut items,
                     );
                 }
                 if let Some(path) = &profile.favicon_database {
                     add_database_candidate(
-                        &scan_nonce,
-                        &browser.provider_key,
-                        &browser.display_name,
-                        &profile.provider_key,
-                        &profile.display_name,
-                        path,
-                        browser.kind,
+                        &profile_context,
                         PrivacyDataKind::WebsiteIcons,
-                        request.time_range,
-                        observed_at_ms,
-                        browser_running,
-                        &browser.process_names,
+                        path,
                         &mut candidates,
                         &mut items,
                     );
                 }
                 add_directory_candidate(
-                    &scan_nonce,
-                    &browser.provider_key,
-                    &browser.display_name,
-                    &profile.provider_key,
-                    &profile.display_name,
+                    &profile_context,
                     PrivacyDataKind::Sessions,
                     profile.session_directories,
-                    request.time_range,
-                    browser_running,
-                    &browser.process_names,
                     &cancellation,
                     &mut candidates,
                     &mut items,
                 );
                 add_directory_candidate(
-                    &scan_nonce,
-                    &browser.provider_key,
-                    &browser.display_name,
-                    &profile.provider_key,
-                    &profile.display_name,
+                    &profile_context,
                     PrivacyDataKind::BrowserCache,
                     profile.cache_directories,
-                    request.time_range,
-                    browser_running,
-                    &browser.process_names,
                     &cancellation,
                     &mut candidates,
                     &mut items,
                 );
                 add_directory_candidate(
-                    &scan_nonce,
-                    &browser.provider_key,
-                    &browser.display_name,
-                    &profile.provider_key,
-                    &profile.display_name,
+                    &profile_context,
                     PrivacyDataKind::SiteStorage,
                     profile.site_storage_directories,
-                    request.time_range,
-                    browser_running,
-                    &browser.process_names,
                     &cancellation,
                     &mut candidates,
                     &mut items,
@@ -1555,23 +1456,39 @@ fn resolve_browser_process_targets(
         .collect()
 }
 
-#[allow(clippy::too_many_arguments)]
-fn add_database_candidate(
-    scan_nonce: &str,
-    source_id: &str,
-    source_name: &str,
-    profile_id: &str,
-    profile_name: &str,
-    path: &Path,
+/// Facts shared by every candidate discovered in one browser profile during a scan.
+struct ProfileScanContext<'a> {
+    scan_nonce: &'a str,
+    source_id: &'a str,
+    source_name: &'a str,
+    profile_id: &'a str,
+    profile_name: &'a str,
     browser: PlatformPrivacyBrowserKind,
-    kind: PrivacyDataKind,
     range: PrivacyTimeRange,
     observed_at_ms: u64,
     browser_running: bool,
-    process_names: &[String],
+    process_names: &'a [String],
+}
+
+fn add_database_candidate(
+    profile: &ProfileScanContext<'_>,
+    kind: PrivacyDataKind,
+    path: &Path,
     candidates: &mut BTreeMap<String, NativePrivacyCandidate>,
     items: &mut Vec<PrivacyItem>,
 ) {
+    let ProfileScanContext {
+        scan_nonce,
+        source_id,
+        source_name,
+        profile_id,
+        profile_name,
+        browser,
+        range,
+        observed_at_ms,
+        browser_running,
+        process_names,
+    } = *profile;
     let token = candidate_token(scan_nonce, source_id, Some(profile_id), kind);
     let supports_time_range = !matches!(
         kind,
@@ -1667,22 +1584,25 @@ fn add_database_candidate(
     items.push(item);
 }
 
-#[allow(clippy::too_many_arguments)]
 fn add_directory_candidate(
-    scan_nonce: &str,
-    source_id: &str,
-    source_name: &str,
-    profile_id: &str,
-    profile_name: &str,
+    profile: &ProfileScanContext<'_>,
     kind: PrivacyDataKind,
     roots: Vec<PathBuf>,
-    range: PrivacyTimeRange,
-    browser_running: bool,
-    process_names: &[String],
     cancellation: &PlatformCancellation,
     candidates: &mut BTreeMap<String, NativePrivacyCandidate>,
     items: &mut Vec<PrivacyItem>,
 ) {
+    let ProfileScanContext {
+        scan_nonce,
+        source_id,
+        source_name,
+        profile_id,
+        profile_name,
+        range,
+        browser_running,
+        process_names,
+        ..
+    } = *profile;
     if roots.is_empty() {
         return;
     }
