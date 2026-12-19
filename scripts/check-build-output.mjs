@@ -8,6 +8,7 @@ const expectedLocaleIds = new Set([
   'en-us',
   'es-es',
   'fr-fr',
+  'it-it',
   'ja-jp',
   'ko-kr',
   'pt-br',
@@ -149,6 +150,8 @@ const localeChunkLimitOverrides = new Map([
   ['fr-fr', { bytes: 343552, gzipBytes: 68864 }],
   ['de-de', { bytes: 332704, gzipBytes: 69376 }],
   ['es-es', { bytes: 334592, gzipBytes: 67120 }],
+  // Italian measures 328178 raw / 64994 gzip bytes; round up to 32 raw / 16 gzip bytes.
+  ['it-it', { bytes: 328192, gzipBytes: 65008 }],
   ['pt-br', { bytes: 328000, gzipBytes: 66112 }],
   ['ko-kr', { bytes: 327360, gzipBytes: 65616 }],
   // Retain the finishing-charge labels' additional 128 raw bytes for ja/ru.
