@@ -108,6 +108,7 @@
   "navigation": {
     "system-optimization": "시스템 최적화",
     "system-maintenance": "시스템 유지 관리",
+    "open-file-holders": "열려 있는 파일",
     "cleanup": "심층 정리",
     "analysis": "디스크 공간 분석",
     "large-files": "대용량 파일 정리",
@@ -4719,5 +4720,29 @@
     "viewFiles": "삭제되지 않은 파일 보기",
     "retryHint": "파일 권한이나 사용 중인 앱을 확인하고 필요하면 다시 검색하세요",
     "removedSummary": "{removed}개 삭제 · {size} 확보"
+  },
+  "openFileHolders": {
+    "title": "열려 있는 파일",
+    "subtitle": "파일·폴더·볼륨을 열어 둔 앱을 찾습니다",
+    "pathLabel": "경로",
+    "pathPlaceholder": "찾을 파일, 폴더 또는 볼륨",
+    "chooseFolder": "폴더 선택",
+    "find": "찾기",
+    "searching": "찾는 중…",
+    "emptyTitle": "이 경로를 사용하는 프로세스가 없습니다",
+    "emptyDescription": "확인할 수 있는 프로세스 중 이 경로를 연 것이 없습니다",
+    "visibilityNotice": "내 계정의 프로세스만 표시됩니다. 다른 사용자나 시스템의 프로세스도 파일을 열고 있을 수 있습니다",
+    "pid": "PID {pid}",
+    "openFiles": "열린 파일: {count}",
+    "searchAgain": "다시 찾기",
+    "idleTitle": "파일·폴더·볼륨을 사용 중인 항목 찾기",
+    "idleDescription": "경로를 입력하거나 폴더를 선택하면 해당 경로를 열어 둔 앱을 프로세스와 사용 중인 파일과 함께 표시합니다",
+    "summary": "앱 {applications}개 · 프로세스 {processes}개 · 열린 파일 {files}개",
+    "holdingPath": "{path} 사용 중",
+    "processCount": "프로세스 {count}개",
+    "moreFiles": "외 {count}개",
+    "helperBadge": "도우미",
+    "unavailableTitle": "이 플랫폼에서는 사용할 수 없습니다",
+    "unavailableDescription": "파일을 열어 둔 앱 찾기는 현재 macOS에서만 지원됩니다"
   }
 }

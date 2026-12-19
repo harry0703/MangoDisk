@@ -62,9 +62,10 @@ pub use cleanup::{
 pub use cleanup::{CleanupPlanService, CleanupScanService, CleanupService};
 pub use filesystem::{
     metadata::diagnostic_path, DirectorySelectionOutcome, DirectorySelectionService,
-    PermanentDeleteBatchResult, PermanentDeleteCandidate, PermanentDeleteFailure,
-    PermanentDeleteFailureDetails, PermanentDeleteFailureReason, PermanentDeleteFailureStage,
-    ResolvedDirectory, ScanExclusionOptions, VolumeInfo,
+    OpenFileHolder, OpenFileHolderService, OpenFileHoldersResult, PermanentDeleteBatchResult,
+    PermanentDeleteCandidate, PermanentDeleteFailure, PermanentDeleteFailureDetails,
+    PermanentDeleteFailureReason, PermanentDeleteFailureStage, ResolvedDirectory,
+    ScanExclusionOptions, VolumeInfo,
 };
 pub use history::{
     ApplicationLeftoverOperationDetails, ApplicationUninstallOperationDetails,
