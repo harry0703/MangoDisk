@@ -4,13 +4,10 @@ use std::{
 };
 
 #[path = "src/cleanup/rules/declarative_schema.rs"]
-#[allow(dead_code)]
 mod declarative_schema;
 #[path = "src/cleanup/cleaners/project_artifact_schema.rs"]
-#[allow(dead_code)]
 mod project_artifact_schema;
 #[path = "src/cleanup/rules/protected_paths.rs"]
-#[allow(dead_code)]
 mod protected_paths;
 
 #[path = "src/ai/prompt_schema.rs"]

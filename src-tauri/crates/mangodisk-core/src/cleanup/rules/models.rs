@@ -32,7 +32,6 @@ impl PlatformConstraint {
 }
 
 /// Full lifecycle retained for catalog validation and future signed rule packs.
-#[allow(dead_code)]
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) enum RuleLifecycle {
     Candidate,
@@ -55,7 +54,6 @@ impl RuleLifecycle {
 }
 
 /// High-impact rules require a dedicated confirmation flow before registration.
-#[allow(dead_code)]
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) enum RuleRiskLevel {
     Safe,

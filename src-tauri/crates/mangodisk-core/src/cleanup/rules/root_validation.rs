@@ -2,8 +2,10 @@ use std::path::{Component, Path};
 
 use mangodisk_platform::{current_platform, Platform};
 
-use super::protected_paths::is_protected_custom_cleanup_path;
-use super::protected_paths::is_protected_home_relative_path;
+use super::protected_paths::{
+    is_protected_home_relative_path, is_protected_home_root, is_protected_library_root,
+    is_protected_library_subtree, is_protected_repository_component,
+};
 
 /// Revalidates the resolved rule root immediately before automatic cleanup.
 ///
@@ -41,6 +43,40 @@ pub(crate) fn validate_user_selected_cleanup_root(root: &Path, home: &Path) -> R
         return Err("custom cleanup cannot own protected user content".to_string());
     }
     Ok(())
+}
+
+/// Protects identity, synchronization, repository metadata, and durable app
+/// state even when the surrounding directory was selected explicitly.
+///
+/// Developer workspace roots are intentionally allowed here because custom
+/// cleanup is designed for generated logs and caches below those roots. Git
+/// and other repository metadata remain protected at every depth.
+fn is_protected_custom_cleanup_path(components: &[String]) -> bool {
+    const ALLOWED_DEVELOPER_ROOTS: &[&str] = &[
+        "code",
+        "dev",
+        "projects",
+        "repos",
+        "repositories",
+        "source",
+        "src",
+        "workspace",
+        "workspaces",
+    ];
+    let protected_root = components.first().is_some_and(|first| {
+        is_protected_home_root(first)
+            && !ALLOWED_DEVELOPER_ROOTS
+                .iter()
+                .any(|allowed| first.eq_ignore_ascii_case(allowed))
+    });
+    protected_root
+        || components
+            .iter()
+            .any(|component| is_protected_repository_component(component))
+        || components.len() >= 2
+            && components[0].eq_ignore_ascii_case("Library")
+            && (is_protected_library_root(&components[1])
+                || is_protected_library_subtree(&components[1..]))
 }
 
 fn relative_components(path: &Path, base: &Path) -> Result<Option<Vec<String>>, String> {
