@@ -60,6 +60,7 @@ export const PROJECT_LINKS = {
 export const PAGE_IDS = {
   systemOptimization: 'system-optimization',
   systemMaintenance: 'system-maintenance',
+  openFileHolders: 'open-file-holders',
   cleanup: 'cleanup',
   analysis: 'analysis',
   largeFiles: 'large-files',
@@ -77,6 +78,7 @@ const LINUX_UNAVAILABLE_PAGES: ReadonlySet<PageId> = new Set([
   PAGE_IDS.applicationUninstall,
   PAGE_IDS.startup,
   PAGE_IDS.systemOptimization,
+  PAGE_IDS.openFileHolders,
 ]);
 
 /**
@@ -112,6 +114,7 @@ export const PRIMARY_NAV_GROUPS = [
       { id: PAGE_IDS.startup, icon: ICON_NAMES.startup },
       { id: PAGE_IDS.systemOptimization, icon: ICON_NAMES.systemOptimization },
       { id: PAGE_IDS.systemMaintenance, icon: ICON_NAMES.systemMaintenance },
+      { id: PAGE_IDS.openFileHolders, icon: ICON_NAMES.fileSearch },
     ],
   },
 ] as const;

@@ -108,6 +108,7 @@
   "navigation": {
     "system-optimization": "システム最適化",
     "system-maintenance": "システムメンテナンス",
+    "open-file-holders": "開いているファイル",
     "cleanup": "ディープクリーン",
     "analysis": "ディスク容量分析",
     "large-files": "大容量ファイル",
@@ -4719,5 +4720,29 @@
     "viewFiles": "未削除のファイルを表示",
     "retryHint": "アクセス権やファイルを使用中のアプリを確認し、必要に応じて再スキャンしてください",
     "removedSummary": "{removed} 項目を削除 · {size} を解放"
+  },
+  "openFileHolders": {
+    "title": "開いているファイル",
+    "subtitle": "ファイル・フォルダ・ボリュームを開いたままにしているアプリを探します",
+    "pathLabel": "パス",
+    "pathPlaceholder": "探したいファイル、フォルダ、ボリューム",
+    "chooseFolder": "フォルダを選択",
+    "find": "検索",
+    "searching": "検索中…",
+    "emptyTitle": "このパスを使用しているプロセスはありません",
+    "emptyDescription": "確認できるプロセスの中に、これを開いているものはありません",
+    "visibilityNotice": "表示されるのはあなたのアカウントのプロセスのみです。他のユーザーやシステムのプロセスがファイルを開いている可能性もあります",
+    "pid": "PID {pid}",
+    "openFiles": "開いているファイル：{count}",
+    "searchAgain": "再検索",
+    "idleTitle": "ファイル・フォルダ・ボリュームを使用中のものを探す",
+    "idleDescription": "パスを入力するかフォルダを選択すると、それを開いているアプリを、プロセスと使用中のファイルとともに表示します",
+    "summary": "アプリ {applications} 件 · プロセス {processes} 件 · 開いているファイル {files} 件",
+    "holdingPath": "{path} を使用中",
+    "processCount": "{count} プロセス",
+    "moreFiles": "他 {count} 件",
+    "helperBadge": "ヘルパー",
+    "unavailableTitle": "このプラットフォームでは利用できません",
+    "unavailableDescription": "ファイルを開いているアプリの検索は、現在 macOS のみ対応しています"
   }
 }

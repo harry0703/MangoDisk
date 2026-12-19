@@ -108,6 +108,7 @@
   "navigation": {
     "system-optimization": "Sistem iyileştirme",
     "system-maintenance": "Sistem bakımı",
+    "open-file-holders": "Açık Dosyalar",
     "cleanup": "Derin Temizlik",
     "analysis": "Disk analizi",
     "large-files": "Büyük dosyalar",
@@ -4719,5 +4720,29 @@
     "viewFiles": "Silinmeyen dosyaları göster",
     "retryHint": "Dosya erişimini veya dosyaları kullanan uygulamaları kontrol edin; gerekirse yeniden tarayın",
     "removedSummary": "{removed} öğe silindi · {size} alan boşaltıldı"
+  },
+  "openFileHolders": {
+    "title": "Açık Dosyalar",
+    "subtitle": "Hangi uygulamaların bir dosyayı, klasörü veya birimi açık tuttuğunu bulun",
+    "pathLabel": "Yol",
+    "pathPlaceholder": "Aranacak dosya, klasör veya birim",
+    "chooseFolder": "Klasör seç",
+    "find": "Ara",
+    "searching": "Aranıyor…",
+    "emptyTitle": "Bu yolu tutan bir şey yok",
+    "emptyDescription": "İnceleyebildiğiniz hiçbir süreç bunu açık tutmuyor",
+    "visibilityNotice": "Yalnızca hesabınıza ait süreçler listelenir. Diğer kullanıcıların ve sistemin süreçleri de dosya tutuyor olabilir",
+    "pid": "PID {pid}",
+    "openFiles": "Açık dosyalar: {count}",
+    "searchAgain": "Yeniden ara",
+    "idleTitle": "Bir dosyayı, klasörü veya birimi neyin tuttuğunu bulun",
+    "idleDescription": "Bir yol girin veya klasör seçin; onu açık tutan uygulamalar, süreçleri ve tuttukları dosyalarla birlikte listelenir",
+    "summary": "{applications} uygulama · {processes} süreç · {files} açık dosya",
+    "holdingPath": "{path} yolunu tutuyor",
+    "processCount": "{count} süreç",
+    "moreFiles": "ve {count} tane daha",
+    "helperBadge": "Yardımcı",
+    "unavailableTitle": "Bu platformda kullanılamıyor",
+    "unavailableDescription": "Bir dosyayı açık tutan uygulamaları bulma şu anda yalnızca macOS’ta desteklenir"
   }
 }

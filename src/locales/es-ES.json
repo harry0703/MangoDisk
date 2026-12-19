@@ -108,6 +108,7 @@
   "navigation": {
     "system-optimization": "Optimización",
     "system-maintenance": "Mantenimiento",
+    "open-file-holders": "Archivos abiertos",
     "cleanup": "Limpieza",
     "analysis": "Análisis del disco",
     "large-files": "Archivos grandes",
@@ -4719,5 +4720,29 @@
     "viewFiles": "Ver archivos sin eliminar",
     "retryHint": "Revisa el acceso o las aplicaciones que usan los archivos; analiza de nuevo si es necesario",
     "removedSummary": "{removed} eliminados · {size} liberados"
+  },
+  "openFileHolders": {
+    "title": "Archivos abiertos",
+    "subtitle": "Descubre qué apps mantienen abierto un archivo, una carpeta o un volumen",
+    "pathLabel": "Ruta",
+    "pathPlaceholder": "Un archivo, una carpeta o un volumen que buscar",
+    "chooseFolder": "Elegir carpeta",
+    "find": "Buscar",
+    "searching": "Buscando…",
+    "emptyTitle": "Nada retiene esta ruta",
+    "emptyDescription": "Ningún proceso que puedas inspeccionar la tiene abierta",
+    "visibilityNotice": "Solo se muestran los procesos de tu cuenta. Los procesos de otros usuarios y del sistema también pueden retener archivos",
+    "pid": "PID {pid}",
+    "openFiles": "Archivos abiertos: {count}",
+    "searchAgain": "Buscar de nuevo",
+    "idleTitle": "Descubre qué retiene un archivo, una carpeta o un volumen",
+    "idleDescription": "Introduce una ruta o elige una carpeta para listar las apps que la mantienen abierta, con sus procesos y los archivos que retienen",
+    "summary": "{applications} apps · {processes} procesos · {files} archivos abiertos",
+    "holdingPath": "Retiene {path}",
+    "processCount": "{count} procesos",
+    "moreFiles": "y {count} más",
+    "helperBadge": "Auxiliar",
+    "unavailableTitle": "No disponible en esta plataforma",
+    "unavailableDescription": "Buscar qué apps mantienen abierto un archivo solo es compatible por ahora con macOS"
   }
 }
