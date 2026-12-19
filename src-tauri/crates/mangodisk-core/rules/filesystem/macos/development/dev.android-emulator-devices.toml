@@ -1,0 +1,34 @@
+id = "dev.android-emulator-devices"
+schema_version = 3
+rule_version = 1
+platform = "macos"
+category = "development"
+risk = "recoverable"
+default_selected = false
+recommended_selected = false
+required_stopped_processes = ["Android Studio", "emulator", "qemu-system-aarch64", "qemu-system-x86_64"]
+
+[[applicability]]
+kind = "anyRootExists"
+
+# The avd directory holds only emulator device definitions (*.ini) and their
+# *.avd data directories. Signing keys, adb pairing keys, and caches live in
+# sibling .android entries that this rule does not own. Emulator user data
+# (installed apps, accounts, snapshots) is lost, so the rule is opt-in only.
+[[roots]]
+template = "${home}/.android/avd"
+verified_rebuildable = true
+
+[matcher]
+kind = "all"
+
+[execution]
+kind = "deleteWholeRoot"
+requires_app_close = true
+
+[verification]
+lifecycle = "verified"
+evidence = "Android Studio keeps virtual device definitions and disk images in the avd directory and can recreate devices. Emulator user data is lost, so the rule is opt-in; keys, caches, and SDK components stay outside the root"
+verified_at = "2026-12-03"
+verified_platform = "macos"
+references = ["https://developer.android.com/studio/run/managing-avds"]

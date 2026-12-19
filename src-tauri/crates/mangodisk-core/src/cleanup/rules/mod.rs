@@ -1,6 +1,7 @@
 mod custom;
 mod declarative_catalog;
 mod declarative_schema;
+pub(crate) use declarative_schema::{DOWNLOADS_INSTALLER_EXTENSIONS, DOWNLOADS_PARTIAL_EXTENSIONS};
 mod matcher;
 mod models;
 pub(crate) mod protected_paths;

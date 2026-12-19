@@ -106,6 +106,7 @@
     }
   },
   "navigation": {
+    "overview": "Visão geral",
     "system-optimization": "Otimização",
     "system-maintenance": "Manutenção",
     "cleanup": "Limpeza Profunda",
@@ -116,7 +117,11 @@
     "privacy": "Privacidade",
     "startup": "Inicialização",
     "history": "Histórico",
-    "settings": "Configurações"
+    "settings": "Configurações",
+    "developer-environments": "Ambientes de desenvolvimento",
+    "open-file-holders": "Arquivos abertos",
+    "memory-analysis": "Memória",
+    "stale-agent-sessions": "Sessões de agentes"
   },
   "fullDiskAccessGuidance": {
     "summary": "Verificar acesso ao disco",
@@ -298,6 +303,69 @@
     "privacy": "Privacidade e segurança",
     "system": "Ferramentas do Sistema"
   },
+  "overviewPage": {
+    "title": "Visão geral",
+    "memory": "RAM",
+    "deviceStatus": {
+      "title": "Status do dispositivo",
+      "openPanel": "Abrir o monitor do sistema",
+      "cpuTemperature": "Temp. da CPU",
+      "read": "Leitura",
+      "write": "Gravação",
+      "showDetails": "Ver detalhes: {metric}"
+    },
+    "deviceInformation": {
+      "title": "Informações do dispositivo",
+      "name": "Nome",
+      "model": "Modelo",
+      "system": "Sistema",
+      "uptime": "Tempo ativo",
+      "cores": "{count} núcleo | {count} núcleos",
+      "threads": "{count} thread | {count} threads",
+      "uptimeDays": "{count} d",
+      "uptimeHours": "{count} h",
+      "uptimeMinutes": "{count} min"
+    },
+    "cleanup": {
+      "title": "Limpeza de espaço",
+      "hint": "Este número vem da verificação de Limpeza profunda mais recente desta sessão. O espaço realmente liberado depende do resultado da limpeza",
+      "about": "Sobre este número",
+      "recommended": "Limpeza recomendada",
+      "notChecked": "Ainda não verificado",
+      "checkedAt": "{volume} · Verificado: {time}",
+      "checkAndClean": "Verificar e limpar",
+      "scan": "Verificar",
+      "rescan": "Verificar novamente"
+    },
+    "disk": {
+      "title": "Espaço em disco",
+      "free": "Espaço livre",
+      "total": "Total {size}",
+      "used": "Usado {size}",
+      "analysis": "Análise de espaço"
+    },
+    "history": {
+      "title": "Histórico",
+      "cleanups": "Limpezas",
+      "diskSpace": "Espaço em disco",
+      "period": "Período",
+      "days": "{count} dia | {count} dias",
+      "openHistory": "Histórico",
+      "removed": "Dados removidos",
+      "cleanupCount": "Limpezas: {count}",
+      "cleanupChart": "Dados removidos por dia",
+      "emptyCleanups": "Nenhuma limpeza nos últimos {days} dias",
+      "emptyCleanupsHint": "As limpezas feitas no MangoDisk aparecerão aqui",
+      "available": "disponível",
+      "lessOverPeriod": "{size} a menos no período",
+      "moreOverPeriod": "{size} a mais no período",
+      "unchanged": "Sem alteração no período",
+      "diskSpaceChart": "Espaço livre ao longo do tempo",
+      "emptyDisk": "Ainda não há dados suficientes",
+      "emptyDiskHint": "O MangoDisk registra o espaço livre enquanto está em execução. O gráfico aparece após duas medições",
+      "loading": "Carregando…"
+    }
+  },
   "systemMaintenance": {
     "title": "Manutenção do Sistema",
     "scanning": "Verificando tarefas de manutenção",
@@ -435,6 +503,10 @@
       "macos_maintenance_dns-cache": {
         "name": "Atualizar cache de DNS",
         "description": "Remover registros de DNS desatualizados que podem bloquear sites ou serviços de rede"
+      },
+      "macos_maintenance_time-machine-snapshots": {
+        "name": "Remover snapshots locais antigos do Time Machine",
+        "description": "Exclui snapshots locais com mais de 24 horas que o macOS não reduziu e que podem ocupar centenas de gigabytes. Exige aprovação de administrador; os backups no disco do Time Machine são mantidos"
       },
       "windows_maintenance_system-integrity": {
         "name": "Reparar arquivos do sistema do Windows",
@@ -1564,7 +1636,19 @@
       "missingIdentity": "Identidade do programa está faltando",
       "missingTarget": "Arquivo de destino está faltando",
       "stateUnavailable": "O estado atual está indisponível",
-      "unsupportedFormat": "Este formato de configuração não é suportado"
+      "unsupportedFormat": "Este formato de configuração não é suportado",
+      "missingApplication": "O app a que este item pertence não está instalado",
+      "brokenLink": "A configuração é um link quebrado",
+      "strayFile": "Não é um arquivo de configuração do launchd"
+    },
+    "leftover": {
+      "badge": "Resíduo",
+      "reasons": {
+        "missingExecutable": "O programa que este item inicia não existe mais",
+        "missingApplication": "O app a que este item pertence não está mais instalado",
+        "brokenPlistLink": "Esta lista de propriedades é um link para um arquivo que não existe mais",
+        "strayFile": "Este arquivo não é uma configuração do launchd e nunca é carregado"
+      }
     },
     "change": {
       "serviceAccessDenied": "O Windows impediu alterações em um ou mais serviços. A autorização do administrador pode não superar as restrições de permissão desses serviços",
@@ -1907,6 +1991,20 @@
     "applicationComponentCount": "Nenhum item disponível para otimizar | {count} item disponível para otimizar | {count} itens disponíveis para otimizar",
     "sourceRequiresClose": "Feche o app antes da limpeza",
     "sourceAccessLimited": "Ignorado porque não pôde ser lido por completo",
+    "worktree": {
+      "detachedHead": "HEAD destacado",
+      "states": {
+        "merged": "Mesclado: limpo e já em uma branch remota",
+        "stale": "A pasta não existe mais; a entrada pode ser limpa",
+        "dirty": "Tem alterações não confirmadas",
+        "untracked": "Tem arquivos não rastreados",
+        "locked": "Bloqueado",
+        "unpushed": "Tem commits não enviados ao upstream",
+        "notOnRemote": "Os commits não estão em nenhuma branch remota",
+        "localSecrets": "Tem arquivos locais ignorados que podem conter segredos ou dados",
+        "unknown": "Não foi possível verificar"
+      }
+    },
     "sourceFiles": "{count} arquivo | {count} arquivos",
     "sourceModified": "Última modificação {time}",
     "aggregateOnlyDetails": "Apenas o escopo de limpeza, a contagem de itens e o tamanho total estão disponíveis; arquivos individuais não podem ser listados",
@@ -3163,6 +3261,21 @@
         "description": "Atualizações de extensões baixadas e arquivos de instalação temporários do Atualizador do Google.",
         "impact": "Os aplicativos não são desinstalados. O conteúdo da atualização pode ser baixado novamente."
       },
+      "system.old-installers": {
+        "name": "Instaladores antigos em Downloads",
+        "description": "Arquivos de instalação (.dmg, .pkg, .exe, .apk e similares) diretamente em Downloads que não mudam há mais de sete dias.",
+        "impact": "Os arquivos são excluídos permanentemente. Revise a lista antes; os instaladores geralmente podem ser baixados de novo. Subpastas e outros arquivos são mantidos."
+      },
+      "app.squirrel-shipit-cache": {
+        "name": "Cache de atualizações de aplicativos",
+        "description": "Pacotes de atualização já baixados por aplicativos Electron como VS Code, Element, Figma e Claude (pastas Squirrel ShipIt).",
+        "impact": "Os aplicativos continuam funcionando e baixam a atualização novamente quando necessário."
+      },
+      "app.termius-updater-cache": {
+        "name": "Cache de atualização do Termius",
+        "description": "Instaladores de atualização do Termius já baixados.",
+        "impact": "Hosts, chaves e dados do cofre são mantidos. A atualização é baixada novamente quando necessário."
+      },
       "app.electron-cache": {
         "name": "Cache de aplicativos de desktop",
         "description": "Dados de exibição temporários e logs de aplicativos comuns de desktop.",
@@ -3272,6 +3385,11 @@
         "name": "Cache offline do Chrome",
         "description": "Dados de sites salvos pelo Chrome para uso mais rápido ou offline.",
         "impact": "Senhas, histórico e favoritos são mantidos. Alguns sites podem baixar conteúdos offline novamente."
+      },
+      "browser.chrome-on-device-model": {
+        "name": "Modelo de IA local do Chrome",
+        "description": "O modelo de linguagem que o Chrome baixa para seus recursos de IA integrados.",
+        "impact": "O Chrome baixa o modelo de novo quando um recurso precisar dele, a menos que chrome://flags#optimization-guide-on-device-model esteja desativado. Perfis, favoritos e senhas são mantidos. Feche o Chrome antes."
       },
       "browser.brave-origin-cache": {
         "name": "Cache do Brave Origin",
@@ -3493,6 +3611,16 @@
         "description": "Cache de usuário recriável gerado pelas ferramentas de desenvolvimento Android.",
         "impact": "Projetos, SDKs e emuladores são mantidos. As ferramentas de desenvolvimento recriam os dados necessários."
       },
+      "dev.android-emulator-devices": {
+        "name": "Dispositivos do emulador Android",
+        "description": "Dispositivos virtuais criados no Android Studio, com as imagens de disco do emulador.",
+        "impact": "Tudo o que está nos dispositivos virtuais selecionados é perdido: apps instalados, contas e snapshots. Os dispositivos podem ser criados de novo, mas os dados não podem ser restaurados. Feche antes o Android Studio e o emulador."
+      },
+      "dev.android-system-images": {
+        "name": "Imagens de sistema do emulador Android",
+        "description": "Imagens de sistema do emulador baixadas pelo Android SDK Manager.",
+        "impact": "Dispositivos virtuais que usam uma imagem removida não iniciam até que ela seja baixada de novo no SDK Manager. Plataformas, ferramentas de build e licenças são mantidas."
+      },
       "dev.package-manager-cache": {
         "name": "Cache do gerenciador de pacotes",
         "description": "Pacotes baixados salvos pelo Composer, Deno e vcpkg.",
@@ -3683,6 +3811,11 @@
         "description": "Dados importados e cache do editor gerados pelo Godot.",
         "impact": "Os assets e configurações do projeto são mantidos. O Godot importa os recursos novamente."
       },
+      "project.final-cut-pro-generated-files": {
+        "name": "Arquivos de renderização e análise do Final Cut Pro",
+        "description": "Arquivos de renderização e de análise, como Optical Flow e dados de estabilização, dentro dos eventos das bibliotecas do Final Cut Pro.",
+        "impact": "Mídia original, mídia transcodificada e proxy, projetos e a biblioteca são mantidos. O Final Cut Pro renderiza e analisa os clipes de novo quando necessário, o que pode demorar. Revise cada biblioteca e feche antes o Final Cut Pro. Este item nunca é selecionado automaticamente."
+      },
       "project.elixir-build-artifacts": {
         "name": "Artefatos de build do Elixir",
         "description": "Saída do Mix e caches do serviço de linguagem.",
@@ -3733,6 +3866,11 @@
         "description": "Cache de build que o Docker relata como não usado e não compartilhado com uma imagem.",
         "impact": "Imagens, contêineres, redes e volumes são mantidos. Builds posteriores podem baixar ou regenerar o cache."
       },
+      "special.time-machine-local-snapshots": {
+        "name": "Snapshots locais do Time Machine",
+        "description": "Snapshots locais do Time Machine neste Mac com mais de 24 horas. O tamanho é uma estimativa do espaço purgável e pode incluir outros dados recuperáveis.",
+        "impact": "Não selecionável aqui. Os snapshots são removidos em Manutenção do Sistema com aprovação de administrador; os backups no disco do Time Machine são mantidos."
+      },
       "special.conda-cache": {
         "name": "Cache de download do Conda",
         "description": "Pacotes baixados e dados temporários relatados pelo Conda.",
@@ -3747,6 +3885,16 @@
         "name": "Toolchains adicionais do Rust",
         "description": "Versões do Rust instaladas que não são necessárias pela configuração padrão, ativa, de substituição ou descoberta do projeto.",
         "impact": "Apenas as versões selecionadas são desinstaladas pelo rustup. Projetos que ainda precisarem delas devem baixá-las novamente."
+      },
+      "special.nvm-node-versions": {
+        "name": "Versões antigas do Node.js do nvm",
+        "description": "Versões do Node.js instaladas pelo nvm, exceto a apontada pelo alias default.",
+        "impact": "Somente as versões selecionadas são excluídas. Um projeto que precise de uma versão removida, por exemplo via .nvmrc, terá de instalá-la de novo com nvm install. Revise a lista antes de limpar."
+      },
+      "special.git-linked-worktrees": {
+        "name": "Worktrees do Git mesclados",
+        "description": "Pastas de trabalho extras dos seus repositórios Git (criadas pelo Claude Code, Codex ou git worktree) sem alterações não confirmadas e cujos commits já estão em uma branch remota. Entradas cuja pasta já não existe também são listadas.",
+        "impact": "Somente os worktrees selecionados são removidos com git worktree remove; branches e o repositório principal são mantidos. Arquivos ignorados dentro de um worktree removido, como um .env local, são apagados. Worktrees com alterações, bloqueio ou commits não enviados aparecem apenas para revisão. Remover entradas obsoletas também limpa as demais entradas obsoletas do mesmo repositório."
       },
       "special.dropbox-cache": {
         "name": "Cache temporário do Dropbox",
@@ -4719,5 +4867,207 @@
     "viewFiles": "Ver arquivos não excluídos",
     "retryHint": "Verifique o acesso ou os apps que usam os arquivos e analise novamente se necessário",
     "removedSummary": "{removed} excluídos · {size} liberados"
+  },
+  "developerEnvironments": {
+    "title": "Ambientes de desenvolvimento",
+    "subtitle": "Veja os pacotes do Homebrew e os ambientes virtuais Python instalados neste computador",
+    "rescan": "Verificar novamente",
+    "scanning": "Verificando…",
+    "tabs": {
+      "homebrew": "Homebrew",
+      "python": "Ambientes Python"
+    },
+    "summary": "{count} itens · {size}",
+    "homebrew": {
+      "unsupportedTitle": "O Homebrew não está instalado",
+      "unsupportedDescription": "Nenhum Cellar ou Caskroom do Homebrew foi encontrado neste computador",
+      "emptyTitle": "Nenhum pacote",
+      "emptyDescription": "O Homebrew não tem pacotes instalados",
+      "kinds": {
+        "formula": "Fórmula",
+        "cask": "Cask"
+      },
+      "roles": {
+        "requested": "Instalado por você",
+        "dependency": "Dependência",
+        "unusedDependency": "Dependência não utilizada"
+      },
+      "requiredBy": "Exigido por ({count})",
+      "versions": "Versões: {versions}",
+      "installedAt": "Instalado em {date}",
+      "hint": "A desinstalação é executada pelo Homebrew, que se recusa a remover um pacote de que outros pacotes ainda precisam. Você também pode copiar o comando e executá-lo no Terminal",
+      "idleTitle": "Revise os pacotes do Homebrew",
+      "idleDescription": "Verifique para listar os pacotes instalados, quem depende de quem e quais você pode remover",
+      "dependsOn": "Depende de ({count})",
+      "dependsOnCount": "Depende de {count}",
+      "requiredByCount": "Exigido por {count}",
+      "noRelations": "Nenhum",
+      "blocked": "Desinstale primeiro {names}. Eles ainda precisam deste pacote",
+      "uninstall": "Desinstalar",
+      "uninstallTitle": "Desinstalar {name}?",
+      "uninstallDescription": "O Homebrew remove o pacote deste computador. Isso não pode ser desfeito",
+      "uninstallSummary": "Libera cerca de",
+      "formulaNote": "Pacotes de que somente este precisava continuam instalados e serão listados como dependências não utilizadas",
+      "caskNote": "Alguns casks exigem a senha de administrador. Se o Homebrew não conseguir concluir, execute o comando copiado no Terminal",
+      "notices": {
+        "removed": "{name} foi desinstalado e {size} foram liberados",
+        "notInstalled": "{name} já está desinstalado",
+        "stillRequired": "{name} não foi desinstalado porque {names} ainda precisam dele",
+        "stillInstalled": "O Homebrew terminou, mas {name} ainda está instalado",
+        "failed": "O Homebrew não conseguiu desinstalar {name}. Copie o comando e execute-o no Terminal para ver o motivo"
+      }
+    },
+    "python": {
+      "emptyTitle": "Nenhum ambiente virtual encontrado",
+      "emptyDescription": "Nenhum pyvenv.cfg foi encontrado na sua pasta pessoal",
+      "incomplete": "A busca parou antes porque atingiu o limite de tamanho ou de tempo. Alguns ambientes podem estar faltando",
+      "flags": {
+        "interpreterMissing": "Python ausente",
+        "homeRoot": "Na pasta pessoal",
+        "noProject": "Sem projeto por perto",
+        "toolManaged": "Gerenciado por uma ferramenta",
+        "systemSitePackages": "Usa pacotes do sistema"
+      },
+      "version": "Python {version}",
+      "files": "{count} arquivos",
+      "createdAt": "Criado em {date}",
+      "reveal": "Mostrar no gerenciador de arquivos",
+      "hint": "Ambientes sem projeto, ou diretamente na pasta pessoal, são os mais prováveis de serem desnecessários ou instalados globalmente por engano",
+      "idleTitle": "Encontre ambientes Python",
+      "idleDescription": "Verifique sua pasta pessoal em busca de ambientes virtuais Python, inclusive os esquecidos e os quebrados",
+      "delete": "Excluir",
+      "deleteTitle": "Excluir {name}?",
+      "deleteDescription": "{path} e tudo o que está dentro dele serão excluídos permanentemente. Recrie-o com seu gerenciador de pacotes se precisar dele novamente",
+      "deleteSummary": "Libera cerca de",
+      "deleteNote": "Somente a pasta do ambiente é excluída; os arquivos do seu projeto não são tocados",
+      "toolManagedNote": "Uma ferramenta gerencia este ambiente e pode recriá-lo quando necessário",
+      "notices": {
+        "removed": "{name} foi excluído e {size} foram liberados",
+        "notFound": "{name} não existe mais",
+        "notAnEnvironment": "{name} não é um ambiente virtual, por isso foi deixado no lugar",
+        "outsideScope": "{name} está fora das pastas gerenciadas pelo MangoDisk, por isso foi deixado no lugar",
+        "unexpectedContents": "{name} contém arquivos que um ambiente virtual não cria, como arquivos de projeto, por isso foi deixado no lugar",
+        "failed": "{name} não pôde ser totalmente excluído. Feche os programas que o usam e tente novamente"
+      }
+    },
+    "scan": "Verificar",
+    "removing": "Removendo…"
+  },
+  "openFileHolders": {
+    "title": "Arquivos abertos",
+    "subtitle": "Veja quais apps mantêm arquivos abertos ou descubra o que está usando um arquivo, pasta ou volume",
+    "pathLabel": "Caminho",
+    "pathPlaceholder": "Opcional: um arquivo, pasta ou volume para procurar",
+    "chooseFolder": "Escolher pasta",
+    "find": "Buscar",
+    "searching": "Buscando…",
+    "emptyTitle": "Nada está usando este caminho",
+    "emptyDescription": "Nenhum processo que você pode inspecionar o mantém aberto",
+    "visibilityNotice": "Somente os processos da sua conta são listados. Processos de outros usuários e do sistema também podem manter arquivos abertos",
+    "pid": "PID {pid}",
+    "openFiles": "Arquivos abertos: {count}",
+    "close": "Fechar",
+    "forceClose": "Forçar encerramento",
+    "confirmTitle": "Fechar {name}?",
+    "confirmDescription": "O MangoDisk pede primeiro que o app seja encerrado, para que ele possa salvar seu trabalho",
+    "forceConfirmTitle": "Forçar o encerramento de {name}?",
+    "forceConfirmDescription": "O processo termina imediatamente e dados não salvos podem ser perdidos",
+    "closed": "O processo foi encerrado",
+    "stillRunning": "O processo ainda está em execução. Você pode forçar o encerramento",
+    "searchAgain": "Buscar novamente",
+    "idleTitle": "Veja quais apps mantêm arquivos abertos",
+    "idleDescription": "A busca lista todos os apps com arquivos abertos, com seus processos e os arquivos que mantêm. Informe um caminho para encontrar somente o que o usa",
+    "emptyAllTitle": "Nenhum arquivo aberto encontrado",
+    "emptyAllDescription": "Nenhum processo que você pode inspecionar tem arquivos abertos",
+    "summary": "{applications} apps · {processes} processos · {files} arquivos abertos",
+    "holdingPath": "Usando {path}",
+    "processCount": "{count} processos",
+    "moreFiles": "e mais {count}",
+    "helperBadge": "Auxiliar"
+  },
+  "staleAgentSessions": {
+    "title": "Sessões de agentes",
+    "subtitle": "Encontre sessões de agentes de IA esquecidas e seus servidores MCP que continuam usando memória em segundo plano",
+    "scan": "Verificar",
+    "rescan": "Verificar novamente",
+    "scanning": "Verificando…",
+    "idleTitle": "Encontre sessões de agentes esquecidas",
+    "idleDescription": "O MangoDisk procura sessões do Claude, Codex, Gemini, Aider e semelhantes, além de servidores MCP, ociosos há dias",
+    "emptyTitle": "Nenhuma sessão esquecida",
+    "emptyDescription": "Nenhuma sessão de agente ociosa há mais de 3 dias está rodando fora de um app",
+    "unsupportedTitle": "Indisponível neste sistema",
+    "unsupportedDescription": "A detecção de sessões de agentes só está disponível no macOS",
+    "criteriaNotice": "Só aparecem sessões com mais de 3 dias, ociosas durante a verificação e que não rodam sob nenhum app, inclusive apps de terminal",
+    "summary": "{sessions} sessões · {processes} processos · {memory}",
+    "age": "{days} dias",
+    "children": "{count} processos filhos",
+    "pid": "PID {pid}",
+    "terminate": "Encerrar sessão",
+    "confirmTitle": "Encerrar esta sessão?",
+    "confirmDescription": "O MangoDisk pede que {count} processos parem, primeiro os filhos, e força o encerramento dos que não pararem. O trabalho não salvo neles será perdido",
+    "resultCompleted": "A sessão foi encerrada",
+    "resultPartial": "Alguns processos ainda estão em execução",
+    "kind": {
+      "claude": "Claude",
+      "codex": "Codex",
+      "gemini": "Gemini",
+      "aider": "Aider",
+      "opencode": "OpenCode",
+      "cursorAgent": "Cursor Agent",
+      "mcpServer": "Servidor MCP"
+    },
+    "outcome": {
+      "terminated": "Encerrado",
+      "killed": "Encerrado à força",
+      "alreadyExited": "Já encerrado",
+      "identityChanged": "Ignorado: esse ID de processo agora pertence a outro processo",
+      "failed": "Não foi possível encerrar",
+      "stillRunning": "Ainda em execução"
+    }
+  },
+  "memoryAnalysis": {
+    "title": "Memória",
+    "subtitle": "Veja o que está usando sua RAM e quais apps fechar",
+    "refresh": "Atualizar",
+    "analyzing": "Analisando a memória…",
+    "idleTitle": "Descubra o que está usando sua memória",
+    "idleDescription": "O MangoDisk mede para onde a memória vai e classifica os apps pelo quanto usam, incluindo a memória que o sistema comprimiu ou moveu para o disco",
+    "analyze": "Analisar memória",
+    "barLabel": "Como a memória é usada",
+    "categories": {
+      "application": "Memória de apps",
+      "wired": "Fixa",
+      "compressed": "Comprimida",
+      "cached": "Arquivos em cache",
+      "free": "Livre"
+    },
+    "categoryHints": {
+      "application": "Memória mantida pelos apps em execução",
+      "wired": "Memória do sistema que não pode ser comprimida nem movida para o disco",
+      "compressed": "Memória inativa comprimida para abrir espaço; consome CPU quando os apps voltam à atividade",
+      "cached": "Arquivos usados recentemente mantidos para dar velocidade; liberados quando os apps precisam de espaço",
+      "free": "Memória sem uso"
+    },
+    "pressure": {
+      "label": "Pressão da memória",
+      "normal": "Normal",
+      "warning": "Elevada",
+      "critical": "Crítica"
+    },
+    "swap": "Swap: {used} de {total}",
+    "findings": {
+      "pressureCritical": "A pressão da memória está crítica. Feche os maiores apps abaixo para evitar lentidão",
+      "pressureWarning": "A pressão da memória está elevada. Fechar um dos maiores apps abaixo ajudará",
+      "swapInUse": "{size} de conteúdo da memória foram movidos para o disco (swap). Os apps ficam lentos quando o sistema precisa lê-los de volta",
+      "heavyCompression": "{size} de memória estão comprimidos. Seus apps mantêm mais dados do que cabe na RAM"
+    },
+    "consumersTitle": "Apps por uso de memória",
+    "metricFootprint": "Pegada de memória",
+    "metricResident": "Memória residente",
+    "footprintHint": "A pegada inclui a memória que o sistema comprimiu ou moveu para o disco, então a soma pode superar sua RAM. Use os valores para classificar os apps",
+    "noConsumers": "Nenhum aplicativo informou uso de memória",
+    "moreProcesses": "e mais {count} processos menores",
+    "approximateHint": "Alguns processos não permitem a leitura de sua pegada, por isso o tamanho residente é usado (≈)",
+    "pid": "PID {pid}"
   }
 }

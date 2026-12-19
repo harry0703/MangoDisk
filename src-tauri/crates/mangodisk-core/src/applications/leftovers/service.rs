@@ -413,6 +413,10 @@ fn apply_default_selection(
                 candidate.confidence,
                 super::models::ApplicationLeftoverConfidence::High
             );
+        #[cfg(target_os = "macos")]
+        if macos::is_wrapped_application_container(candidate) {
+            candidate.default_selected = false;
+        }
     }
 }
 

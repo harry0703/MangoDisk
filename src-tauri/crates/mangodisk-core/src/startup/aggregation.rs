@@ -17,7 +17,7 @@ use super::models::{
     StartupRuntimeState, StartupScope, StartupSourceCoverage, StartupSourceKind,
     StartupSummarySource, StartupTarget, StartupTargetKind, StartupTrigger, StartupTrustState,
 };
-use super::policy::{is_removable_orphan, supports_removal};
+use super::policy::{is_removable_orphan, orphan_reason, supports_removal};
 
 pub(super) struct AggregatedCatalog {
     pub artifacts: Vec<StartupArtifact>,
@@ -85,6 +85,7 @@ fn artifact_from_platform(source_id: &str, item: PlatformStartupArtifact) -> Sta
     let fingerprint = artifact_fingerprint(source_id, &item);
     let removal_supported = supports_removal(&item);
     let removable_orphan = is_removable_orphan(&item);
+    let orphan_reason = orphan_reason(&item);
 
     StartupArtifact {
         item_id,
@@ -121,6 +122,7 @@ fn artifact_from_platform(source_id: &str, item: PlatformStartupArtifact) -> Sta
         diagnostics: item.diagnostics.into_iter().map(Into::into).collect(),
         removal_supported,
         removable_orphan,
+        orphan_reason,
         group_identity_key,
         fingerprint,
     }
@@ -426,6 +428,9 @@ impl From<PlatformStartupDiagnosticCode> for StartupDiagnosticCode {
             PlatformStartupDiagnosticCode::InvalidData => Self::InvalidData,
             PlatformStartupDiagnosticCode::MissingIdentity => Self::MissingIdentity,
             PlatformStartupDiagnosticCode::MissingTarget => Self::MissingTarget,
+            PlatformStartupDiagnosticCode::MissingApplication => Self::MissingApplication,
+            PlatformStartupDiagnosticCode::BrokenLink => Self::BrokenLink,
+            PlatformStartupDiagnosticCode::StrayFile => Self::StrayFile,
             PlatformStartupDiagnosticCode::StateUnavailable => Self::StateUnavailable,
             PlatformStartupDiagnosticCode::UnsupportedFormat => Self::UnsupportedFormat,
         }
@@ -466,6 +471,7 @@ mod tests {
 
     use mangodisk_platform::{PlatformStartupOwner, PlatformStartupTarget};
 
+    use super::super::models::StartupOrphanReason;
     use super::*;
 
     fn artifact(provider_id: &str, name: &str, target: &str) -> PlatformStartupArtifact {
@@ -553,6 +559,59 @@ mod tests {
             .iter()
             .find(|item| item.display_name == "Safe")
             .is_some_and(|item| item.removal_supported && !item.removable_orphan));
+    }
+
+    #[test]
+    fn launchd_leftover_reasons_are_typed_and_removable() {
+        let cases = [
+            (
+                PlatformStartupDiagnosticCode::MissingTarget,
+                StartupOrphanReason::MissingExecutable,
+                "com.example.a.plist",
+            ),
+            (
+                PlatformStartupDiagnosticCode::MissingApplication,
+                StartupOrphanReason::MissingApplication,
+                "com.example.b.plist",
+            ),
+            (
+                PlatformStartupDiagnosticCode::BrokenLink,
+                StartupOrphanReason::BrokenPlistLink,
+                "com.example.c.plist",
+            ),
+            (
+                PlatformStartupDiagnosticCode::StrayFile,
+                StartupOrphanReason::StrayFile,
+                "com.example.d.plist.bak",
+            ),
+        ];
+        for (diagnostic, reason, file_name) in cases {
+            let mut item = artifact(file_name, file_name, "/missing/agent");
+            item.configuration_path = Some(PathBuf::from("/Library/LaunchAgents").join(file_name));
+            item.control_capability = PlatformStartupControlCapability::ElevationRequired;
+            item.diagnostics = vec![diagnostic];
+
+            let result = aggregate(vec![source(vec![item])]);
+
+            assert_eq!(result.artifacts[0].orphan_reason, Some(reason));
+            assert!(result.artifacts[0].removal_supported);
+            assert!(result.artifacts[0].removable_orphan);
+        }
+    }
+
+    #[test]
+    fn items_without_leftover_diagnostics_or_outside_launchd_have_no_reason() {
+        let clean = artifact("clean", "Clean", "/usr/bin/true");
+        let mut registry = artifact("registry", "Registry", "C:\\missing.exe");
+        registry.source_kind = PlatformStartupSourceKind::RegistryRun;
+        registry.diagnostics = vec![PlatformStartupDiagnosticCode::MissingTarget];
+
+        let result = aggregate(vec![source(vec![clean, registry])]);
+
+        assert!(result
+            .artifacts
+            .iter()
+            .all(|item| item.orphan_reason.is_none()));
     }
 
     #[test]

@@ -4,6 +4,7 @@ mod elevation;
 pub use elevation::run_elevation_helper_mode;
 #[cfg(any(target_os = "macos", target_os = "linux"))]
 mod analysis_file_candidates;
+pub mod application_entitlements;
 pub mod application_force_quit;
 mod application_identity;
 pub mod application_quit;
@@ -13,18 +14,22 @@ mod browser_profile;
 mod command;
 mod contracts;
 mod current;
+pub mod device_information;
 pub mod diagnostics;
 #[cfg(windows)]
 mod disk_cleanup_helper;
 #[cfg(windows)]
 pub mod explorer_integration;
 mod file_icon;
+pub mod homebrew;
 mod inventory;
 #[cfg(target_os = "linux")]
 pub mod linux;
 #[cfg(target_os = "macos")]
 mod macos;
+pub mod open_file_holders;
 pub mod path_mutation;
+pub mod process_tree;
 #[cfg(not(target_os = "linux"))]
 mod startup_helper;
 #[cfg(target_os = "linux")]
@@ -82,8 +87,9 @@ pub use file_icon::{
 pub use inventory::detect_git_executable;
 #[cfg(target_os = "macos")]
 pub use macos::{
-    macos_enabled_login_item_paths, macos_privileged_application_removal_supported,
-    remove_application_bundle_with_privileges,
+    macos_enabled_login_item_paths, macos_local_snapshots,
+    macos_privileged_application_removal_supported, macos_volume_purgeable_bytes,
+    remove_application_bundle_with_privileges, MacosLocalSnapshots,
 };
 pub use startup_helper::run_startup_helper_mode;
 #[cfg(windows)]

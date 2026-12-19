@@ -2730,6 +2730,7 @@ version = "3.0.2"
 dependencies = [
  "base64 0.23.1",
  "blake3",
+ "chrono",
  "core-foundation 0.10.1",
  "crc32fast",
  "dirs 7.0.0",

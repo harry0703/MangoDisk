@@ -305,3 +305,76 @@ it.each([
     i18n.global.locale.value = previousLocale;
   }
 });
+
+it('groups linked worktrees by repository and disables review-only rows', async () => {
+  const worktreeRule: PresentedScanRuleResult = {
+    ...rule,
+    ruleId: 'special.git-linked-worktrees',
+    name: 'Merged Git worktrees',
+    category: 'development',
+    group: 'development',
+    runningProcesses: [],
+    sources: [
+      {
+        path: '/work/app-merged',
+        bytes: 200,
+        fileCount: 4,
+        modifiedAtMs: null,
+        blockReason: null,
+        worktree: { repository: '/work/app', branch: 'feat/done', state: 'merged' },
+      },
+      {
+        path: '/work/app-dirty',
+        bytes: 50,
+        fileCount: 2,
+        modifiedAtMs: null,
+        blockReason: 'reviewOnly',
+        worktree: { repository: '/work/app', branch: null, state: 'dirty' },
+      },
+      {
+        path: '/work/site-gone',
+        bytes: 0,
+        fileCount: 0,
+        modifiedAtMs: null,
+        blockReason: null,
+        worktree: { repository: '/work/site', branch: 'old', state: 'stale' },
+      },
+    ],
+    sourceCount: 3,
+  };
+  const wrapper = mount(MdCleanupRuleGroups, {
+    props: {
+      busy: false,
+      leftovers: null,
+      rules: [worktreeRule],
+      selectedLeftoverIds: [],
+      selectedRuleIds: [],
+      sourceSelections: [],
+      privilegedScanRuleId: null,
+    },
+    global: {
+      plugins: [createPinia(), i18n],
+      stubs: {
+        MdResultTable: { methods: { scrollTo() {} }, template: '<div><slot name="header" /><slot /></div>' },
+        MdAiAction: true,
+        MdMiddleEllipsis: { props: ['text'], template: '<span>{{ text }}</span>' },
+        MdIconAction: true,
+      },
+    },
+  });
+  await flushPromises();
+  wrapper.findComponent(MdResultItemContent).vm.$emit('toggle');
+  await flushPromises();
+
+  const headings = wrapper.findAll('.source-group-heading').map(heading => heading.text());
+  expect(headings).toEqual(['/work/app', '/work/site']);
+  const text = wrapper.text();
+  expect(text).toContain(`feat/done · ${i18n.global.t('cleanup.worktree.states.merged')}`);
+  expect(text).toContain(
+    `${i18n.global.t('cleanup.worktree.detachedHead')} · ${i18n.global.t('cleanup.worktree.states.dirty')}`
+  );
+  expect(text).toContain(i18n.global.t('cleanup.worktree.states.stale'));
+  const disabled = wrapper.findAll('.source-row').map(row => row.findComponent(MdResultCheckbox).props('disabled'));
+  expect(disabled).toEqual([false, true, false]);
+  wrapper.unmount();
+});

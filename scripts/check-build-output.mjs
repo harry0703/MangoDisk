@@ -146,17 +146,32 @@ const localeChunkLimitOverrides = new Map([
   // Clearer export selection copy adds up to 32 gzip bytes in four locales.
   // Directory-size export filters add three labels and clarify the full-mode hint.
   // Extend only measured locale margins; application chunk budgets stay fixed.
-  ['fr-fr', { bytes: 343552, gzipBytes: 68864 }],
-  ['de-de', { bytes: 332704, gzipBytes: 69376 }],
-  ['es-es', { bytes: 334592, gzipBytes: 67120 }],
-  ['pt-br', { bytes: 328000, gzipBytes: 66112 }],
-  ['ko-kr', { bytes: 327360, gzipBytes: 65616 }],
-  // Retain the finishing-charge labels' additional 128 raw bytes for ja/ru.
-  ['ja-jp', { bytes: 358112, gzipBytes: 68304 }],
-  ['ru-ru', { bytes: 432448, gzipBytes: 77104 }],
-  ['zh-cn', { bytes: 311296, gzipBytes: 63312 }],
-  ['zh-tw', { bytes: 311296, gzipBytes: 63808 }],
-  ['tr-tr', { bytes: 321568, gzipBytes: 64896 }],
+  // Developer environments, open files and memory analysis add roughly 135 localized strings per
+  // locale (merged with the upstream 2.1.2 resources). Measured raw/gzip bytes are rounded up to
+  // 32 raw / 16 gzip bytes; application chunk limits stay fixed.
+  // Startup leftover badge, reasons and three diagnostics add eight labels per locale. Measured sizes
+  // are rounded up to 32 raw / 16 gzip bytes; application chunk limits stay fixed.
+  // Linked Git worktree cleanup adds a rule entry and ten state labels per locale. Measured sizes
+  // are rounded up to 32 raw / 16 gzip bytes; application chunk limits stay fixed.
+  // Installer and updater-cache rules add three rule entries per locale. Round only exceeded
+  // measured locale sizes to 32 raw / 16 gzip bytes.
+  // Stale agent sessions add about 60 localized strings per locale (measured on top of installers). Only exceeded locale limits
+  // are re-measured and rounded up to 32 raw / 16 gzip bytes; application limits stay fixed.
+  // Junk-finder rules (Android emulator, Chrome model, Final Cut Pro, nvm) add five rule entries per
+  // locale. Only exceeded locale sizes are re-measured and rounded up to 32 raw / 16 gzip bytes.
+  // The Overview page adds about 65 localized strings per locale. Measured sizes are rounded up
+  // to 32 raw / 16 gzip bytes; application chunk limits stay fixed.
+  ['fr-fr', { bytes: 369088, gzipBytes: 74976 }],
+  ['de-de', { bytes: 357248, gzipBytes: 75440 }],
+  ['es-es', { bytes: 358976, gzipBytes: 73088 }],
+  ['pt-br', { bytes: 352288, gzipBytes: 72000 }],
+  ['ko-kr', { bytes: 352832, gzipBytes: 71568 }],
+  ['ja-jp', { bytes: 386080, gzipBytes: 74512 }],
+  ['ru-ru', { bytes: 465184, gzipBytes: 84304 }],
+  ['zh-cn', { bytes: 303904, gzipBytes: 69152 }],
+  ['zh-tw', { bytes: 309248, gzipBytes: 69712 }],
+  ['tr-tr', { bytes: 345568, gzipBytes: 70688 }],
+  ['en-us', { bytes: 316672, gzipBytes: 64736 }],
 ]);
 
 function fail(message) {

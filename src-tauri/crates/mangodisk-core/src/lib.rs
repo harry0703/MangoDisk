@@ -1,6 +1,7 @@
 pub mod ai;
 mod applications;
 mod cleanup;
+mod developer_environments;
 mod filesystem;
 mod history;
 pub mod http_client;
@@ -60,11 +61,17 @@ pub use cleanup::{
     CLEANUP_PLAN_SCHEMA_VERSION, CUSTOM_CLEANUP_RULE_SCHEMA_VERSION,
 };
 pub use cleanup::{CleanupPlanService, CleanupScanService, CleanupService};
+pub use developer_environments::{
+    DeveloperEnvironmentService, HomebrewInventory, HomebrewPackage, HomebrewPackageKind,
+    HomebrewUninstallOutcome, HomebrewUninstallResult, PythonEnvironment,
+    PythonEnvironmentDeleteOutcome, PythonEnvironmentDeleteResult, PythonEnvironmentScan,
+};
 pub use filesystem::{
     metadata::diagnostic_path, DirectorySelectionOutcome, DirectorySelectionService,
-    PermanentDeleteBatchResult, PermanentDeleteCandidate, PermanentDeleteFailure,
-    PermanentDeleteFailureDetails, PermanentDeleteFailureReason, PermanentDeleteFailureStage,
-    ResolvedDirectory, ScanExclusionOptions, VolumeInfo,
+    OpenFileHolder, OpenFileHolderService, OpenFileHoldersResult, PermanentDeleteBatchResult,
+    PermanentDeleteCandidate, PermanentDeleteFailure, PermanentDeleteFailureDetails,
+    PermanentDeleteFailureReason, PermanentDeleteFailureStage, ResolvedDirectory,
+    ScanExclusionOptions, VolumeInfo,
 };
 pub use history::{
     ApplicationLeftoverOperationDetails, ApplicationUninstallOperationDetails,
@@ -109,9 +116,10 @@ pub use startup::{
     StartupChangeSelection, StartupChangeSkipReason, StartupChangeSkippedItem,
     StartupChangeWarning, StartupConfiguredState, StartupControlCapability, StartupCoverageReason,
     StartupCoverageStatus, StartupDesiredState, StartupDiagnosticCode, StartupIdentityConfidence,
-    StartupOwnerGroup, StartupRuntimeState, StartupScope, StartupService, StartupSourceCoverage,
-    StartupSourceKind, StartupSummarySource, StartupTarget, StartupTargetKind, StartupTrigger,
-    StartupTrustState, STARTUP_CATALOG_SCHEMA_VERSION, STARTUP_CHANGE_PLAN_SCHEMA_VERSION,
+    StartupOrphanReason, StartupOwnerGroup, StartupRuntimeState, StartupScope, StartupService,
+    StartupSourceCoverage, StartupSourceKind, StartupSummarySource, StartupTarget,
+    StartupTargetKind, StartupTrigger, StartupTrustState, STARTUP_CATALOG_SCHEMA_VERSION,
+    STARTUP_CHANGE_PLAN_SCHEMA_VERSION,
 };
 pub use storage::analysis::{
     AnalysisCoverage, AnalysisDeleteBatchResult, AnalysisDeleteFailure, AnalysisDeleteResult,
@@ -119,6 +127,7 @@ pub use storage::analysis::{
     AnalysisRemainderRequest, AnalysisResult, AnalysisScanMode, AnalysisService,
     DirectoryEntryInfo, ANALYSIS_SCAN_POLICY_VERSION,
 };
+pub use storage::disk_space_history::{DiskSpaceHistory, DiskSpaceSample};
 pub use storage::duplicates::{
     DuplicateEntryDeletePolicy, DuplicateFileEntry, DuplicateFileService, DuplicateFilesResult,
     DuplicateGroup, DuplicateGroupBatch, DuplicateGroupPage, DuplicateScanLocation,

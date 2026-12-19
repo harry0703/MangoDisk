@@ -13,13 +13,14 @@ pub mod disk_temperature;
 pub mod fans;
 pub mod gpu;
 pub mod memory;
+pub mod memory_breakdown;
 #[cfg(target_os = "macos")]
 mod memory_macos;
 pub mod network;
 pub mod power;
 pub mod process_cpu;
 #[cfg(target_os = "macos")]
-mod process_cpu_macos;
+pub(crate) mod process_cpu_macos;
 #[cfg(target_os = "macos")]
 mod process_snapshot_macos;
 #[cfg(windows)]

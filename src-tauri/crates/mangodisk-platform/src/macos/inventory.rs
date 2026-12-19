@@ -21,6 +21,7 @@ const TOOL_NAMES: &[&str] = &[
     "cargo",
     "conda",
     "docker",
+    "git",
     "go",
     "java",
     "node",

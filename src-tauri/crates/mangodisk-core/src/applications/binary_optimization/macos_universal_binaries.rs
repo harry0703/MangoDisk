@@ -115,6 +115,7 @@ mod platform {
                         file_count,
                         modified_at_ms,
                         block_reason,
+                        worktree: None,
                     }
                 },
             )

@@ -178,6 +178,12 @@ pub enum PlatformStartupDiagnosticCode {
     InvalidData,
     MissingIdentity,
     MissingTarget,
+    /// A launchd job names associated bundle identifiers and none resolves to an installed app.
+    MissingApplication,
+    /// The property list is a symbolic link whose target no longer exists.
+    BrokenLink,
+    /// A non-property-list file sits in a launchd directory and is never loaded by launchd.
+    StrayFile,
     StateUnavailable,
     UnsupportedFormat,
 }

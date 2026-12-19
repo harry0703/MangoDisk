@@ -22,7 +22,8 @@ use crate::{
             root_validation::{
                 validate_automatic_cleanup_root, validate_user_selected_cleanup_root,
             },
-            CompiledRule, MatcherSpec, ScanPlan,
+            CompiledRule, MatcherSpec, ScanPlan, DOWNLOADS_INSTALLER_EXTENSIONS,
+            DOWNLOADS_PARTIAL_EXTENSIONS,
         },
         source_selection::{cleanup_source_path, SourceScope},
         CleanupActionKind, CleanupActionReason, CleanupActionResult, CleanupActionStatus,
@@ -595,19 +596,30 @@ fn is_narrow_stale_download_root(
     let has_age_gate = items
         .iter()
         .any(|item| matches!(item, MatcherSpec::OlderThanDays(days) if *days >= 7));
-    let allowed_extensions = ["crdownload", "download", "partial", "part"];
-    let has_strict_extension_gate = items.iter().any(|item| {
-        let MatcherSpec::ExtensionIn(values) = item else {
-            return false;
-        };
-        !values.is_empty()
-            && values.iter().all(|value| {
-                allowed_extensions
-                    .iter()
-                    .any(|allowed| value.trim_start_matches('.').eq_ignore_ascii_case(allowed))
-            })
-    });
-    Ok(has_age_gate && has_strict_extension_gate)
+    let extensions_within = |allowed: &[&str]| {
+        items.iter().any(|item| {
+            let MatcherSpec::ExtensionIn(values) = item else {
+                return false;
+            };
+            !values.is_empty()
+                && values.iter().all(|value| {
+                    allowed.iter().any(|candidate| {
+                        value
+                            .trim_start_matches('.')
+                            .eq_ignore_ascii_case(candidate)
+                    })
+                })
+        })
+    };
+    // Installers are user files: only top-level regular files qualify.
+    let installers_only = extensions_within(&DOWNLOADS_INSTALLER_EXTENSIONS)
+        && items
+            .iter()
+            .any(|item| matches!(item, MatcherSpec::MaxDepth(1)))
+        && items
+            .iter()
+            .any(|item| matches!(item, MatcherSpec::FileOnly));
+    Ok(has_age_gate && (extensions_within(&DOWNLOADS_PARTIAL_EXTENSIONS) || installers_only))
 }
 
 #[cfg(test)]

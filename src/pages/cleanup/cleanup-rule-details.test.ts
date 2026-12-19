@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import type { PresentedScanRuleResult } from '@/lib/models/cleanup/cleanup';
 
-import { hasCleanupRuleDetails, isAggregateOnlyCleanupRule } from './cleanup-rule-details';
+import { hasCleanupRuleDetails, isAggregateOnlyCleanupRule, worktreeRepositoryHeading } from './cleanup-rule-details';
 
 function createRule(overrides: Partial<PresentedScanRuleResult> = {}): PresentedScanRuleResult {
   return {
@@ -53,5 +53,29 @@ describe('cleanup rule details', () => {
 
   it('keeps rules without inspectable facts collapsed', () => {
     expect(hasCleanupRuleDetails(createRule())).toBe(false);
+  });
+});
+
+describe('worktree repository headings', () => {
+  const source = (repository?: string) => ({
+    path: `/work/${repository ?? 'plain'}-${Math.random()}`,
+    bytes: 1,
+    fileCount: 1,
+    modifiedAtMs: null,
+    blockReason: null,
+    ...(repository ? { worktree: { repository, branch: null, state: 'merged' as const } } : {}),
+  });
+
+  it('marks only the first row of each repository group', () => {
+    const sources = [source('/a'), source('/a'), source('/b'), source('/a')];
+
+    expect(sources.map((_, index) => worktreeRepositoryHeading(sources, index))).toEqual(['/a', null, '/b', '/a']);
+  });
+
+  it('adds no heading to rows without worktree context', () => {
+    const sources = [source(), source()];
+
+    expect(worktreeRepositoryHeading(sources, 0)).toBeNull();
+    expect(worktreeRepositoryHeading(sources, 5)).toBeNull();
   });
 });

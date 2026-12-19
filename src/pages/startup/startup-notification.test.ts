@@ -63,6 +63,7 @@ function artifact(overrides: Partial<StartupArtifact> = {}): StartupArtifact {
     diagnostics: [],
     removalSupported: false,
     removableOrphan: false,
+    orphanReason: null,
     ...overrides,
   };
 }
