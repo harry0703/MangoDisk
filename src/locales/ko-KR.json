@@ -2206,6 +2206,12 @@
       "oldestModified": "가장 먼저 수정된 파일 유지",
       "newestModified": "가장 최근에 수정된 파일 유지"
     },
+    "selectionMenu": {
+      "selectWithin": "다음 폴더 내 모두 선택",
+      "selectNewer": "최신 사본 선택(수정 날짜)",
+      "selectOlder": "오래된 사본 선택(수정 날짜)",
+      "invert": "선택 반전"
+    },
     "clearSelection": "선택 해제",
     "selected": "선택됨",
     "noResults": "현재 조건에 일치하는 중복 파일이 없습니다",

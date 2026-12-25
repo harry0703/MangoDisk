@@ -92,4 +92,56 @@ describe('duplicate file selection utilities', () => {
       )
     ).toEqual([]);
   });
+
+  describe('folder and inverted selection', () => {
+    const rule = DUPLICATE_KEEPER_RULE_IDS.oldestModified;
+    function groupOf(paths: string[], protectedPaths: string[] = []): DuplicateGroup {
+      return {
+        ...group,
+        id: paths.join('|'),
+        entries: paths.map((path, index) => ({
+          ...group.entries[0]!,
+          path,
+          parentPath: path.slice(0, path.lastIndexOf('/')),
+          modifiedAtMs: index,
+          deletePolicy: protectedPaths.includes(path)
+            ? DUPLICATE_ENTRY_DELETE_POLICIES.protected
+            : DUPLICATE_ENTRY_DELETE_POLICIES.cleanable,
+        })),
+      };
+    }
+
+    it('adds copies from a folder and its subfolders without matching sibling prefixes', () => {
+      const groups = [groupOf(['/a/1', '/b/1']), groupOf(['/a/2', '/b/sub/2']), groupOf(['/a/3', '/b-old/3'])];
+      expect(DuplicateFileSelectionUtils.selectWithinFolder(['/a/3'], groups, '/b', rule)).toEqual([
+        '/a/3',
+        '/b/1',
+        '/b/sub/2',
+      ]);
+    });
+
+    it('keeps one copy by rule when the folder contains the whole group', () => {
+      expect(
+        DuplicateFileSelectionUtils.selectWithinFolder([], [groupOf(['/b/1', '/b/2', '/b/3'])], '/b', rule)
+      ).toEqual(['/b/2', '/b/3']);
+    });
+
+    it('preserves earlier choices when the folder would complete a group selection', () => {
+      const groups = [groupOf(['/a/1', '/b/1'])];
+      expect(DuplicateFileSelectionUtils.selectWithinFolder(['/a/1'], groups, '/b', rule)).toEqual(['/a/1']);
+    });
+
+    it('never selects protected copies and may select every other copy beside them', () => {
+      const groups = [groupOf(['/b/1', '/b/2', '/b/3'], ['/b/1'])];
+      expect(DuplicateFileSelectionUtils.selectWithinFolder([], groups, '/b', rule)).toEqual(['/b/2', '/b/3']);
+      expect(DuplicateFileSelectionUtils.invertSelection(['/b/2'], groups)).toEqual(['/b/3']);
+    });
+
+    it('inverts only groups with a selection and always leaves a copy', () => {
+      const groups = [groupOf(['/a/1', '/b/1', '/c/1']), groupOf(['/a/2', '/b/2'])];
+      const inverted = DuplicateFileSelectionUtils.invertSelection(['/a/1'], groups);
+      expect(inverted).toEqual(['/b/1', '/c/1']);
+      expect(DuplicateFileSelectionUtils.invertSelection(inverted, groups)).toEqual(['/a/1']);
+    });
+  });
 });

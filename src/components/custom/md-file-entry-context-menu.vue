@@ -73,6 +73,7 @@ watch(
         <MdIcon :name="ICON_NAMES.folder" :size="16" />
         {{ t('common.showInFileManager') }}
       </ContextMenuItem>
+      <slot name="additional-items" />
       <ContextMenuItem
         class="text-destructive-text focus:text-destructive-text"
         :disabled="deleteDisabled"

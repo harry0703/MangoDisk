@@ -42,15 +42,19 @@ import { ByteSizeService } from '@/lib/services/settings/byte-size-service';
 import * as PathUtils from '@/lib/utils/filesystem/path';
 import * as RenderBatchUtils from '@/lib/utils/presentation/render-batch';
 
+import MdDuplicateSelectionMenuItems from './md-duplicate-selection-menu-items.vue';
+
 const { locale, t } = useI18n({ useScope: 'global' });
 
 const props = defineProps<{
   scanId: number;
+  roots: string[];
   category: FileCategoryId;
   groups: DuplicateGroup[];
   keeperRule: DuplicateKeeperRuleId;
   selectedPaths: string[];
   selectionDisabled: boolean;
+  bulkSelectionDisabled: boolean;
   openDisabled: boolean;
   deleteDisabled: boolean;
   hasMore: boolean;
@@ -63,6 +67,9 @@ const emit = defineEmits<{
   delete: [entry: DuplicateFileEntry];
   explain: [group: DuplicateGroup, entry: DuplicateFileEntry];
   loadMore: [category: FileCategoryId];
+  selectFolder: [folder: string];
+  selectRule: [rule: DuplicateKeeperRuleId];
+  invertSelection: [];
   'update:selectedPaths': [paths: string[]];
 }>();
 
@@ -363,6 +370,7 @@ function loadMoreGroups() {
             visibleEntryCounts,
             groupLabels,
             selectionDisabled,
+            bulkSelectionDisabled,
             openDisabled,
             deleteDisabled,
             locale,
@@ -467,6 +475,17 @@ function loadMoreGroups() {
             @reveal="emit('reveal', entry.path)"
             @delete="emit('delete', entry)"
           >
+            <template #additional-items>
+              <MdDuplicateSelectionMenuItems
+                :parent-path="entry.parentPath"
+                :roots="roots"
+                :disabled="bulkSelectionDisabled"
+                :has-selection="selectedPaths.length > 0"
+                @select-folder="emit('selectFolder', $event)"
+                @select-rule="emit('selectRule', $event)"
+                @invert="emit('invertSelection')"
+              />
+            </template>
             <MdResultTableRow
               class="member-row grid-cols-[18px_minmax(120px,1fr)_112px] @5xl/duplicates:grid-cols-[18px_minmax(160px,1fr)_128px]"
               :data-selected="isSelected(entry.path)"

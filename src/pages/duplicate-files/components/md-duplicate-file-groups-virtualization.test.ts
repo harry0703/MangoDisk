@@ -31,11 +31,13 @@ function mountGroups() {
     attachTo: document.body,
     props: {
       scanId: 1,
+      roots: ['/'],
       category: 'all',
       groups,
       keeperRule: 'shortestPath',
       selectedPaths: [],
       selectionDisabled: false,
+      bulkSelectionDisabled: false,
       openDisabled: false,
       deleteDisabled: false,
       hasMore: false,

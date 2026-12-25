@@ -2206,6 +2206,12 @@
       "oldestModified": "保留最早修改的檔案",
       "newestModified": "保留最近修改的檔案"
     },
+    "selectionMenu": {
+      "selectWithin": "選取此資料夾中的所有副本",
+      "selectNewer": "選取較新的副本（修改時間）",
+      "selectOlder": "選取較舊的副本（修改時間）",
+      "invert": "反向選取"
+    },
     "clearSelection": "清除選取項目",
     "selected": "已選取",
     "noResults": "沒有發現符合條件的重複檔案",

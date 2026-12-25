@@ -2206,6 +2206,12 @@
       "oldestModified": "更新日時が最も古いファイルを残す",
       "newestModified": "更新日時が最も新しいファイルを残す"
     },
+    "selectionMenu": {
+      "selectWithin": "次のフォルダー内をすべて選択",
+      "selectNewer": "新しいコピーを選択（更新日時）",
+      "selectOlder": "古いコピーを選択（更新日時）",
+      "invert": "選択を反転"
+    },
     "clearSelection": "選択を解除",
     "selected": "選択済み",
     "noResults": "条件に一致する重複ファイルは見つかりませんでした",

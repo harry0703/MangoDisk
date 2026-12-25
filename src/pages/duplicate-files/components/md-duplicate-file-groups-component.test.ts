@@ -43,11 +43,13 @@ function mountGroups(group: DuplicateGroup, selectedPaths: string[] = []) {
   return mount(MdDuplicateFileGroups, {
     props: {
       scanId: 1,
+      roots: ['/'],
       category: FILE_CATEGORY_IDS.all,
       groups: [group],
       keeperRule: DUPLICATE_KEEPER_RULE_IDS.shortestPath,
       selectedPaths,
       selectionDisabled: false,
+      bulkSelectionDisabled: false,
       openDisabled: false,
       deleteDisabled: false,
       hasMore: false,

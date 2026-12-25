@@ -85,3 +85,28 @@ describe('explicit scan locations', () => {
     expect(PathUtils.sameSelectedPaths([], ['/'])).toBe(false);
   });
 });
+
+describe('PathUtils.foldersWithinRoots', () => {
+  it('lists parents up to the outermost scanned root', () => {
+    expect(PathUtils.foldersWithinRoots('/scan/a/b', ['/scan', '/scan/a'])).toEqual(['/scan/a/b', '/scan/a', '/scan']);
+    expect(PathUtils.foldersWithinRoots('/a', ['/'])).toEqual(['/a', '/']);
+    expect(PathUtils.foldersWithinRoots('/', ['/'])).toEqual(['/']);
+  });
+
+  it('does not offer folders outside the scan', () => {
+    expect(PathUtils.foldersWithinRoots('/scan-old/a', ['/scan'])).toEqual(['/scan-old/a']);
+  });
+
+  it('keeps Windows drive and share roots valid', () => {
+    expect(PathUtils.foldersWithinRoots('\\\\?\\C:\\Work\\Docs', ['c:\\'])).toEqual([
+      'C:\\Work\\Docs',
+      'C:\\Work',
+      'C:\\',
+    ]);
+    expect(PathUtils.foldersWithinRoots('C:\\', ['C:\\'])).toEqual(['C:\\']);
+    expect(PathUtils.foldersWithinRoots('\\\\NAS\\Share\\Docs', ['\\\\nas\\share'])).toEqual([
+      '\\\\NAS\\Share\\Docs',
+      '\\\\NAS\\Share',
+    ]);
+  });
+});

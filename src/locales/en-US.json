@@ -2206,6 +2206,12 @@
       "oldestModified": "Keep the earliest modified file",
       "newestModified": "Keep the most recently modified file"
     },
+    "selectionMenu": {
+      "selectWithin": "Select all within",
+      "selectNewer": "Select newer copies (date modified)",
+      "selectOlder": "Select older copies (date modified)",
+      "invert": "Invert selection"
+    },
     "clearSelection": "Clear selection",
     "selected": "Selected",
     "noResults": "No duplicate files matched the current conditions",

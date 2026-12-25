@@ -73,3 +73,28 @@ export function sameSelectedPaths(left: readonly string[], right: readonly strin
   const rightKeys = uniquePaths(right).map(comparisonKey).sort();
   return leftKeys.length === rightKeys.length && leftKeys.every((key, index) => key === rightKeys[index]);
 }
+
+/**
+ * Lists a folder and its parents, nearest first, without leaving the scanned
+ * roots. A folder outside every root is returned alone.
+ */
+export function foldersWithinRoots(folder: string, roots: readonly string[]): string[] {
+  const rootKeys = roots.map(comparisonKey);
+  const folders = [display(folder)];
+  for (;;) {
+    const current = folders[folders.length - 1]!;
+    const parent = parentFolder(current);
+    if (parent === current) return folders;
+    const parentKey = comparisonKey(parent);
+    if (!rootKeys.some(rootKey => isSameOrChildKey(parentKey, rootKey))) return folders;
+    folders.push(parent);
+  }
+}
+
+function parentFolder(path: string): string {
+  const parent = path.replace(/[\\/]+$/u, '').replace(/[^\\/]+$/u, '');
+  // Filesystem roots keep their separator because `C:` is drive-relative.
+  if (!parent) return path;
+  if (/^(?:[A-Za-z]:)?[\\/]$/u.test(parent)) return parent;
+  return parent.replace(/[\\/]+$/u, '') || path;
+}

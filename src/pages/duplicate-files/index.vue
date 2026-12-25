@@ -128,8 +128,10 @@ const selectedPaths = ref<string[]>([]);
 const confirmOpen = ref(false);
 const pendingDeleteEntries = ref<DuplicateFileEntry[]>([]);
 const deleteRequested = ref(false);
-const pendingSmartSelectionRule = ref<DuplicateKeeperRuleId | null>(null);
-const smartSelecting = computed(() => pendingSmartSelectionRule.value !== null);
+// Bulk selections cover the whole result, so they wait until every page loads.
+type BulkSelection = { kind: 'rule'; rule: DuplicateKeeperRuleId } | { kind: 'folder'; folder: string };
+const pendingBulkSelection = ref<BulkSelection | null>(null);
+const bulkSelecting = computed(() => pendingBulkSelection.value !== null);
 
 const groups = computed(() => props.result?.groups ?? []);
 const categoryOptions = computed(() => {
@@ -184,6 +186,15 @@ const resultMatchesScope = computed(() =>
     )
   )
 );
+const bulkSelectionDisabled = computed(
+  () =>
+    !resultMatchesScope.value ||
+    !groups.value.length ||
+    scanBusy.value ||
+    props.deleting ||
+    bulkSelecting.value ||
+    !props.resultComplete
+);
 const resultHasRelevantExclusions = computed(
   () =>
     duplicateFilesStore.resultExcludedNames.length > 0 ||
@@ -208,7 +219,7 @@ onMounted(() => {
 });
 
 function clearPendingResultActions() {
-  pendingSmartSelectionRule.value = null;
+  pendingBulkSelection.value = null;
   selectedPaths.value = [];
   pendingDeleteEntries.value = [];
   deleteRequested.value = false;
@@ -235,18 +246,18 @@ watch(groups, nextGroups => {
 watch(
   () => [props.hasMore, props.loadingMore, props.resultComplete, groups.value.length] as const,
   ([hasMore, loadingMore, resultComplete]) => {
-    const rule = pendingSmartSelectionRule.value;
-    if (!rule || loadingMore) return;
+    const selection = pendingBulkSelection.value;
+    if (!selection || loadingMore) return;
     if (!resultComplete) {
-      pendingSmartSelectionRule.value = null;
+      pendingBulkSelection.value = null;
       return;
     }
     if (hasMore) {
       emit('loadMore', FILE_CATEGORY_IDS.all, true);
       return;
     }
-    selectedPaths.value = DuplicateFileSelectionUtils.suggestedPaths(groups.value, rule);
-    pendingSmartSelectionRule.value = null;
+    selectedPaths.value = resolveBulkSelection(selection);
+    pendingBulkSelection.value = null;
   },
   { flush: 'post' }
 );
@@ -254,7 +265,7 @@ watch(
 watch(
   () => props.result?.scanId,
   () => {
-    pendingSmartSelectionRule.value = null;
+    pendingBulkSelection.value = null;
   }
 );
 
@@ -367,28 +378,43 @@ function updateMinimum(value: unknown) {
   emit('updateMinimum', minimumBytes);
 }
 
-function applySmartSelection(rule = props.keeperRule) {
+function resolveBulkSelection(selection: BulkSelection): string[] {
+  if (selection.kind === 'rule') return DuplicateFileSelectionUtils.suggestedPaths(groups.value, selection.rule);
+  return DuplicateFileSelectionUtils.selectWithinFolder(
+    selectedPaths.value,
+    groups.value,
+    selection.folder,
+    props.keeperRule
+  );
+}
+
+function applyBulkSelection(selection: BulkSelection) {
   if (props.hasMore) {
-    pendingSmartSelectionRule.value = rule;
+    pendingBulkSelection.value = selection;
     if (!props.loadingMore) emit('loadMore', FILE_CATEGORY_IDS.all, true);
     return;
   }
-  selectedPaths.value = DuplicateFileSelectionUtils.suggestedPaths(groups.value, rule);
+  selectedPaths.value = resolveBulkSelection(selection);
 }
 
 function toggleSmartSelection() {
   if (selectedEntries.value.length) {
-    pendingSmartSelectionRule.value = null;
+    pendingBulkSelection.value = null;
     selectedPaths.value = [];
     return;
   }
-  applySmartSelection();
+  applyBulkSelection({ kind: 'rule', rule: props.keeperRule });
 }
 
 function selectKeeperRule(value: DuplicateKeeperRuleId) {
   if (!Object.values(DUPLICATE_KEEPER_RULE_IDS).includes(value)) return;
   emit('updateKeeperRule', value);
-  applySmartSelection(value);
+  applyBulkSelection({ kind: 'rule', rule: value });
+}
+
+function invertSelection() {
+  // Pages that are not loaded cannot contain selections, so none are needed.
+  selectedPaths.value = DuplicateFileSelectionUtils.invertSelection(selectedPaths.value, groups.value);
 }
 
 function requestDelete(entries: DuplicateFileEntry[]) {
@@ -506,10 +532,8 @@ function confirmDelete() {
               <MdDuplicateSmartSelectButton
                 :keeper-rule="keeperRule"
                 :selected-count="selectedEntries.length"
-                :busy="smartSelecting"
-                :disabled="
-                  !resultMatchesScope || !groups.length || scanBusy || deleting || smartSelecting || !resultComplete
-                "
+                :busy="bulkSelecting"
+                :disabled="bulkSelectionDisabled"
                 @toggle="toggleSmartSelection"
                 @select-rule="selectKeeperRule"
               />
@@ -535,10 +559,12 @@ function confirmDelete() {
             v-show="filteredGroups.length > 0"
             v-model:selected-paths="selectedPaths"
             :scan-id="result.scanId"
+            :roots="result.roots"
             :category="activeCategory"
             :groups="filteredGroups"
             :keeper-rule="keeperRule"
             :selection-disabled="scanBusy || deleting || !resultMatchesScope"
+            :bulk-selection-disabled="bulkSelectionDisabled"
             :open-disabled="scanBusy || deleting || !resultComplete"
             :delete-disabled="scanBusy || deleting || !resultComplete || !resultMatchesScope"
             :has-more="hasMore"
@@ -549,6 +575,9 @@ function confirmDelete() {
             @delete="requestDelete([$event])"
             @explain="explainFile"
             @load-more="emit('loadMore', $event)"
+            @select-folder="applyBulkSelection({ kind: 'folder', folder: $event })"
+            @select-rule="selectKeeperRule"
+            @invert-selection="invertSelection"
           />
           <MdEmptyState
             v-if="!filteredGroups.length"

@@ -2206,6 +2206,12 @@
       "oldestModified": "保留最早修改的文件",
       "newestModified": "保留最近修改的文件"
     },
+    "selectionMenu": {
+      "selectWithin": "选择此文件夹中的全部副本",
+      "selectNewer": "选择较新的副本（修改时间）",
+      "selectOlder": "选择较旧的副本（修改时间）",
+      "invert": "反选"
+    },
     "clearSelection": "清除选择",
     "selected": "已选择",
     "noResults": "没有发现符合条件的重复文件",

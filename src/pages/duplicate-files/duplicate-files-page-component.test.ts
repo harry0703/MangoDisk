@@ -265,4 +265,30 @@ describe('duplicate files page', () => {
     expect(wrapper.getComponent(MdStorageScopeSelect).props('protectedPaths')).toEqual([]);
     expect(wrapper.getComponent(MdDuplicateFileGroups).props('deleteDisabled')).toBe(true);
   });
+
+  it('loads every page before selecting a folder and then inverts the selection', async () => {
+    const wrapper = mountPage();
+    await wrapper.setProps({ hasMore: true });
+    const groups = wrapper.getComponent(MdDuplicateFileGroups);
+    groups.vm.$emit('selectFolder', '/scan/chat');
+    await flushPromises();
+    expect(wrapper.emitted('loadMore')).toEqual([['all', true]]);
+    expect(groups.props('selectedPaths')).toEqual([]);
+    expect(groups.props('bulkSelectionDisabled')).toBe(true);
+
+    const second = {
+      ...result.groups[0]!,
+      id: 'group-2',
+      hash: 'hash-2',
+      entries: result.groups[0]!.entries.map(entry => ({ ...entry, path: entry.path.replace('report', 'late') })),
+    };
+    await wrapper.setProps({ hasMore: false, result: { ...result, groups: [...result.groups, second] } });
+    await flushPromises();
+    expect(groups.props('selectedPaths')).toEqual(['/scan/chat/report.pdf', '/scan/chat/late.pdf']);
+    expect(groups.props('bulkSelectionDisabled')).toBe(false);
+
+    groups.vm.$emit('invertSelection');
+    await flushPromises();
+    expect(groups.props('selectedPaths')).toEqual(['/scan/work/report.pdf', '/scan/work/late.pdf']);
+  });
 });

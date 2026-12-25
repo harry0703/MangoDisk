@@ -2206,6 +2206,12 @@
       "oldestModified": "Datei mit dem ältesten Änderungsdatum behalten",
       "newestModified": "Datei mit dem neuesten Änderungsdatum behalten"
     },
+    "selectionMenu": {
+      "selectWithin": "Alles auswählen in",
+      "selectNewer": "Neuere Kopien auswählen (Änderungsdatum)",
+      "selectOlder": "Ältere Kopien auswählen (Änderungsdatum)",
+      "invert": "Auswahl umkehren"
+    },
     "clearSelection": "Auswahl aufheben",
     "selected": "Auswahl",
     "noResults": "Keine doppelten Dateien entsprachen den aktuellen Bedingungen",

@@ -2206,6 +2206,12 @@
       "oldestModified": "Conserver le fichier dont la modification est la plus ancienne",
       "newestModified": "Conserver le fichier dont la modification est la plus récente"
     },
+    "selectionMenu": {
+      "selectWithin": "Tout sélectionner dans",
+      "selectNewer": "Sélectionner les copies plus récentes (date de modification)",
+      "selectOlder": "Sélectionner les copies plus anciennes (date de modification)",
+      "invert": "Inverser la sélection"
+    },
     "clearSelection": "Tout désélectionner",
     "selected": "Sélection",
     "noResults": "Aucun fichier en double ne correspond aux conditions actuelles",

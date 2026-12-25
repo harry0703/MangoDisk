@@ -1,5 +1,6 @@
 import { DUPLICATE_ENTRY_DELETE_POLICIES, DUPLICATE_KEEPER_RULE_IDS } from '@/lib/models/storage/duplicate-file';
 import type { DuplicateFileEntry, DuplicateGroup, DuplicateKeeperRuleId } from '@/lib/models/storage/duplicate-file';
+import * as PathUtils from '@/lib/utils/filesystem/path';
 /**
  * Selects every cleanable copy when protection already supplies a keeper;
  * otherwise preserves one suggested keeper per group.
@@ -81,6 +82,50 @@ export function toggleGroupCopies(
   // duplicate group and makes the group action behave as a true toggle.
   group.entries.forEach(entry => selected.delete(entry.path));
   return [...selected];
+}
+/**
+ * Adds every cleanable copy inside a folder, including its subfolders. When
+ * that would select a whole group, the rule picks one of the newly added
+ * copies to keep, so earlier manual choices stay intact.
+ */
+export function selectWithinFolder(
+  selectedPaths: readonly string[],
+  groups: readonly DuplicateGroup[],
+  folder: string,
+  rule: DuplicateKeeperRuleId
+): string[] {
+  const folderKey = PathUtils.comparisonKey(folder);
+  const next = new Set(selectedPaths);
+  for (const group of groups) {
+    const added = group.entries.filter(
+      entry =>
+        entry.deletePolicy === DUPLICATE_ENTRY_DELETE_POLICIES.cleanable &&
+        !next.has(entry.path) &&
+        PathUtils.isSameOrChildKey(PathUtils.comparisonKey(entry.path), folderKey)
+    );
+    if (!added.length) continue;
+    added.forEach(entry => next.add(entry.path));
+    if (group.entries.every(entry => next.has(entry.path))) next.delete(keeper(added, rule)!.path);
+  }
+  return [...next];
+}
+/**
+ * Swaps selected and unselected copies in groups that already have a
+ * selection. The previously selected copies become the keepers; inverting an
+ * untouched group would select every copy, so those groups stay unchanged.
+ */
+export function invertSelection(selectedPaths: readonly string[], groups: readonly DuplicateGroup[]): string[] {
+  const selected = new Set(selectedPaths);
+  const next = new Set(selectedPaths);
+  for (const group of groups) {
+    const cleanable = group.entries.filter(entry => entry.deletePolicy === DUPLICATE_ENTRY_DELETE_POLICIES.cleanable);
+    if (!cleanable.some(entry => selected.has(entry.path))) continue;
+    for (const entry of cleanable) {
+      if (selected.has(entry.path)) next.delete(entry.path);
+      else next.add(entry.path);
+    }
+  }
+  return [...next];
 }
 function compare(left: DuplicateFileEntry, right: DuplicateFileEntry, rule: DuplicateKeeperRuleId): number {
   if (rule === DUPLICATE_KEEPER_RULE_IDS.shortestName) {

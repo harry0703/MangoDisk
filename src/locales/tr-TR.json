@@ -2206,6 +2206,12 @@
       "oldestModified": "En önce değiştirilmiş dosyayı sakla",
       "newestModified": "En son değiştirilmiş dosyayı sakla"
     },
+    "selectionMenu": {
+      "selectWithin": "Şunun içindeki tümünü seç",
+      "selectNewer": "Daha yeni kopyaları seç (değiştirme tarihi)",
+      "selectOlder": "Daha eski kopyaları seç (değiştirme tarihi)",
+      "invert": "Seçimi tersine çevir"
+    },
     "clearSelection": "Seçimi kaldır",
     "selected": "Seçili",
     "noResults": "Geçerli koşullara uyan yinelenen dosya bulunamadı",
