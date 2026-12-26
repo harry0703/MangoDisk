@@ -325,6 +325,7 @@ pub fn run() {
             commands::feedback::stage_feedback_attachment,
             commands::feedback::discard_feedback_attachments,
             commands::feedback::submit_feedback,
+            commands::open_file_holders::find_open_file_holders,
             commands::history::list_history,
             commands::history::clear_history,
             commands::system_settings::open_privacy_settings,

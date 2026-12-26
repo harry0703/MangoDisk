@@ -108,6 +108,7 @@
   "navigation": {
     "system-optimization": "系統最佳化",
     "system-maintenance": "系統維護",
+    "open-file-holders": "開啟的檔案",
     "cleanup": "深度清理",
     "analysis": "磁碟空間分析",
     "large-files": "大型檔案清理",
@@ -4719,5 +4720,29 @@
     "viewFiles": "查看未刪除檔案",
     "retryHint": "檢查檔案權限或佔用情況，必要時重新掃描",
     "removedSummary": "已刪除 {removed} 項 · 已釋放 {size}"
+  },
+  "openFileHolders": {
+    "title": "開啟的檔案",
+    "subtitle": "尋找哪些應用程式讓檔案、資料夾或磁碟區保持開啟",
+    "pathLabel": "路徑",
+    "pathPlaceholder": "要尋找的檔案、資料夾或磁碟區",
+    "chooseFolder": "選擇資料夾",
+    "find": "尋找",
+    "searching": "正在尋找…",
+    "emptyTitle": "沒有程序佔用此路徑",
+    "emptyDescription": "你能檢查的程序中沒有開啟它的",
+    "visibilityNotice": "僅列出你帳號下的程序。其他使用者或系統的程序也可能開啟了檔案",
+    "pid": "PID {pid}",
+    "openFiles": "開啟的檔案：{count}",
+    "searchAgain": "重新尋找",
+    "idleTitle": "尋找佔用檔案、資料夾或磁碟區的程式",
+    "idleDescription": "輸入路徑或選擇資料夾，即可列出開啟它的應用程式，以及它們的程序和所佔用的檔案",
+    "summary": "{applications} 個應用程式 · {processes} 個程序 · {files} 個開啟的檔案",
+    "holdingPath": "佔用 {path}",
+    "processCount": "{count} 個程序",
+    "moreFiles": "另有 {count} 個",
+    "helperBadge": "輔助程序",
+    "unavailableTitle": "此平台無法使用",
+    "unavailableDescription": "尋找哪些應用程式開啟了檔案，目前僅支援 macOS"
   }
 }

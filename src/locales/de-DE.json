@@ -108,6 +108,7 @@
   "navigation": {
     "system-optimization": "Optimierung",
     "system-maintenance": "Wartung",
+    "open-file-holders": "Geöffnete Dateien",
     "cleanup": "Bereinigung",
     "analysis": "Speicheranalyse",
     "large-files": "Große Dateien",
@@ -4719,5 +4720,29 @@
     "viewFiles": "Nicht gelöschte Dateien anzeigen",
     "retryHint": "Dateizugriff oder verwendende Apps prüfen; bei Bedarf erneut scannen",
     "removedSummary": "{removed} gelöscht · {size} freigegeben"
+  },
+  "openFileHolders": {
+    "title": "Geöffnete Dateien",
+    "subtitle": "Finde heraus, welche Apps eine Datei, einen Ordner oder ein Volume geöffnet halten",
+    "pathLabel": "Pfad",
+    "pathPlaceholder": "Eine Datei, ein Ordner oder ein Volume, nach dem gesucht wird",
+    "chooseFolder": "Ordner wählen",
+    "find": "Suchen",
+    "searching": "Wird gesucht…",
+    "emptyTitle": "Nichts hält diesen Pfad geöffnet",
+    "emptyDescription": "Kein prüfbarer Prozess hat ihn geöffnet",
+    "visibilityNotice": "Es werden nur Prozesse deines Kontos aufgeführt. Prozesse anderer Benutzer und des Systems können ebenfalls Dateien belegen",
+    "pid": "PID {pid}",
+    "openFiles": "Geöffnete Dateien: {count}",
+    "searchAgain": "Erneut suchen",
+    "idleTitle": "Finde heraus, was eine Datei, einen Ordner oder ein Volume belegt",
+    "idleDescription": "Gib einen Pfad ein oder wähle einen Ordner, um die Apps aufzulisten, die ihn geöffnet halten, samt Prozessen und den Dateien, die sie belegen",
+    "summary": "{applications} Apps · {processes} Prozesse · {files} geöffnete Dateien",
+    "holdingPath": "Belegt {path}",
+    "processCount": "{count} Prozesse",
+    "moreFiles": "und {count} weitere",
+    "helperBadge": "Helfer",
+    "unavailableTitle": "Auf dieser Plattform nicht verfügbar",
+    "unavailableDescription": "Die Suche nach Apps, die eine Datei geöffnet halten, wird derzeit nur unter macOS unterstützt"
   }
 }

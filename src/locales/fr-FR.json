@@ -108,6 +108,7 @@
   "navigation": {
     "system-optimization": "Optimisation",
     "system-maintenance": "Maintenance",
+    "open-file-holders": "Fichiers ouverts",
     "cleanup": "Nettoyage",
     "analysis": "Analyse du disque",
     "large-files": "Fichiers volumineux",
@@ -4719,5 +4720,29 @@
     "viewFiles": "Voir les fichiers non supprimés",
     "retryHint": "Vérifiez l’accès ou les applications utilisant ces fichiers, puis relancez l’analyse si nécessaire",
     "removedSummary": "{removed} supprimés · {size} libérés"
+  },
+  "openFileHolders": {
+    "title": "Fichiers ouverts",
+    "subtitle": "Trouvez quelles applications gardent un fichier, un dossier ou un volume ouvert",
+    "pathLabel": "Chemin",
+    "pathPlaceholder": "Un fichier, un dossier ou un volume à rechercher",
+    "chooseFolder": "Choisir un dossier",
+    "find": "Rechercher",
+    "searching": "Recherche en cours…",
+    "emptyTitle": "Rien ne retient ce chemin",
+    "emptyDescription": "Aucun processus que vous pouvez inspecter ne l’a ouvert",
+    "visibilityNotice": "Seuls les processus de votre compte sont listés. Les processus d’autres utilisateurs et du système peuvent aussi retenir des fichiers",
+    "pid": "PID {pid}",
+    "openFiles": "Fichiers ouverts : {count}",
+    "searchAgain": "Rechercher à nouveau",
+    "idleTitle": "Trouvez ce qui retient un fichier, un dossier ou un volume",
+    "idleDescription": "Saisissez un chemin ou choisissez un dossier pour lister les applications qui le gardent ouvert, avec leurs processus et les fichiers qu’ils retiennent",
+    "summary": "{applications} applications · {processes} processus · {files} fichiers ouverts",
+    "holdingPath": "Retient {path}",
+    "processCount": "{count} processus",
+    "moreFiles": "et {count} de plus",
+    "helperBadge": "Assistant",
+    "unavailableTitle": "Indisponible sur cette plateforme",
+    "unavailableDescription": "La recherche des applications qui gardent un fichier ouvert n’est actuellement prise en charge que sur macOS"
   }
 }

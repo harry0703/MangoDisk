@@ -60,6 +60,7 @@ const dynamicKeyGroups = {
   navigation: [
     'system-optimization',
     'system-maintenance',
+    'open-file-holders',
     'cleanup',
     'analysis',
     'large-files',

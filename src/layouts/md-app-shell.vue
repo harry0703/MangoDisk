@@ -48,6 +48,7 @@ import { useCleanupStore } from '@/stores/cleanup-store';
 import { useDuplicateFilesStore } from '@/stores/duplicate-files-store';
 import { useHistoryStore } from '@/stores/history-store';
 import { useLargeFilesStore } from '@/stores/large-files-store';
+import { useOpenFileHoldersStore } from '@/stores/open-file-holders-store';
 import { usePrivacyStore } from '@/stores/privacy-store';
 import { useStorageScopeStore } from '@/stores/storage-scope-store';
 import { useStartupStore } from '@/stores/startup-store';
@@ -75,6 +76,7 @@ const loadApplicationUninstallPage = () => import('@/pages/application-uninstall
 const loadDuplicateFilesPage = () => import('@/pages/duplicate-files/index.vue');
 const loadHistoryPage = () => import('@/pages/history/index.vue');
 const loadLargeFilesPage = () => import('@/pages/large-files/index.vue');
+const loadOpenFileHoldersPage = () => import('@/pages/open-file-holders/index.vue');
 const loadPrivacyPage = () => import('@/pages/privacy/index.vue');
 const loadSettingsPage = () => import('@/pages/settings/index.vue');
 const loadStartupPage = () => import('@/pages/startup/index.vue');
@@ -86,6 +88,7 @@ const pageLoaders: Partial<Record<PageId, () => Promise<unknown>>> = {
   [PAGE_IDS.duplicateFiles]: loadDuplicateFilesPage,
   [PAGE_IDS.history]: loadHistoryPage,
   [PAGE_IDS.largeFiles]: loadLargeFilesPage,
+  [PAGE_IDS.openFileHolders]: loadOpenFileHoldersPage,
   [PAGE_IDS.privacy]: loadPrivacyPage,
   [PAGE_IDS.settings]: loadSettingsPage,
   [PAGE_IDS.startup]: loadStartupPage,
@@ -97,6 +100,7 @@ const ApplicationUninstallPage = defineAsyncComponent(loadApplicationUninstallPa
 const DuplicateFilesPage = defineAsyncComponent(loadDuplicateFilesPage);
 const HistoryPage = defineAsyncComponent(loadHistoryPage);
 const LargeFilesPage = defineAsyncComponent(loadLargeFilesPage);
+const OpenFileHoldersPage = defineAsyncComponent(loadOpenFileHoldersPage);
 const PrivacyPage = defineAsyncComponent(loadPrivacyPage);
 const SettingsPage = defineAsyncComponent(loadSettingsPage);
 const StartupPage = defineAsyncComponent(loadStartupPage);
@@ -125,6 +129,7 @@ const store = useAppStore();
 const appUpdateStore = useAppUpdateStore();
 const cleanupStore = useCleanupStore();
 const systemMaintenanceStore = useSystemMaintenanceStore();
+const openFileHoldersStore = useOpenFileHoldersStore();
 const analysisStore = useAnalysisStore();
 const applicationStore = useApplicationStore();
 const fileDeleteResult = ref<PermanentDeleteBatchResult | null>(null);
@@ -244,6 +249,7 @@ const busyPages = computed<PageId[]>(() => [
     ? [PAGE_IDS.systemOptimization]
     : []),
   ...(systemMaintenanceStore.scanning || systemMaintenanceStore.executing ? [PAGE_IDS.systemMaintenance] : []),
+  ...(openFileHoldersStore.searching ? [PAGE_IDS.openFileHolders] : []),
   ...(historyStore.loading ? [PAGE_IDS.history] : []),
 ]);
 
@@ -745,6 +751,7 @@ async function cancelDeepCleanup() {
       <KeepAlive>
         <SystemOptimizationPage v-if="store.currentPage === PAGE_IDS.systemOptimization" />
         <SystemMaintenancePage v-else-if="store.currentPage === PAGE_IDS.systemMaintenance" />
+        <OpenFileHoldersPage v-else-if="store.currentPage === PAGE_IDS.openFileHolders" />
         <CleanupPage
           v-else-if="store.currentPage === PAGE_IDS.cleanup"
           :disk="store.disk"

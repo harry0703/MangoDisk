@@ -108,6 +108,7 @@
   "navigation": {
     "system-optimization": "系统优化",
     "system-maintenance": "系统维护",
+    "open-file-holders": "打开的文件",
     "cleanup": "深度清理",
     "analysis": "磁盘空间分析",
     "large-files": "大文件清理",
@@ -4719,5 +4720,29 @@
     "viewFiles": "查看未删除文件",
     "retryHint": "检查文件权限或占用情况，必要时重新扫描",
     "removedSummary": "已删除 {removed} 项 · 已释放 {size}"
+  },
+  "openFileHolders": {
+    "title": "打开的文件",
+    "subtitle": "查找哪些应用保持文件、文件夹或磁盘卷打开",
+    "pathLabel": "路径",
+    "pathPlaceholder": "要查找的文件、文件夹或磁盘卷",
+    "chooseFolder": "选择文件夹",
+    "find": "查找",
+    "searching": "正在查找…",
+    "emptyTitle": "没有进程占用此路径",
+    "emptyDescription": "你能检查的进程中没有打开它的",
+    "visibilityNotice": "仅列出你账户下的进程。其他用户或系统的进程也可能打开了文件",
+    "pid": "PID {pid}",
+    "openFiles": "打开的文件：{count}",
+    "searchAgain": "重新查找",
+    "idleTitle": "查找占用文件、文件夹或磁盘卷的程序",
+    "idleDescription": "输入路径或选择文件夹，即可列出打开它的应用，以及它们的进程和所占用的文件",
+    "summary": "{applications} 个应用 · {processes} 个进程 · {files} 个打开的文件",
+    "holdingPath": "占用 {path}",
+    "processCount": "{count} 个进程",
+    "moreFiles": "另有 {count} 个",
+    "helperBadge": "辅助进程",
+    "unavailableTitle": "此平台不可用",
+    "unavailableDescription": "查找哪些应用打开了文件，目前仅支持 macOS"
   }
 }

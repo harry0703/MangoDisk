@@ -108,6 +108,7 @@
   "navigation": {
     "system-optimization": "System Optimization",
     "system-maintenance": "System Maintenance",
+    "open-file-holders": "Open Files",
     "cleanup": "Deep Cleanup",
     "analysis": "Disk Space Analysis",
     "large-files": "Large File Cleanup",
@@ -4719,5 +4720,29 @@
     "viewFiles": "View undeleted files",
     "retryHint": "Check file access or apps using the files, and scan again if needed",
     "removedSummary": "Deleted {removed} · Released {size}"
+  },
+  "openFileHolders": {
+    "title": "Open Files",
+    "subtitle": "Find which apps keep a file, folder, or volume open",
+    "pathLabel": "Path",
+    "pathPlaceholder": "A file, folder, or volume to look for",
+    "chooseFolder": "Choose folder",
+    "find": "Search",
+    "searching": "Searching…",
+    "emptyTitle": "Nothing is holding this path",
+    "emptyDescription": "No process you can inspect has it open",
+    "visibilityNotice": "Only processes of your account are listed. Processes of other users and the system may also hold files",
+    "pid": "PID {pid}",
+    "openFiles": "Open files: {count}",
+    "searchAgain": "Search again",
+    "idleTitle": "Find what holds a file, folder, or volume",
+    "idleDescription": "Enter a path or choose a folder to list the apps that keep it open, with their processes and the files they hold",
+    "summary": "{applications} apps · {processes} processes · {files} open files",
+    "holdingPath": "Holding {path}",
+    "processCount": "{count} processes",
+    "moreFiles": "and {count} more",
+    "helperBadge": "Helper",
+    "unavailableTitle": "Not available on this platform",
+    "unavailableDescription": "Finding which apps hold a file open is currently supported on macOS only"
   }
 }

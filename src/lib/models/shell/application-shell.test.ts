@@ -75,6 +75,7 @@ describe('application shell layout', () => {
       PAGE_IDS.startup,
       PAGE_IDS.systemOptimization,
       PAGE_IDS.systemMaintenance,
+      PAGE_IDS.openFileHolders,
     ]);
   });
 
@@ -88,6 +89,7 @@ describe('application shell layout', () => {
     expect(isPageAvailableOnPlatform(PAGE_IDS.applicationUninstall, 'linux')).toBe(false);
     expect(isPageAvailableOnPlatform(PAGE_IDS.startup, 'linux')).toBe(false);
     expect(isPageAvailableOnPlatform(PAGE_IDS.systemOptimization, 'linux')).toBe(false);
+    expect(isPageAvailableOnPlatform(PAGE_IDS.openFileHolders, 'linux')).toBe(false);
     expect(isPageAvailableOnPlatform(PAGE_IDS.systemMaintenance, 'linux')).toBe(true);
 
     expect(primaryNavGroupsForPlatform('linux')[2]?.items.map(item => item.id)).toEqual([PAGE_IDS.systemMaintenance]);
