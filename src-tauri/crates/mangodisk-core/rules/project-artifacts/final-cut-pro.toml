@@ -1,0 +1,26 @@
+id = "project.final-cut-pro-generated-files"
+schema_version = 1
+rule_version = 1
+platforms = ["macos"]
+category = "development"
+risk = "recoverable"
+default_selected = false
+
+# A Final Cut Pro event folder is identified by its CurrentVersion.fcpevent file.
+# Only generated render and analysis files are selected. Original Media,
+# Transcoded Media, Proxy Media, projects, and the library database stay.
+[match]
+file_names_any = ["CurrentVersion.fcpevent"]
+
+[[artifacts]]
+kind = "relativeDirectory"
+path = "Render Files"
+
+[[artifacts]]
+kind = "relativeDirectory"
+path = "Analysis Files"
+
+[verification]
+lifecycle = "verified"
+evidence = ["https://support.apple.com/guide/final-cut-pro/manage-render-files-ver68a8c250/mac"]
+verified_at = "2026-12-03"

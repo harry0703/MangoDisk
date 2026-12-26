@@ -106,6 +106,7 @@
     }
   },
   "navigation": {
+    "overview": "概览",
     "system-optimization": "系统优化",
     "system-maintenance": "系统维护",
     "cleanup": "深度清理",
@@ -116,7 +117,11 @@
     "privacy": "隐私清理",
     "startup": "启动项管理",
     "history": "操作历史",
-    "settings": "设置"
+    "settings": "设置",
+    "developer-environments": "开发环境",
+    "open-file-holders": "打开的文件",
+    "memory-analysis": "内存",
+    "stale-agent-sessions": "智能体会话"
   },
   "fullDiskAccessGuidance": {
     "summary": "检查磁盘访问权限",
@@ -298,6 +303,69 @@
     "privacy": "隐私与安全",
     "system": "系统工具"
   },
+  "overviewPage": {
+    "title": "概览",
+    "memory": "内存",
+    "deviceStatus": {
+      "title": "设备状态",
+      "openPanel": "打开系统监视器",
+      "cpuTemperature": "CPU 温度",
+      "read": "读取",
+      "write": "写入",
+      "showDetails": "查看详情：{metric}"
+    },
+    "deviceInformation": {
+      "title": "设备信息",
+      "name": "名称",
+      "model": "型号",
+      "system": "系统",
+      "uptime": "运行时间",
+      "cores": "{count} 核心",
+      "threads": "{count} 线程",
+      "uptimeDays": "{count} 天",
+      "uptimeHours": "{count} 小时",
+      "uptimeMinutes": "{count} 分钟"
+    },
+    "cleanup": {
+      "title": "空间清理",
+      "hint": "此数值来自本次会话中最近一次深度清理扫描。实际释放的空间取决于清理结果",
+      "about": "关于此数值",
+      "recommended": "推荐清理",
+      "notChecked": "尚未检查",
+      "checkedAt": "{volume} · 检查时间：{time}",
+      "checkAndClean": "检查并清理",
+      "scan": "扫描",
+      "rescan": "重新扫描"
+    },
+    "disk": {
+      "title": "磁盘空间",
+      "free": "可用空间",
+      "total": "总计 {size}",
+      "used": "已用 {size}",
+      "analysis": "空间分析"
+    },
+    "history": {
+      "title": "历史",
+      "cleanups": "清理",
+      "diskSpace": "磁盘空间",
+      "period": "时间范围",
+      "days": "{count} 天",
+      "openHistory": "历史",
+      "removed": "已删除数据",
+      "cleanupCount": "清理次数：{count}",
+      "cleanupChart": "每日删除的数据量",
+      "emptyCleanups": "最近 {days} 天没有清理记录",
+      "emptyCleanupsHint": "在 MangoDisk 中执行的清理会显示在这里",
+      "available": "可用",
+      "lessOverPeriod": "此期间减少 {size}",
+      "moreOverPeriod": "此期间增加 {size}",
+      "unchanged": "此期间无变化",
+      "diskSpaceChart": "可用空间变化",
+      "emptyDisk": "数据尚不足",
+      "emptyDiskHint": "MangoDisk 运行时会记录可用空间。完成两次记录后将显示图表",
+      "loading": "正在加载…"
+    }
+  },
   "systemMaintenance": {
     "title": "系统维护",
     "scanning": "正在检查维护项目",
@@ -435,6 +503,10 @@
       "macos_maintenance_dns-cache": {
         "name": "刷新 DNS 缓存",
         "description": "清除过期的域名解析记录，解决网站打不开或网络服务连接异常的问题"
+      },
+      "macos_maintenance_time-machine-snapshots": {
+        "name": "删除旧的 Time Machine 本地快照",
+        "description": "删除 macOS 未能自动清理、可能占用数百 GB 的超过 24 小时的本地快照。需要管理员授权，Time Machine 磁盘上的备份会保留"
       },
       "windows_maintenance_system-integrity": {
         "name": "修复 Windows 系统文件",
@@ -1564,7 +1636,19 @@
       "missingIdentity": "缺少程序身份信息",
       "missingTarget": "目标文件不存在",
       "stateUnavailable": "无法读取当前状态",
-      "unsupportedFormat": "暂不支持此配置格式"
+      "unsupportedFormat": "暂不支持此配置格式",
+      "missingApplication": "此项目所属的应用未安装",
+      "brokenLink": "配置是已失效的链接",
+      "strayFile": "不是 launchd 配置文件"
+    },
+    "leftover": {
+      "badge": "残留",
+      "reasons": {
+        "missingExecutable": "此项目启动的程序已不存在",
+        "missingApplication": "此项目所属的应用已不再安装",
+        "brokenPlistLink": "此属性列表是指向已不存在文件的链接",
+        "strayFile": "此文件不是 launchd 配置，不会被加载"
+      }
     },
     "change": {
       "serviceAccessDenied": "系统拒绝修改部分服务，管理员授权也可能无法更改其权限限制",
@@ -1907,6 +1991,20 @@
     "applicationComponentCount": "{count} 项可优化内容",
     "sourceRequiresClose": "清理前需关闭应用",
     "sourceAccessLimited": "无法完整读取，未加入清理",
+    "worktree": {
+      "detachedHead": "分离的 HEAD",
+      "states": {
+        "merged": "已合并：无更改，且已在远程分支上",
+        "stale": "文件夹已不存在，可清理该条目",
+        "dirty": "有未提交的更改",
+        "untracked": "有未跟踪的文件",
+        "locked": "已锁定",
+        "unpushed": "有未推送到上游的提交",
+        "notOnRemote": "提交不在任何远程分支上",
+        "localSecrets": "含有可能保存机密或数据的已忽略本地文件",
+        "unknown": "无法检查"
+      }
+    },
     "sourceFiles": "{count} 个文件",
     "sourceModified": "最近修改 {time}",
     "aggregateOnlyDetails": "当前仅提供清理范围、项目数和总大小，无法逐项列出文件",
@@ -3163,6 +3261,21 @@
         "description": "GoogleUpdater 下载的扩展更新与临时安装缓存",
         "impact": "不会卸载应用；需要更新时会重新下载对应内容。"
       },
+      "system.old-installers": {
+        "name": "下载文件夹中的旧安装包",
+        "description": "直接位于“下载”文件夹中、超过七天未更改的安装文件（.dmg、.pkg、.exe、.apk 等）。",
+        "impact": "文件将被永久删除。请先查看列表；安装包通常可以重新下载。子文件夹和其他文件会保留。"
+      },
+      "app.squirrel-shipit-cache": {
+        "name": "应用更新暂存缓存",
+        "description": "VS Code、Element、Figma、Claude 等 Electron 应用已下载的更新包（Squirrel ShipIt 文件夹）。",
+        "impact": "应用仍可正常使用，需要时会重新下载更新。"
+      },
+      "app.termius-updater-cache": {
+        "name": "Termius 更新缓存",
+        "description": "已下载的 Termius 更新安装包。",
+        "impact": "主机、密钥和保管库数据会保留。需要时会重新下载更新。"
+      },
       "app.electron-cache": {
         "name": "桌面应用缓存",
         "description": "常用桌面应用产生的临时显示数据和日志",
@@ -3272,6 +3385,11 @@
         "name": "Chrome 离线缓存",
         "description": "Chrome 为加速访问或离线使用保存的网站数据",
         "impact": "不会删除密码、历史或书签；部分网站之后需要重新下载离线内容。"
+      },
+      "browser.chrome-on-device-model": {
+        "name": "Chrome 本地 AI 模型",
+        "description": "Chrome 为内置 AI 功能下载的语言模型。",
+        "impact": "除非禁用 chrome://flags#optimization-guide-on-device-model，否则功能需要时 Chrome 会重新下载该模型。个人资料、书签和密码会保留。请先关闭 Chrome。"
       },
       "browser.brave-origin-cache": {
         "name": "Brave Origin 缓存",
@@ -3493,6 +3611,16 @@
         "description": "Android 工具生成的下载和构建缓存",
         "impact": "不会删除 SDK、模拟器或项目；后续操作可能重新下载或生成资源。"
       },
+      "dev.android-emulator-devices": {
+        "name": "Android 模拟器设备",
+        "description": "在 Android Studio 中创建的虚拟设备及其模拟器磁盘映像。",
+        "impact": "所选虚拟设备中的一切都会丢失：已安装的应用、账户和快照。设备可以重新创建，但数据无法恢复。请先关闭 Android Studio 和模拟器。"
+      },
+      "dev.android-system-images": {
+        "name": "Android 模拟器系统映像",
+        "description": "由 Android SDK Manager 下载的模拟器系统映像。",
+        "impact": "使用已删除映像的虚拟设备在 SDK Manager 中重新下载该映像之前无法启动。平台、构建工具和许可证会保留。"
+      },
       "dev.package-manager-cache": {
         "name": "其他包管理器缓存",
         "description": "Composer、Deno 与 vcpkg 保存的下载和二进制包缓存",
@@ -3683,6 +3811,11 @@
         "description": "Godot 项目生成的导入与编辑器缓存",
         "impact": "项目资源与配置会保留；重新打开项目时会再次导入。"
       },
+      "project.final-cut-pro-generated-files": {
+        "name": "Final Cut Pro 渲染和分析文件",
+        "description": "Final Cut Pro 资源库事件中的渲染文件和分析文件，例如 Optical Flow 和防抖数据。",
+        "impact": "原始媒体、转码媒体、代理媒体、项目和资源库会保留。Final Cut Pro 会在需要时重新渲染和分析片段，这可能需要较长时间。请检查每个资源库并先关闭 Final Cut Pro。此项不会被自动选中。"
+      },
       "project.elixir-build-artifacts": {
         "name": "Elixir 构建产物",
         "description": "Mix 编译输出与语言服务缓存",
@@ -3733,6 +3866,11 @@
         "description": "Docker 标记为未使用且未被镜像共享的构建缓存",
         "impact": "不会删除镜像、容器、网络或卷；后续构建可能重新下载或生成缓存。"
       },
+      "special.time-machine-local-snapshots": {
+        "name": "Time Machine 本地快照",
+        "description": "这台 Mac 上超过 24 小时的 Time Machine 本地快照。大小是可清除空间的估算值，可能包含其他可回收的数据。",
+        "impact": "此处无法选择。快照将在“系统维护”中经管理员授权后删除，Time Machine 磁盘上的备份会保留。"
+      },
       "special.conda-cache": {
         "name": "Conda 下载缓存",
         "description": "Conda 检测到的已下载软件包和临时数据",
@@ -3747,6 +3885,16 @@
         "name": "附加 Rust 工具链",
         "description": "未被默认、当前活动、目录覆盖或已发现项目配置使用的 Rust 版本",
         "impact": "只会通过 rustup 卸载明确选择的版本；仍需要这些版本的项目之后必须重新下载。"
+      },
+      "special.nvm-node-versions": {
+        "name": "nvm 中较旧的 Node.js 版本",
+        "description": "通过 nvm 安装的 Node.js 版本，default 别名指向的版本除外。",
+        "impact": "只会删除所选版本。需要已删除版本的项目（例如通过 .nvmrc）必须用 nvm install 重新安装。清理前请检查列表。"
+      },
+      "special.git-linked-worktrees": {
+        "name": "已合并的 Git 工作树",
+        "description": "Git 仓库的额外工作文件夹（由 Claude Code、Codex 或 git worktree 创建），没有未提交的更改，且提交已存在于远程分支。文件夹已不存在的条目也会列出。",
+        "impact": "仅通过 git worktree remove 移除所选工作树，分支和主仓库会保留。被移除工作树内的忽略文件（如本地 .env）会被删除。有更改、已锁定或存在未推送提交的工作树仅供查看。清理失效条目时，同一仓库的其他失效条目也会一并清理。"
       },
       "special.dropbox-cache": {
         "name": "Dropbox 临时缓存",
@@ -4719,5 +4867,207 @@
     "viewFiles": "查看未删除文件",
     "retryHint": "检查文件权限或占用情况，必要时重新扫描",
     "removedSummary": "已删除 {removed} 项 · 已释放 {size}"
+  },
+  "developerEnvironments": {
+    "title": "开发环境",
+    "subtitle": "查看这台电脑上安装的 Homebrew 软件包和 Python 虚拟环境",
+    "rescan": "重新扫描",
+    "scanning": "正在扫描…",
+    "tabs": {
+      "homebrew": "Homebrew",
+      "python": "Python 环境"
+    },
+    "summary": "{count} 项 · {size}",
+    "homebrew": {
+      "unsupportedTitle": "未安装 Homebrew",
+      "unsupportedDescription": "在这台电脑上没有找到 Homebrew 的 Cellar 或 Caskroom",
+      "emptyTitle": "没有软件包",
+      "emptyDescription": "Homebrew 中没有已安装的软件包",
+      "kinds": {
+        "formula": "Formula",
+        "cask": "Cask"
+      },
+      "roles": {
+        "requested": "由你安装",
+        "dependency": "依赖项",
+        "unusedDependency": "未使用的依赖项"
+      },
+      "requiredBy": "被依赖 ({count})",
+      "versions": "版本：{versions}",
+      "installedAt": "安装于 {date}",
+      "hint": "卸载通过 Homebrew 执行，如果其他软件包仍需要它，brew 会拒绝卸载。你也可以复制命令后在终端中运行",
+      "idleTitle": "查看 Homebrew 软件包",
+      "idleDescription": "扫描后会列出已安装的软件包、它们之间的依赖关系，以及可以卸载的软件包",
+      "dependsOn": "依赖 ({count})",
+      "dependsOnCount": "依赖 {count} 个",
+      "requiredByCount": "被 {count} 个依赖",
+      "noRelations": "无",
+      "blocked": "请先卸载 {names}，它们仍然需要此软件包",
+      "uninstall": "卸载",
+      "uninstallTitle": "卸载 {name}？",
+      "uninstallDescription": "Homebrew 会从这台电脑上移除该软件包。此操作无法撤销",
+      "uninstallSummary": "预计释放",
+      "formulaNote": "只有它需要的软件包会继续保留，并显示为未使用的依赖",
+      "caskNote": "部分 cask 需要管理员密码。如果 Homebrew 无法完成，请在终端中运行复制的命令",
+      "notices": {
+        "removed": "已卸载 {name}，释放了 {size}",
+        "notInstalled": "{name} 已经卸载",
+        "stillRequired": "{name} 未被卸载，因为 {names} 仍然需要它",
+        "stillInstalled": "Homebrew 已结束，但 {name} 仍处于安装状态",
+        "failed": "Homebrew 无法卸载 {name}。复制命令并在终端中运行即可查看原因"
+      }
+    },
+    "python": {
+      "emptyTitle": "未找到虚拟环境",
+      "emptyDescription": "在主文件夹中没有找到 pyvenv.cfg",
+      "incomplete": "搜索因达到大小或时间上限而提前停止，部分环境可能未列出",
+      "flags": {
+        "interpreterMissing": "缺少 Python",
+        "homeRoot": "位于主文件夹",
+        "noProject": "附近没有项目",
+        "toolManaged": "由工具管理",
+        "systemSitePackages": "使用系统软件包"
+      },
+      "version": "Python {version}",
+      "files": "{count} 个文件",
+      "createdAt": "创建于 {date}",
+      "reveal": "在文件管理器中显示",
+      "hint": "没有项目或直接放在主文件夹中的环境，最可能是不再需要的，或是误装成了全局环境",
+      "idleTitle": "查找 Python 环境",
+      "idleDescription": "扫描主文件夹中的 Python 虚拟环境，包括被遗忘和已损坏的环境",
+      "delete": "删除",
+      "deleteTitle": "删除 {name}？",
+      "deleteDescription": "{path} 及其中的所有内容将被永久删除。需要时可用包管理器重新创建",
+      "deleteSummary": "预计释放",
+      "deleteNote": "只会删除环境文件夹，不会触碰你的项目文件",
+      "toolManagedNote": "此环境由工具管理，需要时可能会被重新创建",
+      "notices": {
+        "removed": "已删除 {name}，释放了 {size}",
+        "notFound": "{name} 已不存在",
+        "notAnEnvironment": "{name} 不是虚拟环境，已保留",
+        "outsideScope": "{name} 位于 MangoDisk 管理的文件夹之外，已保留",
+        "unexpectedContents": "{name} 包含虚拟环境不会创建的文件（如项目文件），已保留",
+        "failed": "{name} 未能完全删除。请关闭正在使用它的程序后重试"
+      }
+    },
+    "scan": "扫描",
+    "removing": "正在移除…"
+  },
+  "openFileHolders": {
+    "title": "打开的文件",
+    "subtitle": "查看哪些应用保持文件打开，或查找占用文件、文件夹或磁盘卷的程序",
+    "pathLabel": "路径",
+    "pathPlaceholder": "可选：要查找的文件、文件夹或磁盘卷",
+    "chooseFolder": "选择文件夹",
+    "find": "查找",
+    "searching": "正在查找…",
+    "emptyTitle": "没有进程占用此路径",
+    "emptyDescription": "你能检查的进程中没有打开它的",
+    "visibilityNotice": "仅列出你账户下的进程。其他用户或系统的进程也可能打开了文件",
+    "pid": "PID {pid}",
+    "openFiles": "打开的文件：{count}",
+    "close": "关闭",
+    "forceClose": "强制关闭",
+    "confirmTitle": "关闭 {name}？",
+    "confirmDescription": "MangoDisk 会先请求应用退出，以便它保存工作",
+    "forceConfirmTitle": "强制关闭 {name}？",
+    "forceConfirmDescription": "进程会立即结束，未保存的数据可能丢失",
+    "closed": "进程已停止",
+    "stillRunning": "进程仍在运行，可以强制关闭",
+    "searchAgain": "重新查找",
+    "idleTitle": "查看哪些应用保持文件打开",
+    "idleDescription": "查找会列出所有打开了文件的应用，以及它们的进程和所占用的文件。输入路径则只查找占用该路径的程序",
+    "emptyAllTitle": "没有找到打开的文件",
+    "emptyAllDescription": "可检查的进程中没有打开文件的进程",
+    "summary": "{applications} 个应用 · {processes} 个进程 · {files} 个打开的文件",
+    "holdingPath": "占用 {path}",
+    "processCount": "{count} 个进程",
+    "moreFiles": "另有 {count} 个",
+    "helperBadge": "辅助进程"
+  },
+  "staleAgentSessions": {
+    "title": "智能体会话",
+    "subtitle": "找出被遗忘的 AI 智能体会话及其 MCP 服务器，它们仍在后台占用内存",
+    "scan": "扫描",
+    "rescan": "重新扫描",
+    "scanning": "正在扫描…",
+    "idleTitle": "查找被遗忘的智能体会话",
+    "idleDescription": "MangoDisk 会查找闲置数天的 Claude、Codex、Gemini、Aider 等会话以及 MCP 服务器",
+    "emptyTitle": "没有被遗忘的会话",
+    "emptyDescription": "没有在应用之外闲置超过 3 天的智能体会话",
+    "unsupportedTitle": "此系统不可用",
+    "unsupportedDescription": "智能体会话检测仅适用于 macOS",
+    "criteriaNotice": "仅列出已运行至少 3 天、扫描期间处于空闲且不在任何应用（包括终端应用）下运行的会话",
+    "summary": "{sessions} 个会话 · {processes} 个进程 · {memory}",
+    "age": "已运行 {days} 天",
+    "children": "{count} 个子进程",
+    "pid": "PID {pid}",
+    "terminate": "结束会话",
+    "confirmTitle": "结束此会话？",
+    "confirmDescription": "MangoDisk 会先请求子进程、再请求其余共 {count} 个进程停止，未停止的将被强制结束。其中未保存的工作会丢失",
+    "resultCompleted": "会话已停止",
+    "resultPartial": "部分进程仍在运行",
+    "kind": {
+      "claude": "Claude",
+      "codex": "Codex",
+      "gemini": "Gemini",
+      "aider": "Aider",
+      "opencode": "OpenCode",
+      "cursorAgent": "Cursor Agent",
+      "mcpServer": "MCP 服务器"
+    },
+    "outcome": {
+      "terminated": "已停止",
+      "killed": "已强制结束",
+      "alreadyExited": "已不存在",
+      "identityChanged": "已跳过：该进程 ID 现属于其他进程",
+      "failed": "无法停止",
+      "stillRunning": "仍在运行"
+    }
+  },
+  "memoryAnalysis": {
+    "title": "内存",
+    "subtitle": "查看是什么占用了内存，以及该关闭哪些应用",
+    "refresh": "刷新",
+    "analyzing": "正在分析内存…",
+    "idleTitle": "找出占用内存的程序",
+    "idleDescription": "MangoDisk 会测量内存的去向，并按占用量对应用排序，包括系统已压缩或转移到磁盘的内存",
+    "analyze": "分析内存",
+    "barLabel": "内存使用情况",
+    "categories": {
+      "application": "应用内存",
+      "wired": "联动内存",
+      "compressed": "已压缩",
+      "cached": "缓存的文件",
+      "free": "空闲"
+    },
+    "categoryHints": {
+      "application": "正在运行的应用占用的内存",
+      "wired": "无法压缩或转移到磁盘的系统内存",
+      "compressed": "为腾出空间而压缩的不活跃内存；应用被唤醒时会消耗 CPU",
+      "cached": "为提速而保留的最近使用的文件；需要空间时会释放",
+      "free": "未使用的内存"
+    },
+    "pressure": {
+      "label": "内存压力",
+      "normal": "正常",
+      "warning": "偏高",
+      "critical": "严重"
+    },
+    "swap": "交换空间：已用 {used}，共 {total}",
+    "findings": {
+      "pressureCritical": "内存压力已达严重级别。请关闭下方占用最多的应用，以免卡顿",
+      "pressureWarning": "内存压力偏高。关闭下方占用最多的应用之一会有帮助",
+      "swapInUse": "有 {size} 的内存内容被转移到了磁盘（交换）。系统需要把它读回时，应用会变慢",
+      "heavyCompression": "有 {size} 的内存被压缩。你的应用持有的数据超过了内存容量"
+    },
+    "consumersTitle": "按内存占用排序的应用",
+    "metricFootprint": "内存占用量",
+    "metricResident": "驻留内存",
+    "footprintHint": "占用量包含系统已压缩或转移到磁盘的内存，因此总和可能超过物理内存。请用它来比较应用",
+    "noConsumers": "没有应用报告内存占用",
+    "moreProcesses": "另有 {count} 个较小的进程",
+    "approximateHint": "部分进程不允许读取其占用量，因此改用驻留大小 (≈)",
+    "pid": "PID {pid}"
   }
 }

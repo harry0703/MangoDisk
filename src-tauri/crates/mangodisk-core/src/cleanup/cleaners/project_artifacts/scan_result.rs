@@ -121,6 +121,7 @@ pub(super) fn cleanup_source_details(candidates: &[ArtifactCandidate]) -> Cleanu
             block_reason: candidate
                 .measurement_limited
                 .then_some(crate::cleanup::CleanupSourceBlockReason::IncompleteMeasurement),
+            worktree: None,
         })
         .collect::<Vec<_>>();
     sources.sort_by(|left, right| {

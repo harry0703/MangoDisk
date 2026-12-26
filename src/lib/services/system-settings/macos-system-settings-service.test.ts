@@ -37,6 +37,7 @@ const artifact: StartupArtifact = {
   diagnostics: ['missingTarget'],
   removalSupported: false,
   removableOrphan: false,
+  orphanReason: null,
 };
 
 function context(message: string): Record<string, unknown> {

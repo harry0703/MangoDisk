@@ -5,6 +5,7 @@ mod color_rules;
 pub(crate) mod diagnostics;
 mod disk_health_sampling;
 mod disk_sensor_sampling;
+mod disk_space_sampler;
 mod disk_temperature_sampling;
 pub mod floating_monitor;
 pub mod main_window;
@@ -52,6 +53,7 @@ pub fn install(app: &tauri::AppHandle) -> tauri::Result<()> {
     let preferences = preferences::load(app);
     let state = runtime::start(app, preferences.clone());
     public_network::install(app, &preferences);
+    disk_space_sampler::install(app);
     let reading = state
         .reading
         .lock()

@@ -106,6 +106,7 @@
     }
   },
   "navigation": {
+    "overview": "總覽",
     "system-optimization": "系統最佳化",
     "system-maintenance": "系統維護",
     "cleanup": "深度清理",
@@ -116,7 +117,11 @@
     "privacy": "隱私清理",
     "startup": "啟動項目管理",
     "history": "操作紀錄",
-    "settings": "設定"
+    "settings": "設定",
+    "developer-environments": "開發環境",
+    "open-file-holders": "開啟的檔案",
+    "memory-analysis": "記憶體",
+    "stale-agent-sessions": "代理工作階段"
   },
   "fullDiskAccessGuidance": {
     "summary": "檢查磁碟存取權",
@@ -298,6 +303,69 @@
     "privacy": "隱私與安全",
     "system": "系統工具"
   },
+  "overviewPage": {
+    "title": "總覽",
+    "memory": "記憶體",
+    "deviceStatus": {
+      "title": "裝置狀態",
+      "openPanel": "開啟系統監視器",
+      "cpuTemperature": "CPU 溫度",
+      "read": "讀取",
+      "write": "寫入",
+      "showDetails": "檢視詳細資料：{metric}"
+    },
+    "deviceInformation": {
+      "title": "裝置資訊",
+      "name": "名稱",
+      "model": "型號",
+      "system": "系統",
+      "uptime": "運作時間",
+      "cores": "{count} 核心",
+      "threads": "{count} 執行緒",
+      "uptimeDays": "{count} 天",
+      "uptimeHours": "{count} 小時",
+      "uptimeMinutes": "{count} 分鐘"
+    },
+    "cleanup": {
+      "title": "空間清理",
+      "hint": "此數值來自本次工作階段中最近一次深度清理掃描。實際釋放的空間取決於清理結果",
+      "about": "關於此數值",
+      "recommended": "建議清理",
+      "notChecked": "尚未檢查",
+      "checkedAt": "{volume} · 檢查時間：{time}",
+      "checkAndClean": "檢查並清理",
+      "scan": "掃描",
+      "rescan": "重新掃描"
+    },
+    "disk": {
+      "title": "磁碟空間",
+      "free": "可用空間",
+      "total": "總計 {size}",
+      "used": "已用 {size}",
+      "analysis": "空間分析"
+    },
+    "history": {
+      "title": "歷史記錄",
+      "cleanups": "清理",
+      "diskSpace": "磁碟空間",
+      "period": "時間範圍",
+      "days": "{count} 天",
+      "openHistory": "歷史記錄",
+      "removed": "已刪除資料",
+      "cleanupCount": "清理次數：{count}",
+      "cleanupChart": "每日刪除的資料量",
+      "emptyCleanups": "最近 {days} 天沒有清理記錄",
+      "emptyCleanupsHint": "在 MangoDisk 中執行的清理會顯示在這裡",
+      "available": "可用",
+      "lessOverPeriod": "此期間減少 {size}",
+      "moreOverPeriod": "此期間增加 {size}",
+      "unchanged": "此期間無變化",
+      "diskSpaceChart": "可用空間變化",
+      "emptyDisk": "資料尚不足",
+      "emptyDiskHint": "MangoDisk 執行時會記錄可用空間。完成兩次記錄後將顯示圖表",
+      "loading": "載入中…"
+    }
+  },
   "systemMaintenance": {
     "title": "系統維護",
     "scanning": "正在檢查維護項目",
@@ -435,6 +503,10 @@
       "macos_maintenance_dns-cache": {
         "name": "重新整理 DNS 快取",
         "description": "清除過期的網域名稱解析記錄，解決網站無法開啟或網路服務連線異常的問題"
+      },
+      "macos_maintenance_time-machine-snapshots": {
+        "name": "刪除舊的 Time Machine 本機快照",
+        "description": "刪除 macOS 未能自動清理、可能佔用數百 GB 的超過 24 小時的本機快照。需要管理員授權，Time Machine 磁碟上的備份會保留"
       },
       "windows_maintenance_system-integrity": {
         "name": "修復 Windows 系統檔案",
@@ -1564,7 +1636,19 @@
       "missingIdentity": "缺少程式識別資訊",
       "missingTarget": "目標檔案不存在",
       "stateUnavailable": "無法讀取目前狀態",
-      "unsupportedFormat": "尚不支援此設定格式"
+      "unsupportedFormat": "尚不支援此設定格式",
+      "missingApplication": "此項目所屬的 App 未安裝",
+      "brokenLink": "設定是已失效的連結",
+      "strayFile": "不是 launchd 設定檔"
+    },
+    "leftover": {
+      "badge": "殘留",
+      "reasons": {
+        "missingExecutable": "此項目啟動的程式已不存在",
+        "missingApplication": "此項目所屬的 App 已不再安裝",
+        "brokenPlistLink": "此屬性列表是指向已不存在檔案的連結",
+        "strayFile": "此檔案不是 launchd 設定，不會被載入"
+      }
     },
     "change": {
       "serviceAccessDenied": "系統拒絕修改部分服務，管理員授權也可能無法變更其權限限制",
@@ -1907,6 +1991,20 @@
     "applicationComponentCount": "沒有可最佳化的項目 | {count} 項可最佳化內容 | {count} 項可最佳化內容",
     "sourceRequiresClose": "清理前需關閉應用程式",
     "sourceAccessLimited": "無法完整讀取，未加入清理",
+    "worktree": {
+      "detachedHead": "分離的 HEAD",
+      "states": {
+        "merged": "已合併：無變更，且已在遠端分支上",
+        "stale": "資料夾已不存在，可清理該項目",
+        "dirty": "有未提交的變更",
+        "untracked": "有未追蹤的檔案",
+        "locked": "已鎖定",
+        "unpushed": "有未推送到上游的提交",
+        "notOnRemote": "提交不在任何遠端分支上",
+        "localSecrets": "含有可能保存機密或資料的已忽略本機檔案",
+        "unknown": "無法檢查"
+      }
+    },
     "sourceFiles": "{count} 個檔案",
     "sourceModified": "上次修改時間：{time}",
     "aggregateOnlyDetails": "目前僅提供清理範圍、項目數和總大小，無法逐項列出檔案",
@@ -3163,6 +3261,21 @@
         "description": "Google Updater 下載的擴充功能更新與暫存安裝快取",
         "impact": "不會解除安裝應用程式；需要更新時會重新下載對應內容。"
       },
+      "system.old-installers": {
+        "name": "下載項目中的舊安裝檔",
+        "description": "直接位於「下載項目」資料夾中、超過七天未變更的安裝檔案（.dmg、.pkg、.exe、.apk 等）。",
+        "impact": "檔案將被永久刪除。請先檢視清單；安裝檔通常可以重新下載。子資料夾和其他檔案會保留。"
+      },
+      "app.squirrel-shipit-cache": {
+        "name": "App 更新暫存快取",
+        "description": "VS Code、Element、Figma、Claude 等 Electron App 已下載的更新套件（Squirrel ShipIt 資料夾）。",
+        "impact": "App 仍可正常使用，需要時會重新下載更新。"
+      },
+      "app.termius-updater-cache": {
+        "name": "Termius 更新快取",
+        "description": "已下載的 Termius 更新安裝檔。",
+        "impact": "主機、金鑰和保險庫資料會保留。需要時會重新下載更新。"
+      },
       "app.electron-cache": {
         "name": "桌面應用程式快取",
         "description": "常用桌面應用程式產生的暫存顯示資料和記錄檔",
@@ -3272,6 +3385,11 @@
         "name": "Chrome 離線快取",
         "description": "Chrome 為加速存取或離線使用儲存的網站資料",
         "impact": "不會刪除密碼、歷史或書籤；部分網站之後需要重新下載離線內容。"
+      },
+      "browser.chrome-on-device-model": {
+        "name": "Chrome 本機 AI 模型",
+        "description": "Chrome 為內建 AI 功能下載的語言模型。",
+        "impact": "除非停用 chrome://flags#optimization-guide-on-device-model，否則功能需要時 Chrome 會重新下載該模型。設定檔、書籤與密碼會保留。請先關閉 Chrome。"
       },
       "browser.brave-origin-cache": {
         "name": "Brave Origin 快取",
@@ -3493,6 +3611,16 @@
         "description": "Android 工具產生的下載和建置快取",
         "impact": "不會刪除 SDK、模擬器或專案；後續操作可能重新下載或產生所需資源。"
       },
+      "dev.android-emulator-devices": {
+        "name": "Android 模擬器裝置",
+        "description": "在 Android Studio 中建立的虛擬裝置及其模擬器磁碟映像。",
+        "impact": "所選虛擬裝置中的一切都會遺失：已安裝的 App、帳號與快照。裝置可以重新建立，但資料無法復原。請先關閉 Android Studio 與模擬器。"
+      },
+      "dev.android-system-images": {
+        "name": "Android 模擬器系統映像",
+        "description": "由 Android SDK Manager 下載的模擬器系統映像。",
+        "impact": "使用已刪除映像的虛擬裝置，在 SDK Manager 重新下載該映像之前無法啟動。平台、建置工具與授權會保留。"
+      },
       "dev.package-manager-cache": {
         "name": "其他套件管理工具快取",
         "description": "Composer、Deno 與 vcpkg 儲存的下載內容和二進位套件快取",
@@ -3683,6 +3811,11 @@
         "description": "Godot 專案產生的匯入資料與編輯器快取",
         "impact": "專案資源與設定會保留；重新開啟專案時會再次匯入。"
       },
+      "project.final-cut-pro-generated-files": {
+        "name": "Final Cut Pro 算圖與分析檔案",
+        "description": "Final Cut Pro 資料庫事件中的算圖檔案與分析檔案，例如 Optical Flow 與防手震資料。",
+        "impact": "原始媒體、轉碼媒體、代理媒體、專案與資料庫會保留。Final Cut Pro 會在需要時重新算圖並分析片段，可能需要較長時間。請檢查每個資料庫並先關閉 Final Cut Pro。此項目不會自動選取。"
+      },
       "project.elixir-build-artifacts": {
         "name": "Elixir 建置產物",
         "description": "Mix 編譯輸出與語言服務快取",
@@ -3733,6 +3866,11 @@
         "description": "Docker 標記為未使用且未由映像檔共用的建置快取",
         "impact": "不會刪除映像檔、容器、網路或磁碟區；後續建置可能重新下載或產生快取。"
       },
+      "special.time-machine-local-snapshots": {
+        "name": "Time Machine 本機快照",
+        "description": "這台 Mac 上超過 24 小時的 Time Machine 本機快照。大小是可清除空間的估算值，可能包含其他可回收的資料。",
+        "impact": "此處無法選擇。快照將在「系統維護」中經管理員授權後刪除，Time Machine 磁碟上的備份會保留。"
+      },
       "special.conda-cache": {
         "name": "Conda 下載快取",
         "description": "Conda 檢查到的已下載套件和暫存資料",
@@ -3747,6 +3885,16 @@
         "name": "附加 Rust 工具鏈",
         "description": "未被預設工具鏈、目前使用中的工具鏈、資料夾覆寫設定或已發現的專案設定使用的 Rust 版本",
         "impact": "只會透過 rustup 解除安裝明確選取的版本；仍需要這些版本的專案之後必須重新下載。"
+      },
+      "special.nvm-node-versions": {
+        "name": "nvm 中較舊的 Node.js 版本",
+        "description": "透過 nvm 安裝的 Node.js 版本，default 別名所指的版本除外。",
+        "impact": "只會刪除所選版本。需要已刪除版本的專案（例如透過 .nvmrc）必須以 nvm install 重新安裝。清理前請檢查清單。"
+      },
+      "special.git-linked-worktrees": {
+        "name": "已合併的 Git 工作樹",
+        "description": "Git 儲存庫的額外工作資料夾（由 Claude Code、Codex 或 git worktree 建立），沒有未提交的變更，且提交已存在於遠端分支。資料夾已不存在的項目也會列出。",
+        "impact": "僅透過 git worktree remove 移除所選工作樹，分支與主要儲存庫會保留。被移除工作樹內的忽略檔案（如本機 .env）會被刪除。有變更、已鎖定或有未推送提交的工作樹僅供檢視。清理失效項目時，同一儲存庫的其他失效項目也會一併清理。"
       },
       "special.dropbox-cache": {
         "name": "Dropbox 暫存快取",
@@ -4719,5 +4867,207 @@
     "viewFiles": "查看未刪除檔案",
     "retryHint": "檢查檔案權限或佔用情況，必要時重新掃描",
     "removedSummary": "已刪除 {removed} 項 · 已釋放 {size}"
+  },
+  "developerEnvironments": {
+    "title": "開發環境",
+    "subtitle": "檢視這台電腦上安裝的 Homebrew 套件與 Python 虛擬環境",
+    "rescan": "重新掃描",
+    "scanning": "正在掃描…",
+    "tabs": {
+      "homebrew": "Homebrew",
+      "python": "Python 環境"
+    },
+    "summary": "{count} 項 · {size}",
+    "homebrew": {
+      "unsupportedTitle": "未安裝 Homebrew",
+      "unsupportedDescription": "在這台電腦上找不到 Homebrew 的 Cellar 或 Caskroom",
+      "emptyTitle": "沒有套件",
+      "emptyDescription": "Homebrew 中沒有已安裝的套件",
+      "kinds": {
+        "formula": "Formula",
+        "cask": "Cask"
+      },
+      "roles": {
+        "requested": "由你安裝",
+        "dependency": "相依項目",
+        "unusedDependency": "未使用的相依項目"
+      },
+      "requiredBy": "被相依 ({count})",
+      "versions": "版本：{versions}",
+      "installedAt": "安裝於 {date}",
+      "hint": "解除安裝透過 Homebrew 執行，若其他套件仍需要它，brew 會拒絕移除。你也可以複製指令後在終端機中執行",
+      "idleTitle": "檢視 Homebrew 套件",
+      "idleDescription": "掃描後會列出已安裝的套件、彼此的相依關係，以及可以解除安裝的套件",
+      "dependsOn": "相依 ({count})",
+      "dependsOnCount": "相依 {count} 個",
+      "requiredByCount": "被 {count} 個相依",
+      "noRelations": "無",
+      "blocked": "請先解除安裝 {names}，它們仍然需要此套件",
+      "uninstall": "解除安裝",
+      "uninstallTitle": "解除安裝 {name}？",
+      "uninstallDescription": "Homebrew 會從這台電腦移除該套件。此操作無法復原",
+      "uninstallSummary": "預計釋放",
+      "formulaNote": "只有它需要的套件會繼續保留，並顯示為未使用的相依項目",
+      "caskNote": "部分 cask 需要管理員密碼。若 Homebrew 無法完成，請在終端機中執行複製的指令",
+      "notices": {
+        "removed": "已解除安裝 {name}，釋放了 {size}",
+        "notInstalled": "{name} 已經解除安裝",
+        "stillRequired": "{name} 未被解除安裝，因為 {names} 仍然需要它",
+        "stillInstalled": "Homebrew 已結束，但 {name} 仍處於安裝狀態",
+        "failed": "Homebrew 無法解除安裝 {name}。複製指令並在終端機中執行即可查看原因"
+      }
+    },
+    "python": {
+      "emptyTitle": "找不到虛擬環境",
+      "emptyDescription": "在主資料夾中找不到 pyvenv.cfg",
+      "incomplete": "搜尋因達到大小或時間上限而提前停止，部分環境可能未列出",
+      "flags": {
+        "interpreterMissing": "缺少 Python",
+        "homeRoot": "位於主資料夾",
+        "noProject": "附近沒有專案",
+        "toolManaged": "由工具管理",
+        "systemSitePackages": "使用系統套件"
+      },
+      "version": "Python {version}",
+      "files": "{count} 個檔案",
+      "createdAt": "建立於 {date}",
+      "reveal": "在檔案管理員中顯示",
+      "hint": "沒有專案或直接放在主資料夾中的環境，最可能是不再需要的，或是誤裝成了全域環境",
+      "idleTitle": "尋找 Python 環境",
+      "idleDescription": "掃描主資料夾中的 Python 虛擬環境，包括被遺忘和已損壞的環境",
+      "delete": "刪除",
+      "deleteTitle": "刪除 {name}？",
+      "deleteDescription": "{path} 及其中的所有內容將被永久刪除。需要時可用套件管理工具重新建立",
+      "deleteSummary": "預計釋放",
+      "deleteNote": "只會刪除環境資料夾，不會動到你的專案檔案",
+      "toolManagedNote": "此環境由工具管理，需要時可能會被重新建立",
+      "notices": {
+        "removed": "已刪除 {name}，釋放了 {size}",
+        "notFound": "{name} 已不存在",
+        "notAnEnvironment": "{name} 不是虛擬環境，已保留",
+        "outsideScope": "{name} 位於 MangoDisk 管理的資料夾之外，已保留",
+        "unexpectedContents": "{name} 包含虛擬環境不會建立的檔案（如專案檔案），已保留",
+        "failed": "{name} 未能完全刪除。請關閉正在使用它的程式後重試"
+      }
+    },
+    "scan": "掃描",
+    "removing": "正在移除…"
+  },
+  "openFileHolders": {
+    "title": "開啟的檔案",
+    "subtitle": "檢視哪些應用程式讓檔案保持開啟，或找出佔用檔案、資料夾或磁碟區的程式",
+    "pathLabel": "路徑",
+    "pathPlaceholder": "選填：要尋找的檔案、資料夾或磁碟區",
+    "chooseFolder": "選擇資料夾",
+    "find": "尋找",
+    "searching": "正在尋找…",
+    "emptyTitle": "沒有程序佔用此路徑",
+    "emptyDescription": "你能檢查的程序中沒有開啟它的",
+    "visibilityNotice": "僅列出你帳號下的程序。其他使用者或系統的程序也可能開啟了檔案",
+    "pid": "PID {pid}",
+    "openFiles": "開啟的檔案：{count}",
+    "close": "關閉",
+    "forceClose": "強制關閉",
+    "confirmTitle": "關閉 {name}？",
+    "confirmDescription": "MangoDisk 會先請求應用程式結束，讓它能儲存工作",
+    "forceConfirmTitle": "強制關閉 {name}？",
+    "forceConfirmDescription": "程序會立即結束，未儲存的資料可能遺失",
+    "closed": "程序已停止",
+    "stillRunning": "程序仍在執行，可以強制關閉",
+    "searchAgain": "重新尋找",
+    "idleTitle": "檢視哪些應用程式讓檔案保持開啟",
+    "idleDescription": "尋找會列出所有開啟了檔案的應用程式，以及它們的程序和所佔用的檔案。輸入路徑則只尋找佔用該路徑的程式",
+    "emptyAllTitle": "沒有找到開啟的檔案",
+    "emptyAllDescription": "可檢查的程序中沒有開啟檔案的程序",
+    "summary": "{applications} 個應用程式 · {processes} 個程序 · {files} 個開啟的檔案",
+    "holdingPath": "佔用 {path}",
+    "processCount": "{count} 個程序",
+    "moreFiles": "另有 {count} 個",
+    "helperBadge": "輔助程序"
+  },
+  "staleAgentSessions": {
+    "title": "代理工作階段",
+    "subtitle": "找出被遺忘的 AI 代理工作階段及其 MCP 伺服器，它們仍在背景佔用記憶體",
+    "scan": "掃描",
+    "rescan": "重新掃描",
+    "scanning": "正在掃描…",
+    "idleTitle": "尋找被遺忘的代理工作階段",
+    "idleDescription": "MangoDisk 會尋找閒置數天的 Claude、Codex、Gemini、Aider 等工作階段以及 MCP 伺服器",
+    "emptyTitle": "沒有被遺忘的工作階段",
+    "emptyDescription": "沒有在 App 之外閒置超過 3 天的代理工作階段",
+    "unsupportedTitle": "此系統無法使用",
+    "unsupportedDescription": "代理工作階段偵測僅支援 macOS",
+    "criteriaNotice": "僅列出已執行至少 3 天、掃描期間處於閒置且未在任何 App（包括終端機 App）下執行的工作階段",
+    "summary": "{sessions} 個工作階段 · {processes} 個處理程序 · {memory}",
+    "age": "已執行 {days} 天",
+    "children": "{count} 個子處理程序",
+    "pid": "PID {pid}",
+    "terminate": "結束工作階段",
+    "confirmTitle": "結束此工作階段？",
+    "confirmDescription": "MangoDisk 會先要求子處理程序、再要求其餘共 {count} 個處理程序停止，未停止的將被強制結束。其中未儲存的工作會遺失",
+    "resultCompleted": "工作階段已停止",
+    "resultPartial": "部分處理程序仍在執行",
+    "kind": {
+      "claude": "Claude",
+      "codex": "Codex",
+      "gemini": "Gemini",
+      "aider": "Aider",
+      "opencode": "OpenCode",
+      "cursorAgent": "Cursor Agent",
+      "mcpServer": "MCP 伺服器"
+    },
+    "outcome": {
+      "terminated": "已停止",
+      "killed": "已強制結束",
+      "alreadyExited": "已不存在",
+      "identityChanged": "已略過：該處理程序 ID 現屬於其他處理程序",
+      "failed": "無法停止",
+      "stillRunning": "仍在執行"
+    }
+  },
+  "memoryAnalysis": {
+    "title": "記憶體",
+    "subtitle": "檢視是什麼佔用了記憶體，以及該關閉哪些應用程式",
+    "refresh": "重新整理",
+    "analyzing": "正在分析記憶體…",
+    "idleTitle": "找出佔用記憶體的程式",
+    "idleDescription": "MangoDisk 會測量記憶體的去向，並依用量對應用程式排序，包括系統已壓縮或轉移到磁碟的記憶體",
+    "analyze": "分析記憶體",
+    "barLabel": "記憶體使用情況",
+    "categories": {
+      "application": "App 記憶體",
+      "wired": "核心記憶體",
+      "compressed": "已壓縮",
+      "cached": "快取的檔案",
+      "free": "閒置"
+    },
+    "categoryHints": {
+      "application": "正在執行的應用程式佔用的記憶體",
+      "wired": "無法壓縮或轉移到磁碟的系統記憶體",
+      "compressed": "為騰出空間而壓縮的非使用中記憶體；應用程式被喚醒時會消耗 CPU",
+      "cached": "為提速而保留的最近使用檔案；需要空間時會釋放",
+      "free": "未使用的記憶體"
+    },
+    "pressure": {
+      "label": "記憶體壓力",
+      "normal": "正常",
+      "warning": "偏高",
+      "critical": "嚴重"
+    },
+    "swap": "交換空間：已用 {used}，共 {total}",
+    "findings": {
+      "pressureCritical": "記憶體壓力已達嚴重等級。請關閉下方用量最大的應用程式，以免變慢",
+      "pressureWarning": "記憶體壓力偏高。關閉下方用量最大的應用程式之一會有幫助",
+      "swapInUse": "有 {size} 的記憶體內容被轉移到磁碟（交換）。系統需要讀回時，應用程式會變慢",
+      "heavyCompression": "有 {size} 的記憶體被壓縮。你的應用程式持有的資料超過了記憶體容量"
+    },
+    "consumersTitle": "依記憶體用量排序的應用程式",
+    "metricFootprint": "記憶體佔用量",
+    "metricResident": "駐留記憶體",
+    "footprintHint": "佔用量包含系統已壓縮或轉移到磁碟的記憶體，因此總和可能超過實體記憶體。請用它來比較應用程式",
+    "noConsumers": "沒有應用程式回報記憶體用量",
+    "moreProcesses": "另有 {count} 個較小的程序",
+    "approximateHint": "部分程序不允許讀取其佔用量，因此改用駐留大小 (≈)",
+    "pid": "PID {pid}"
   }
 }

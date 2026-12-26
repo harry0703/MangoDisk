@@ -76,7 +76,9 @@ export const CLEANUP_RULE_IDS = {
   aiModelTensorFlowHub: 'special.ai-model-tensorflow-hub',
   aiModelWhisper: 'special.ai-model-whisper',
   dockerBuildCache: 'special.docker-build-cache',
+  gitLinkedWorktrees: 'special.git-linked-worktrees',
   macosUniversalBinaries: 'special.macos-universal-binaries',
+  timeMachineLocalSnapshots: 'special.time-machine-local-snapshots',
   windowsRecycleBin: 'special.windows-recycle-bin',
   windowsPreviousInstallations: 'special.windows-previous-installations',
 } as const;
@@ -99,12 +101,23 @@ export type CleanupResultGroup = (typeof CLEANUP_RESULT_GROUP_IDS)[keyof typeof 
 export type ScanItemStatus =
   'found' | 'clean' | 'notApplicable' | 'requiresClose' | 'reviewOnly' | 'excluded' | 'limited' | 'requiresElevation';
 
+export type CleanupWorktreeState =
+  'merged' | 'stale' | 'dirty' | 'untracked' | 'locked' | 'unpushed' | 'notOnRemote' | 'localSecrets' | 'unknown';
+
+/** Added in scan schema 1.14: repository and branch context of a linked Git worktree row. */
+export interface CleanupWorktreeDetail {
+  repository: string;
+  branch: string | null;
+  state: CleanupWorktreeState;
+}
+
 export interface CleanupSourceDetail {
   path: string;
   bytes: number;
   fileCount: number;
   modifiedAtMs: number | null;
-  blockReason: 'requiresClose' | 'incompleteMeasurement' | null;
+  blockReason: 'requiresClose' | 'incompleteMeasurement' | 'reviewOnly' | null;
+  worktree?: CleanupWorktreeDetail;
 }
 
 export type CleanupSourceSelectionMode = 'include' | 'exclude';

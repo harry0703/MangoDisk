@@ -183,7 +183,7 @@ pub(super) fn is_linked_checkout(path: &Path) -> bool {
     linked_checkout_admin(path).is_some()
 }
 
-fn linked_checkout_admin(path: &Path) -> Option<PathBuf> {
+pub(super) fn linked_checkout_admin(path: &Path) -> Option<PathBuf> {
     let pointer = small_file(&path.join(".git"))?;
     let gitdir = pointer.trim().strip_prefix("gitdir: ")?;
     let admin = path.join(gitdir);

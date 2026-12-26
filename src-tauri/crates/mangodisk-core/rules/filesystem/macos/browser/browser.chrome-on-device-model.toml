@@ -1,0 +1,37 @@
+id = "browser.chrome-on-device-model"
+schema_version = 3
+rule_version = 1
+platform = "macos"
+category = "browser"
+risk = "recoverable"
+default_selected = false
+recommended_selected = false
+required_stopped_processes = ["Google Chrome"]
+
+[[applicability]]
+kind = "anyOf"
+items = [
+  { kind = "applicationInstalled", identifiers = ["com.google.Chrome", "Google Chrome"] },
+  { kind = "anyRootExists" },
+]
+
+# Chrome downloads this on-device AI model component by itself. Profiles,
+# bookmarks, passwords, and extensions are outside the root. Chrome downloads
+# the model again unless the optimization-guide-on-device-model flag is disabled.
+[[roots]]
+template = "${application_support}/Google/Chrome/OptGuideOnDeviceModel"
+verified_rebuildable = true
+
+[matcher]
+kind = "all"
+
+[execution]
+kind = "deleteWholeRoot"
+requires_app_close = true
+
+[verification]
+lifecycle = "verified"
+evidence = "OptGuideOnDeviceModel is the component directory Chrome fills with its downloaded on-device model; Chrome fetches it again on demand. Profiles and user data live in separate profile directories"
+verified_at = "2026-12-03"
+verified_platform = "macos"
+references = ["https://developer.chrome.com/docs/ai/understand-built-in-model-management"]

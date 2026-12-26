@@ -93,7 +93,15 @@ pub async fn resident_save_preferences(
 }
 
 #[tauri::command]
-pub async fn resident_open_panel(app: tauri::AppHandle) -> CommandResult<()> {
+pub async fn resident_open_panel(
+    app: tauri::AppHandle,
+    page: Option<resident::panel_page::PanelPage>,
+) -> CommandResult<()> {
+    // The page is selected through the native notification path so an already
+    // mounted panel switches tabs instead of reusing its previous selection.
+    if let Some(page) = page {
+        resident::panel::select_page(&app, page);
+    }
     into_command_result("resident_open_panel", resident::panel::open(&app))
 }
 

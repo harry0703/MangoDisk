@@ -937,6 +937,7 @@ fn scan_rule(
             file_count: candidate.file_count,
             modified_at_ms: candidate.modified_at_ms,
             block_reason: None,
+            worktree: None,
         }],
         source_count: 1,
         sources_truncated: false,

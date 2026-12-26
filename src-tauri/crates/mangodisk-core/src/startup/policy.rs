@@ -1,5 +1,6 @@
 use std::path::Path;
 
+use super::models::StartupOrphanReason;
 use mangodisk_platform::{
     PlatformStartupArtifact, PlatformStartupControlCapability, PlatformStartupDiagnosticCode,
     PlatformStartupSourceKind,
@@ -11,7 +12,12 @@ use mangodisk_platform::{
 pub(super) fn supports_removal(artifact: &PlatformStartupArtifact) -> bool {
     match artifact.source_kind {
         PlatformStartupSourceKind::LaunchAgent | PlatformStartupSourceKind::LaunchDaemon => {
-            has_extension(artifact, "plist")
+            // A stray file is deliberately not a property list, so its diagnostic is the proof that
+            // the platform inspected it and allows the same bounded deletion flow.
+            (has_extension(artifact, "plist")
+                || artifact
+                    .diagnostics
+                    .contains(&PlatformStartupDiagnosticCode::StrayFile))
                 && matches!(
                     artifact.control_capability,
                     PlatformStartupControlCapability::Toggleable
@@ -53,13 +59,38 @@ pub(super) fn supports_removal(artifact: &PlatformStartupArtifact) -> bool {
 /// Returns whether a removable startup configuration points to a missing target. This narrower
 /// signal powers the leftover filter and bulk cleanup; it does not limit an explicit row deletion.
 pub(super) fn is_removable_orphan(artifact: &PlatformStartupArtifact) -> bool {
-    if !artifact
-        .diagnostics
-        .contains(&PlatformStartupDiagnosticCode::MissingTarget)
-    {
-        return false;
+    let leftover = [
+        PlatformStartupDiagnosticCode::MissingTarget,
+        PlatformStartupDiagnosticCode::MissingApplication,
+        PlatformStartupDiagnosticCode::BrokenLink,
+        PlatformStartupDiagnosticCode::StrayFile,
+    ]
+    .iter()
+    .any(|code| artifact.diagnostics.contains(code));
+    leftover && supports_removal(artifact)
+}
+
+/// Explains why a launchd item is a leftover. Only launchd items carry the typed reason; other
+/// providers keep their own missing-target presentation.
+pub(super) fn orphan_reason(artifact: &PlatformStartupArtifact) -> Option<StartupOrphanReason> {
+    if !matches!(
+        artifact.source_kind,
+        PlatformStartupSourceKind::LaunchAgent | PlatformStartupSourceKind::LaunchDaemon
+    ) {
+        return None;
     }
-    supports_removal(artifact)
+    let has = |code| artifact.diagnostics.contains(&code);
+    if has(PlatformStartupDiagnosticCode::BrokenLink) {
+        Some(StartupOrphanReason::BrokenPlistLink)
+    } else if has(PlatformStartupDiagnosticCode::StrayFile) {
+        Some(StartupOrphanReason::StrayFile)
+    } else if has(PlatformStartupDiagnosticCode::MissingTarget) {
+        Some(StartupOrphanReason::MissingExecutable)
+    } else if has(PlatformStartupDiagnosticCode::MissingApplication) {
+        Some(StartupOrphanReason::MissingApplication)
+    } else {
+        None
+    }
 }
 
 fn has_extension(artifact: &PlatformStartupArtifact, expected: &str) -> bool {

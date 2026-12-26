@@ -30,7 +30,16 @@ export type StartupSummarySource =
   | 'unavailable';
 export type StartupTargetKind = 'executable' | 'application' | 'script' | 'service' | 'task' | 'other' | 'unknown';
 export type StartupDiagnosticCode =
-  'accessDenied' | 'invalidData' | 'missingIdentity' | 'missingTarget' | 'stateUnavailable' | 'unsupportedFormat';
+  | 'accessDenied'
+  | 'invalidData'
+  | 'missingIdentity'
+  | 'missingTarget'
+  | 'missingApplication'
+  | 'brokenLink'
+  | 'strayFile'
+  | 'stateUnavailable'
+  | 'unsupportedFormat';
+export type StartupOrphanReason = 'missingExecutable' | 'missingApplication' | 'brokenPlistLink' | 'strayFile';
 export type StartupCoverageStatus = 'complete' | 'partial' | 'unavailable' | 'failed' | 'cancelled';
 export type StartupCoverageReason =
   | 'accessDenied'
@@ -74,6 +83,7 @@ export interface StartupArtifact {
   diagnostics: StartupDiagnosticCode[];
   removalSupported: boolean;
   removableOrphan: boolean;
+  orphanReason: StartupOrphanReason | null;
 }
 
 export interface StartupOwnerGroup {

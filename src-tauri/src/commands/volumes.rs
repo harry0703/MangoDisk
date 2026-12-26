@@ -1,4 +1,8 @@
-use mangodisk_core::VolumeInfo;
+use std::sync::Arc;
+
+use tauri::Manager;
+
+use mangodisk_core::{DiskSpaceHistory, DiskSpaceSample, VolumeInfo};
 use mangodisk_platform::{current_platform, Platform};
 
 use super::error::{run_blocking, CommandResult};
@@ -30,4 +34,12 @@ pub async fn list_disks() -> CommandResult<Vec<VolumeInfo>> {
             .map(|volumes| volumes.into_iter().map(VolumeInfo::from).collect())
     })
     .await
+}
+
+/// Samples are recorded by the resident sampler; an unavailable history is an empty chart.
+#[tauri::command]
+pub fn list_disk_space_samples(app: tauri::AppHandle, since_ms: u64) -> Vec<DiskSpaceSample> {
+    app.try_state::<Arc<DiskSpaceHistory>>()
+        .map(|history| history.list_since(since_ms))
+        .unwrap_or_default()
 }

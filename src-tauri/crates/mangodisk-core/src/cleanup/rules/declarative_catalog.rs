@@ -382,6 +382,7 @@ fn required_environment_path(name: &str) -> Result<PathBuf, String> {
 fn matcher(source: DeclarativeMatcherSource) -> MatcherSpec {
     match source {
         DeclarativeMatcherSource::All => MatcherSpec::All,
+        DeclarativeMatcherSource::FileOnly => MatcherSpec::FileOnly,
         DeclarativeMatcherSource::NameEquals { values } => MatcherSpec::NameEquals(values),
         DeclarativeMatcherSource::NameGlob { values } => MatcherSpec::NameGlob(values),
         DeclarativeMatcherSource::ExtensionIn { values } => MatcherSpec::ExtensionIn(values),

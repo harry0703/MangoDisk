@@ -106,6 +106,7 @@
     }
   },
   "navigation": {
+    "overview": "概要",
     "system-optimization": "システム最適化",
     "system-maintenance": "システムメンテナンス",
     "cleanup": "ディープクリーン",
@@ -116,7 +117,11 @@
     "privacy": "プライバシークリーンアップ",
     "startup": "スタートアップ項目",
     "history": "操作履歴",
-    "settings": "設定"
+    "settings": "設定",
+    "developer-environments": "開発環境",
+    "open-file-holders": "開いているファイル",
+    "memory-analysis": "メモリ",
+    "stale-agent-sessions": "エージェントセッション"
   },
   "fullDiskAccessGuidance": {
     "summary": "アクセス権限を確認",
@@ -298,6 +303,69 @@
     "privacy": "プライバシーとセキュリティ",
     "system": "システムツール"
   },
+  "overviewPage": {
+    "title": "概要",
+    "memory": "RAM",
+    "deviceStatus": {
+      "title": "デバイスの状態",
+      "openPanel": "システムモニターを開く",
+      "cpuTemperature": "CPU温度",
+      "read": "読み取り",
+      "write": "書き込み",
+      "showDetails": "詳細を表示: {metric}"
+    },
+    "deviceInformation": {
+      "title": "デバイス情報",
+      "name": "名前",
+      "model": "モデル",
+      "system": "システム",
+      "uptime": "稼働時間",
+      "cores": "{count} コア",
+      "threads": "{count} スレッド",
+      "uptimeDays": "{count}日",
+      "uptimeHours": "{count}時間",
+      "uptimeMinutes": "{count}分"
+    },
+    "cleanup": {
+      "title": "容量のクリーンアップ",
+      "hint": "この数値は、このセッションでの直近のディープクリーンアップのスキャン結果です。実際に解放される容量はクリーンアップの結果によって異なります",
+      "about": "この数値について",
+      "recommended": "推奨クリーンアップ",
+      "notChecked": "未チェック",
+      "checkedAt": "{volume} · チェック日時: {time}",
+      "checkAndClean": "チェックしてクリーンアップ",
+      "scan": "スキャン",
+      "rescan": "再スキャン"
+    },
+    "disk": {
+      "title": "ディスク容量",
+      "free": "空き容量",
+      "total": "合計 {size}",
+      "used": "使用済み {size}",
+      "analysis": "容量分析"
+    },
+    "history": {
+      "title": "履歴",
+      "cleanups": "クリーンアップ",
+      "diskSpace": "ディスク容量",
+      "period": "期間",
+      "days": "{count}日",
+      "openHistory": "履歴",
+      "removed": "削除したデータ",
+      "cleanupCount": "クリーンアップ: {count}回",
+      "cleanupChart": "日別の削除データ量",
+      "emptyCleanups": "過去{days}日間のクリーンアップ記録はありません",
+      "emptyCleanupsHint": "MangoDiskで実行したクリーンアップがここに表示されます",
+      "available": "空き",
+      "lessOverPeriod": "期間中に{size}減少",
+      "moreOverPeriod": "期間中に{size}増加",
+      "unchanged": "期間中の変化なし",
+      "diskSpaceChart": "空き容量の推移",
+      "emptyDisk": "データがまだ足りません",
+      "emptyDiskHint": "MangoDiskは起動中に空き容量を記録します。2回の測定後にグラフが表示されます",
+      "loading": "読み込み中…"
+    }
+  },
   "systemMaintenance": {
     "title": "システムメンテナンス",
     "scanning": "メンテナンス項目を確認中",
@@ -435,6 +503,10 @@
       "macos_maintenance_dns-cache": {
         "name": "DNS キャッシュを更新",
         "description": "古い名前解決情報を削除し、Web サイトを開けない、またはネットワークサービスに接続できない問題を解消します"
+      },
+      "macos_maintenance_time-machine-snapshots": {
+        "name": "古い Time Machine ローカルスナップショットを削除",
+        "description": "macOS が自動で削減できず、数百 GB を占有することがある 24 時間より古いローカルスナップショットを削除します。管理者の承認が必要です。Time Machine ディスク上のバックアップは残ります"
       },
       "windows_maintenance_system-integrity": {
         "name": "Windows システムファイルを修復",
@@ -1564,7 +1636,19 @@
       "missingIdentity": "プログラムの識別情報がありません",
       "missingTarget": "対象ファイルがありません",
       "stateUnavailable": "現在の状態を取得できません",
-      "unsupportedFormat": "この設定形式はサポートされていません"
+      "unsupportedFormat": "この設定形式はサポートされていません",
+      "missingApplication": "この項目の所属アプリはインストールされていません",
+      "brokenLink": "設定が壊れたリンクです",
+      "strayFile": "launchd の設定ファイルではありません"
+    },
+    "leftover": {
+      "badge": "残骸",
+      "reasons": {
+        "missingExecutable": "この項目が起動するプログラムは存在しません",
+        "missingApplication": "この項目の所属アプリはインストールされていません",
+        "brokenPlistLink": "このプロパティリストは存在しないファイルへのリンクです",
+        "strayFile": "このファイルは launchd の設定ではなく、読み込まれません"
+      }
     },
     "change": {
       "serviceAccessDenied": "一部のサービスの変更がシステムに拒否されました。管理者の承認でもアクセス制限を解除できない場合があります",
@@ -1907,6 +1991,20 @@
     "applicationComponentCount": "最適化できる項目はありません | {count} 項目を最適化できます | {count} 項目を最適化できます",
     "sourceRequiresClose": "クリーンアップ前にアプリを閉じてください",
     "sourceAccessLimited": "完全に読み取れず、除外されました",
+    "worktree": {
+      "detachedHead": "デタッチされた HEAD",
+      "states": {
+        "merged": "マージ済み: 変更なしでリモートブランチに反映済み",
+        "stale": "フォルダが存在しません。エントリを整理できます",
+        "dirty": "コミットされていない変更があります",
+        "untracked": "未追跡のファイルがあります",
+        "locked": "ロック中",
+        "unpushed": "アップストリームにプッシュされていないコミットがあります",
+        "notOnRemote": "コミットがどのリモートブランチにもありません",
+        "localSecrets": "機密情報やデータを含む可能性のある無視されたローカルファイルがあります",
+        "unknown": "確認できませんでした"
+      }
+    },
     "sourceFiles": "{count} ファイル",
     "sourceModified": "更新日時 {time}",
     "aggregateOnlyDetails": "クリーンアップの範囲、項目数、合計サイズのみ利用可能です。個別のファイルは一覧表示できません",
@@ -3163,6 +3261,21 @@
         "description": "Google Updaterからダウンロードされた拡張機能の更新および一時インストールファイル。",
         "impact": "アプリケーションはアンインストールされません。更新コンテンツは再度ダウンロードされる場合があります。"
       },
+      "system.old-installers": {
+        "name": "ダウンロード内の古いインストーラー",
+        "description": "「ダウンロード」フォルダ直下にある、7日以上変更されていないインストーラーファイル（.dmg、.pkg、.exe、.apk など）。",
+        "impact": "ファイルは完全に削除されます。先に一覧を確認してください。インストーラーは通常、再ダウンロードできます。サブフォルダとその他のファイルは保持されます。"
+      },
+      "app.squirrel-shipit-cache": {
+        "name": "アプリのアップデート一時キャッシュ",
+        "description": "VS Code、Element、Figma、Claude など Electron アプリがダウンロード済みのアップデートパッケージ（Squirrel ShipIt フォルダ）。",
+        "impact": "アプリは引き続き動作し、必要に応じてアップデートを再ダウンロードします。"
+      },
+      "app.termius-updater-cache": {
+        "name": "Termius アップデートキャッシュ",
+        "description": "ダウンロード済みの Termius アップデートインストーラー。",
+        "impact": "ホスト、キー、保管庫のデータは保持されます。必要に応じてアップデートが再ダウンロードされます。"
+      },
       "app.electron-cache": {
         "name": "デスクトップアプリキャッシュ",
         "description": "一般的なデスクトップアプリからの一時表示データおよびログ。",
@@ -3272,6 +3385,11 @@
         "name": "Chrome オフラインキャッシュ",
         "description": "Chrome が高速化またはオフライン使用のために保存したウェブサイトデータ。",
         "impact": "パスワード、履歴、ブックマークは保持されます。いくつかのサイトではオフラインコンテンツが再度ダウンロードされる場合があります。"
+      },
+      "browser.chrome-on-device-model": {
+        "name": "Chrome のオンデバイス AI モデル",
+        "description": "Chrome が内蔵 AI 機能のためにダウンロードする言語モデル。",
+        "impact": "chrome://flags#optimization-guide-on-device-model を無効にしない限り、機能が必要とするときに Chrome がモデルを再ダウンロードします。プロファイル、ブックマーク、パスワードは保持されます。先に Chrome を終了してください。"
       },
       "browser.brave-origin-cache": {
         "name": "Brave Origin のキャッシュ",
@@ -3493,6 +3611,16 @@
         "description": "Android 開発ツールによって生成される再作成可能なユーザーキャッシュ。",
         "impact": "プロジェクト、SDK、およびエミュレーターは保持されます。開発ツールは必要なデータを再生成します。"
       },
+      "dev.android-emulator-devices": {
+        "name": "Android エミュレータのデバイス",
+        "description": "Android Studio で作成した仮想デバイスと、そのエミュレータのディスクイメージ。",
+        "impact": "選択した仮想デバイス内のすべて（インストール済みアプリ、アカウント、スナップショット）が失われます。デバイスは作り直せますが、データは復元できません。先に Android Studio とエミュレータを終了してください。"
+      },
+      "dev.android-system-images": {
+        "name": "Android エミュレータのシステムイメージ",
+        "description": "Android SDK Manager でダウンロードしたエミュレータのシステムイメージ。",
+        "impact": "削除したイメージを使う仮想デバイスは、SDK Manager で再ダウンロードするまで起動できません。プラットフォーム、ビルドツール、ライセンスは保持されます。"
+      },
       "dev.package-manager-cache": {
         "name": "パッケージマネージャーキャッシュ",
         "description": "Composer、Deno、および vcpkg によって保存されたダウンロード済みパッケージ。",
@@ -3683,6 +3811,11 @@
         "description": "Godotによって生成されるインポートデータおよびエディターキャッシュ。",
         "impact": "プロジェクトのアセットおよび設定は保持されます。Godotはリソースを再インポートします。"
       },
+      "project.final-cut-pro-generated-files": {
+        "name": "Final Cut Pro のレンダリングファイルと解析ファイル",
+        "description": "Final Cut Pro ライブラリのイベント内にある、レンダリングファイルとオプティカルフローや手ぶれ補正データなどの解析ファイル。",
+        "impact": "オリジナルメディア、トランスコードメディア、プロキシメディア、プロジェクト、ライブラリは保持されます。Final Cut Pro は必要に応じてクリップを再レンダリング・再解析しますが、時間がかかることがあります。各ライブラリを確認し、先に Final Cut Pro を終了してください。この項目は自動では選択されません。"
+      },
       "project.elixir-build-artifacts": {
         "name": "Elixir ビルド成果物",
         "description": "Mixの出力および言語サービスのキャッシュ。",
@@ -3733,6 +3866,11 @@
         "description": "Dockerが未使用およびイメージと共有されていないと報告するビルドキャッシュ。",
         "impact": "イメージ、コンテナ、ネットワーク、およびボリュームは保持されます。後のビルドではキャッシュをダウンロードまたは再生成する場合があります。"
       },
+      "special.time-machine-local-snapshots": {
+        "name": "Time Machine ローカルスナップショット",
+        "description": "この Mac にある 24 時間より古い Time Machine ローカルスナップショットです。サイズは削除可能な領域の推定値で、他の解放可能なデータを含む場合があります。",
+        "impact": "ここでは選択できません。スナップショットはシステムメンテナンスで管理者の承認を得て削除されます。Time Machine ディスク上のバックアップは残ります。"
+      },
       "special.conda-cache": {
         "name": "Condaダウンロードキャッシュ",
         "description": "Condaによって報告されたダウンロード済みパッケージおよび一時データ。",
@@ -3747,6 +3885,16 @@
         "name": "追加のRustツールチェーン",
         "description": "デフォルト、アクティブ、オーバーライド、または検出されたプロジェクト構成によって必要とされないインストール済みのRustバージョン。",
         "impact": "選択されたバージョンのみがrustupを通じてアンインストールされます。まだ必要なプロジェクトは再度ダウンロードする必要があります。"
+      },
+      "special.nvm-node-versions": {
+        "name": "nvm の古い Node.js バージョン",
+        "description": "nvm でインストールした Node.js のうち、default エイリアスが指すもの以外のバージョン。",
+        "impact": "選択したバージョンだけが削除されます。.nvmrc などで削除したバージョンを必要とするプロジェクトは、nvm install で再インストールする必要があります。クリーンアップ前に一覧を確認してください。"
+      },
+      "special.git-linked-worktrees": {
+        "name": "マージ済みの Git ワークツリー",
+        "description": "コミットされていない変更がなく、コミットがすでにリモートブランチにある Git リポジトリの追加作業フォルダ（Claude Code、Codex、git worktree が作成）。フォルダがすでに存在しないエントリも表示されます。",
+        "impact": "選択したワークツリーのみが git worktree remove で削除されます。ブランチとメインのリポジトリは保持されます。削除されたワークツリー内の無視ファイル（ローカルの .env など）は削除されます。変更・ロック・未プッシュのコミットがあるワークツリーは確認専用で表示されます。古いエントリを削除すると、同じリポジトリの他の古いエントリも削除されます。"
       },
       "special.dropbox-cache": {
         "name": "Dropbox一時キャッシュ",
@@ -4719,5 +4867,207 @@
     "viewFiles": "未削除のファイルを表示",
     "retryHint": "アクセス権やファイルを使用中のアプリを確認し、必要に応じて再スキャンしてください",
     "removedSummary": "{removed} 項目を削除 · {size} を解放"
+  },
+  "developerEnvironments": {
+    "title": "開発環境",
+    "subtitle": "このコンピュータにインストールされている Homebrew パッケージと Python 仮想環境を確認します",
+    "rescan": "再スキャン",
+    "scanning": "スキャン中…",
+    "tabs": {
+      "homebrew": "Homebrew",
+      "python": "Python 環境"
+    },
+    "summary": "{count} 件 · {size}",
+    "homebrew": {
+      "unsupportedTitle": "Homebrew がインストールされていません",
+      "unsupportedDescription": "このコンピュータに Homebrew の Cellar または Caskroom が見つかりません",
+      "emptyTitle": "パッケージがありません",
+      "emptyDescription": "Homebrew にインストール済みのパッケージはありません",
+      "kinds": {
+        "formula": "Formula",
+        "cask": "Cask"
+      },
+      "roles": {
+        "requested": "自分でインストール",
+        "dependency": "依存パッケージ",
+        "unusedDependency": "未使用の依存パッケージ"
+      },
+      "requiredBy": "必要としているパッケージ ({count})",
+      "versions": "バージョン：{versions}",
+      "installedAt": "{date} にインストール",
+      "hint": "アンインストールは Homebrew で実行されます。他のパッケージが必要としている場合、brew は削除を拒否します。コマンドをコピーしてターミナルで実行することもできます",
+      "idleTitle": "Homebrew パッケージを確認",
+      "idleDescription": "スキャンすると、インストール済みパッケージ、依存関係、削除できるものが一覧表示されます",
+      "dependsOn": "依存先 ({count})",
+      "dependsOnCount": "依存先 {count} 件",
+      "requiredByCount": "必要としているパッケージ {count} 件",
+      "noRelations": "なし",
+      "blocked": "先に {names} をアンインストールしてください。このパッケージを必要としています",
+      "uninstall": "アンインストール",
+      "uninstallTitle": "{name} をアンインストールしますか？",
+      "uninstallDescription": "Homebrew がこのコンピュータからパッケージを削除します。この操作は元に戻せません",
+      "uninstallSummary": "解放される容量の目安",
+      "formulaNote": "このパッケージだけが必要としていたパッケージはインストールされたまま残り、未使用の依存関係として表示されます",
+      "caskNote": "一部の cask には管理者パスワードが必要です。Homebrew が完了できない場合は、コピーしたコマンドをターミナルで実行してください",
+      "notices": {
+        "removed": "{name} をアンインストールし、{size} を解放しました",
+        "notInstalled": "{name} はすでにアンインストールされています",
+        "stillRequired": "{names} が必要としているため、{name} はアンインストールされませんでした",
+        "stillInstalled": "Homebrew は終了しましたが、{name} はまだインストールされています",
+        "failed": "Homebrew で {name} をアンインストールできませんでした。コマンドをコピーしてターミナルで実行すると理由を確認できます"
+      }
+    },
+    "python": {
+      "emptyTitle": "仮想環境が見つかりません",
+      "emptyDescription": "ホームフォルダに pyvenv.cfg が見つかりませんでした",
+      "incomplete": "サイズまたは時間の上限に達したため、検索を途中で終了しました。一部の環境が表示されていない可能性があります",
+      "flags": {
+        "interpreterMissing": "Python が見つかりません",
+        "homeRoot": "ホーム直下",
+        "noProject": "近くにプロジェクトなし",
+        "toolManaged": "ツールが管理",
+        "systemSitePackages": "システムパッケージを使用"
+      },
+      "version": "Python {version}",
+      "files": "{count} ファイル",
+      "createdAt": "{date} に作成",
+      "reveal": "ファイルマネージャで表示",
+      "hint": "プロジェクトがない環境やホームフォルダ直下の環境は、不要であるか、誤ってグローバルにインストールされた可能性が高いです",
+      "idleTitle": "Python 環境を探す",
+      "idleDescription": "ホームフォルダをスキャンして、忘れられた環境や壊れた環境を含む Python 仮想環境を探します",
+      "delete": "削除",
+      "deleteTitle": "{name} を削除しますか？",
+      "deleteDescription": "{path} とその中身がすべて完全に削除されます。再び必要になったら、パッケージマネージャーで作り直してください",
+      "deleteSummary": "解放される容量の目安",
+      "deleteNote": "削除されるのは環境フォルダのみで、プロジェクトのファイルには触れません",
+      "toolManagedNote": "この環境はツールが管理しており、必要に応じて再作成される場合があります",
+      "notices": {
+        "removed": "{name} を削除し、{size} を解放しました",
+        "notFound": "{name} はすでに存在しません",
+        "notAnEnvironment": "{name} は仮想環境ではないため、そのまま残しました",
+        "outsideScope": "{name} は MangoDisk が管理するフォルダの外にあるため、そのまま残しました",
+        "unexpectedContents": "{name} には、プロジェクトのファイルなど仮想環境が作成しないファイルが含まれているため、そのまま残しました",
+        "failed": "{name} を完全には削除できませんでした。使用しているプログラムを閉じてからやり直してください"
+      }
+    },
+    "scan": "スキャン",
+    "removing": "削除中…"
+  },
+  "openFileHolders": {
+    "title": "開いているファイル",
+    "subtitle": "ファイルを開いたままにしているアプリを確認し、ファイル・フォルダ・ボリュームを使用中のものを探します",
+    "pathLabel": "パス",
+    "pathPlaceholder": "任意: 探したいファイル、フォルダ、ボリューム",
+    "chooseFolder": "フォルダを選択",
+    "find": "検索",
+    "searching": "検索中…",
+    "emptyTitle": "このパスを使用しているプロセスはありません",
+    "emptyDescription": "確認できるプロセスの中に、これを開いているものはありません",
+    "visibilityNotice": "表示されるのはあなたのアカウントのプロセスのみです。他のユーザーやシステムのプロセスがファイルを開いている可能性もあります",
+    "pid": "PID {pid}",
+    "openFiles": "開いているファイル：{count}",
+    "close": "閉じる",
+    "forceClose": "強制終了",
+    "confirmTitle": "{name} を閉じますか？",
+    "confirmDescription": "MangoDisk はまずアプリに終了を依頼し、作業を保存できるようにします",
+    "forceConfirmTitle": "{name} を強制終了しますか？",
+    "forceConfirmDescription": "プロセスは直ちに終了し、未保存のデータは失われる可能性があります",
+    "closed": "プロセスが停止しました",
+    "stillRunning": "プロセスはまだ実行中です。強制終了できます",
+    "searchAgain": "再検索",
+    "idleTitle": "ファイルを開いているアプリを確認",
+    "idleDescription": "検索すると、ファイルを開いているすべてのアプリと、そのプロセスや開いているファイルが表示されます。パスを入力すると、それを使用中のものだけを探せます",
+    "emptyAllTitle": "開いているファイルはありません",
+    "emptyAllDescription": "確認できるプロセスにファイルを開いているものはありません",
+    "summary": "アプリ {applications} 件 · プロセス {processes} 件 · 開いているファイル {files} 件",
+    "holdingPath": "{path} を使用中",
+    "processCount": "{count} プロセス",
+    "moreFiles": "他 {count} 件",
+    "helperBadge": "ヘルパー"
+  },
+  "staleAgentSessions": {
+    "title": "エージェントセッション",
+    "subtitle": "バックグラウンドでメモリを使い続ける、忘れられた AI エージェントのセッションと MCP サーバーを探します",
+    "scan": "スキャン",
+    "rescan": "再スキャン",
+    "scanning": "スキャン中…",
+    "idleTitle": "忘れられたエージェントセッションを探す",
+    "idleDescription": "数日間アイドル状態の Claude、Codex、Gemini、Aider などのセッションと MCP サーバーを探します",
+    "emptyTitle": "忘れられたセッションはありません",
+    "emptyDescription": "アプリ外で 3 日以上アイドル状態のエージェントセッションはありません",
+    "unsupportedTitle": "このシステムでは利用できません",
+    "unsupportedDescription": "エージェントセッションの検出は macOS でのみ利用できます",
+    "criteriaNotice": "3 日以上経過し、スキャン中にアイドルで、ターミナルアプリを含むどのアプリの下でも動作していないセッションのみ表示します",
+    "summary": "{sessions} セッション · {processes} プロセス · {memory}",
+    "age": "{days} 日経過",
+    "children": "子プロセス {count} 個",
+    "pid": "PID {pid}",
+    "terminate": "セッションを終了",
+    "confirmTitle": "このセッションを終了しますか？",
+    "confirmDescription": "MangoDisk は子プロセスから順に {count} 個のプロセスへ停止を要求し、停止しないものは強制終了します。保存されていない作業は失われます",
+    "resultCompleted": "セッションを停止しました",
+    "resultPartial": "一部のプロセスがまだ実行中です",
+    "kind": {
+      "claude": "Claude",
+      "codex": "Codex",
+      "gemini": "Gemini",
+      "aider": "Aider",
+      "opencode": "OpenCode",
+      "cursorAgent": "Cursor Agent",
+      "mcpServer": "MCP サーバー"
+    },
+    "outcome": {
+      "terminated": "停止しました",
+      "killed": "強制終了しました",
+      "alreadyExited": "すでに終了しています",
+      "identityChanged": "スキップ: このプロセス ID は別のプロセスのものになっています",
+      "failed": "停止できませんでした",
+      "stillRunning": "実行中"
+    }
+  },
+  "memoryAnalysis": {
+    "title": "メモリ",
+    "subtitle": "RAM を使っているものと、終了すべきアプリを確認します",
+    "refresh": "更新",
+    "analyzing": "メモリを分析中…",
+    "idleTitle": "メモリを使っているものを調べる",
+    "idleDescription": "MangoDisk はメモリの内訳を調べ、システムが圧縮またはディスクへ退避したメモリも含めて、使用量の多いアプリ順に表示します",
+    "analyze": "メモリを分析",
+    "barLabel": "メモリの使われ方",
+    "categories": {
+      "application": "アプリのメモリ",
+      "wired": "ワイヤードメモリ",
+      "compressed": "圧縮",
+      "cached": "キャッシュされたファイル",
+      "free": "空き"
+    },
+    "categoryHints": {
+      "application": "実行中のアプリが確保しているメモリ",
+      "wired": "圧縮やディスクへの退避ができないシステムメモリ",
+      "compressed": "空きを作るために圧縮された非アクティブなメモリ。アプリが復帰するときに CPU を使います",
+      "cached": "高速化のため保持されている最近使ったファイル。必要になると解放されます",
+      "free": "使われていないメモリ"
+    },
+    "pressure": {
+      "label": "メモリプレッシャー",
+      "normal": "正常",
+      "warning": "高め",
+      "critical": "危険"
+    },
+    "swap": "スワップ: {used} / {total}",
+    "findings": {
+      "pressureCritical": "メモリプレッシャーが危険な状態です。動作が遅くなる前に、下の大きなアプリを終了してください",
+      "pressureWarning": "メモリプレッシャーが高めです。下の大きなアプリを終了すると改善します",
+      "swapInUse": "{size} 分のメモリ内容がディスクに退避されています (スワップ)。読み戻す際にアプリの動作が遅く感じられます",
+      "heavyCompression": "{size} のメモリが圧縮されています。アプリが RAM に収まらない量のデータを保持しています"
+    },
+    "consumersTitle": "メモリ使用量順のアプリ",
+    "metricFootprint": "メモリフットプリント",
+    "metricResident": "常駐メモリ",
+    "footprintHint": "フットプリントにはシステムが圧縮またはディスクへ退避したメモリも含まれるため、合計が RAM を超えることがあります。アプリの順位付けにお使いください",
+    "noConsumers": "メモリ使用量を報告したアプリはありません",
+    "moreProcesses": "他の小さなプロセス {count} 件",
+    "approximateHint": "一部のプロセスはフットプリントを読み取れないため、常駐サイズを使用しています (≈)",
+    "pid": "PID {pid}"
   }
 }

@@ -57,6 +57,17 @@ impl BundleIndex {
         Self { applications }
     }
 
+    /// Returns whether an application with this bundle identifier is installed anywhere
+    /// LaunchServices knows about. The scan-scoped index only covers the standard application
+    /// folders, so a miss alone would wrongly orphan updaters whose app lives elsewhere (for
+    /// example under `/Library/Application Support`).
+    pub(super) fn has_application(&self, bundle_identifier: &str) -> bool {
+        self.applications
+            .iter()
+            .any(|application| application.bundle_identifier == bundle_identifier)
+            || launch_services_has_application(bundle_identifier)
+    }
+
     pub(super) fn resolve_owner(
         &self,
         label: Option<&str>,
@@ -74,6 +85,19 @@ impl BundleIndex {
         };
         Some(owner(application, confidence))
     }
+}
+
+fn launch_services_has_application(bundle_identifier: &str) -> bool {
+    use objc2_app_kit::NSWorkspace;
+    use objc2_foundation::NSString;
+
+    let identifier = NSString::from_str(bundle_identifier);
+    NSWorkspace::sharedWorkspace()
+        .URLForApplicationWithBundleIdentifier(&identifier)
+        .and_then(|url| url.path())
+        // LaunchServices can keep a registration for a bundle that was deleted without an
+        // uninstaller; only a bundle that still exists proves the application is installed.
+        .is_some_and(|path| std::path::Path::new(&path.to_string()).exists())
 }
 
 fn application_from_metadata(path: PathBuf, metadata: &Dictionary) -> Option<InstalledApplication> {

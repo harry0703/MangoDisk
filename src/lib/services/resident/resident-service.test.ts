@@ -74,6 +74,11 @@ describe('resident desktop protocol', () => {
     expect(invoke).toHaveBeenCalledWith(command);
   });
 
+  it('opens the panel on a selected tab only when one is requested', async () => {
+    await ResidentService.openPanel('gpu');
+    expect(invoke).toHaveBeenLastCalledWith('resident_open_panel', { page: 'gpu' });
+  });
+
   it('passes typed preferences and navigation without accepting process names or paths', async () => {
     const preferences = { ...preferencesFixture(), enabled: false };
     await ResidentService.savePreferences(preferences);

@@ -115,6 +115,15 @@ impl SourceScope {
         }
     }
 
+    /// True only when the user named this path in an include-mode selection. Cleaners use it to
+    /// report a named source that is no longer eligible instead of silently dropping it.
+    pub(crate) fn explicitly_includes(&self, source_path: &Path) -> bool {
+        self.mode == CleanupSourceSelectionMode::Include
+            && self
+                .path_identity_keys
+                .contains(&current_platform().path_identity_key(source_path))
+    }
+
     /// Rejects stale or fabricated source paths before a cleaner uses the
     /// selection. The scan summary is only presentation data; live discovery
     /// remains the authority for every destructive operation.

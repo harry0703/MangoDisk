@@ -49,6 +49,10 @@
   font-size: 13px;
 }
 
+.startup-leftover-badge {
+  width: fit-content;
+}
+
 .startup-source-slot {
   display: flex;
   min-width: 0;

@@ -1,7 +1,8 @@
 use std::{path::Path, time::Duration};
 
+use super::time_machine_snapshots::{administrator_delete_command, remaining_snapshots};
 use crate::{
-    run_controlled_command, ControlledCommandError, ControlledCommandLimits,
+    macos_local_snapshots, run_controlled_command, ControlledCommandError, ControlledCommandLimits,
     ControlledEnvironmentPolicy, ControlledExecutable, PlatformCancellation, PlatformError,
     PlatformErrorCode, PlatformResult, PlatformSystemMaintenanceCompletion,
     PlatformSystemMaintenanceDiagnosticCode, PlatformSystemMaintenanceExecution,
@@ -20,6 +21,7 @@ const USER_PERMISSIONS: &str = "macos.maintenance.user-permissions";
 const LEGACY_OVERRIDES: &str = "macos.maintenance.legacy-overrides";
 const STARTUP_DISK: &str = "macos.maintenance.startup-disk";
 const DNS_CACHE: &str = "macos.maintenance.dns-cache";
+const TIME_MACHINE_SNAPSHOTS: &str = "macos.maintenance.time-machine-snapshots";
 const ADMIN_SUCCESS_RESPONSE: &str = "mangodisk-maintenance-v1:success";
 const ADMIN_ERROR_RESPONSE_PREFIX: &str = "mangodisk-maintenance-v1:error:";
 const USER_CANCELLED_APPLESCRIPT_ERROR: i32 = -128;
@@ -35,6 +37,7 @@ const SUPPORTED_TASKS: &[&str] = &[
     LEGACY_OVERRIDES,
     STARTUP_DISK,
     DNS_CACHE,
+    TIME_MACHINE_SNAPSHOTS,
 ];
 
 const DEFAULT_LIMITS: ControlledCommandLimits = ControlledCommandLimits {
@@ -128,6 +131,7 @@ pub(crate) fn scan(
                     && Path::new("/usr/bin/killall").is_file(),
                 true,
             ),
+            TIME_MACHINE_SNAPSHOTS => scan_time_machine_snapshots(cancellation),
             _ => unreachable!("validated maintenance identifier"),
         });
     }
@@ -299,7 +303,53 @@ pub(crate) fn execute(
             )?;
             Ok(execution(task_id, true, true, false, false))
         }
+        TIME_MACHINE_SNAPSHOTS => {
+            progress(PlatformSystemMaintenanceProgress::phase(
+                PlatformSystemMaintenancePhase::Preparing,
+            ));
+            // The scan result may be stale: list again and keep only snapshots that are still
+            // older than 24 hours right now.
+            let targets = macos_local_snapshots(&|| cancellation.is_cancelled())?.eligible;
+            let Some(command) = administrator_delete_command(&targets) else {
+                return Ok(execution(task_id, false, true, false, false));
+            };
+            run_administrator_command(&command, authorization_prompt, cancellation, LONG_LIMITS)?;
+            progress(PlatformSystemMaintenanceProgress::phase(
+                PlatformSystemMaintenancePhase::Verifying,
+            ));
+            // The shell reports only the last exit status, so success is defined by a fresh
+            // listing, not by the administrator command's result.
+            let after = macos_local_snapshots(&|| false)
+                .map_err(PlatformError::with_possible_side_effects)?;
+            let remaining = remaining_snapshots(&targets, &after.eligible);
+            if !remaining.is_empty() {
+                log::warn!(
+                    "macos_time_machine_snapshots_remaining requested={} remaining={}",
+                    targets.len(),
+                    remaining.len()
+                );
+                return Err(PlatformError::operation_failed(
+                    "local snapshots remain after the administrator command",
+                )
+                .with_possible_side_effects());
+            }
+            Ok(execution(task_id, true, true, false, false))
+        }
         _ => unreachable!("validated maintenance identifier"),
+    }
+}
+
+fn scan_time_machine_snapshots(
+    cancellation: &PlatformCancellation,
+) -> PlatformSystemMaintenanceState {
+    match macos_local_snapshots(&|| cancellation.is_cancelled()) {
+        Ok(snapshots) if snapshots.eligible.is_empty() => healthy(TIME_MACHINE_SNAPSHOTS, true),
+        Ok(_) => available(TIME_MACHINE_SNAPSHOTS, true),
+        Err(_) => unavailable(
+            TIME_MACHINE_SNAPSHOTS,
+            true,
+            PlatformSystemMaintenanceDiagnosticCode::CheckFailed,
+        ),
     }
 }
 

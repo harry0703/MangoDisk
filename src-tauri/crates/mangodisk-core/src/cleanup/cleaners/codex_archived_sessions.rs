@@ -270,6 +270,7 @@ fn candidate_rule(candidates: Vec<ArchivedSessionCandidate>, elapsed_ms: u64) ->
             file_count: 1,
             modified_at_ms: candidate.modified_at_ms,
             block_reason: None,
+            worktree: None,
         })
         .collect::<Vec<_>>();
     ScanRuleResult {

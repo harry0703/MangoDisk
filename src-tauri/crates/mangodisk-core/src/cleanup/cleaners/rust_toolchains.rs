@@ -557,6 +557,7 @@ fn candidate_rule(candidates: Vec<ToolchainCandidate>, elapsed_ms: u64) -> ScanR
             modified_at_ms: None,
             block_reason: (!candidate.complete)
                 .then_some(CleanupSourceBlockReason::IncompleteMeasurement),
+            worktree: None,
         })
         .collect();
     ScanRuleResult {

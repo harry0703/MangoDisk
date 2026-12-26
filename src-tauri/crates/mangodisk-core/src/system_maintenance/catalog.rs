@@ -24,6 +24,8 @@ pub(super) enum MaintenanceResource {
     ShellCache,
     #[cfg(target_os = "macos")]
     StartupDisk,
+    #[cfg(target_os = "macos")]
+    LocalSnapshots,
     #[cfg(windows)]
     Store,
     #[cfg(windows)]
@@ -145,6 +147,14 @@ const DEFINITIONS: &[MaintenanceDefinition] = &[
         false,
         5,
         &[MaintenanceResource::Network],
+    ),
+    task(
+        "macos.maintenance.time-machine-snapshots",
+        SystemMaintenanceCategory::SystemRepair,
+        SystemMaintenanceRiskLevel::Caution,
+        false,
+        30,
+        &[MaintenanceResource::LocalSnapshots],
     ),
 ];
 

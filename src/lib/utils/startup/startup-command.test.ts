@@ -29,6 +29,7 @@ function artifact(arguments_: string[]): StartupArtifact {
     diagnostics: [],
     removalSupported: false,
     removableOrphan: false,
+    orphanReason: null,
   };
 }
 

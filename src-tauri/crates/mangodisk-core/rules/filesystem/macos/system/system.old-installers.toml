@@ -1,0 +1,38 @@
+# Installer images and packages left in Downloads after installation. Only
+# top-level regular files with an installer extension that have not changed for
+# more than seven days are matched. Subfolders, archives, and other document
+# types are never selected. These are user files, so the rule is recoverable and
+# never selected by default.
+id = "system.old-installers"
+schema_version = 3
+rule_version = 1
+platform = "macos"
+category = "system"
+risk = "recoverable"
+default_selected = false
+required_stopped_processes = []
+
+[[applicability]]
+kind = "anyRootExists"
+
+[[roots]]
+template = "${home}/Downloads"
+
+[matcher]
+kind = "allOf"
+items = [
+  { kind = "fileOnly" },
+  { kind = "olderThan", days = 7 },
+  { kind = "extensionIn", values = ["dmg", "pkg", "mpkg", "xip", "exe", "msi", "apk", "appimage"] },
+  { kind = "maxDepth", depth = 1 },
+]
+
+[execution]
+kind = "deleteMatchingContents"
+requires_app_close = false
+
+[verification]
+lifecycle = "verified"
+evidence = "Matches only regular files directly in Downloads with installer extensions (dmg, pkg, mpkg, xip, exe, msi, apk, appimage) older than seven days; subfolders, documents, archives and recent files are excluded"
+verified_at = "2026-12-01"
+verified_platform = "macos"

@@ -68,8 +68,9 @@ export class ResidentService {
   static setAutostart(enabled: boolean): Promise<void> {
     return invoke('resident_set_autostart', { enabled });
   }
-  static openPanel(): Promise<void> {
-    return invoke('resident_open_panel');
+  /** Opens the tray panel, optionally on a specific tab; omitting `page` keeps its current tab. */
+  static openPanel(page?: ResidentPanelPage): Promise<void> {
+    return page ? invoke('resident_open_panel', { page }) : invoke('resident_open_panel');
   }
   static panelReady(): Promise<void> {
     return invoke('resident_panel_ready');

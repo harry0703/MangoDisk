@@ -33,7 +33,7 @@ interface AppState {
 
 export const useAppStore = defineStore('app', {
   state: (): AppState => ({
-    currentPage: PAGE_IDS.cleanup,
+    currentPage: PAGE_IDS.overview,
     disk: null,
     disks: [],
     diskRevision: 0,

@@ -26,6 +26,7 @@ import {
   CLEANUP_RULE_IDS,
   type CleanupResultGroup,
   type CleanupSourceSelection,
+  type CleanupWorktreeDetail,
   type PresentedScanRuleResult,
 } from '@/lib/models/cleanup/cleanup';
 import { ICON_NAMES } from '@/lib/models/presentation/ui';
@@ -36,7 +37,7 @@ import * as PathUtils from '@/lib/utils/filesystem/path';
 import * as RenderBatchUtils from '@/lib/utils/presentation/render-batch';
 
 import { applicationLeftoverGroupSelection, groupApplicationLeftovers } from '../application-leftover-groups';
-import { hasCleanupRuleDetails, isAggregateOnlyCleanupRule } from '../cleanup-rule-details';
+import { hasCleanupRuleDetails, isAggregateOnlyCleanupRule, worktreeRepositoryHeading } from '../cleanup-rule-details';
 import { cleanupGroupIcon, cleanupRuleIcon } from '../cleanup-rule-icon';
 import { buildCleanupResultCategories, type CleanupResultCategory } from '../cleanup-result-categories';
 import MdAiAction from '@/layouts/components/md-ai-action.vue';
@@ -186,6 +187,12 @@ function sourceSelected(ruleId: string, path: string): boolean {
 
 function sourceBlockReason(reason: PresentedScanRuleResult['sources'][number]['blockReason']): string {
   return reason === 'requiresClose' ? t('cleanup.sourceRequiresClose') : t('cleanup.sourceAccessLimited');
+}
+
+function worktreeSourceDetail(worktree: CleanupWorktreeDetail): string {
+  return [worktree.branch ?? t('cleanup.worktree.detachedHead'), t(`cleanup.worktree.states.${worktree.state}`)].join(
+    ' · '
+  );
 }
 
 function selectedBytes(rule: PresentedScanRuleResult): number {
@@ -702,59 +709,67 @@ watch(
                   <span>{{ t('cleanup.aggregateOnlyDetails') }}</span>
                 </p>
               </div>
-              <MdResultTableRow
-                v-for="source in visibleRuleSources(row.rule)"
-                :key="source.path"
-                class="source-row"
-                :class="{ 'with-artwork': isUniversalBinaryRule(row.rule) }"
-                :data-selected="sourceSelected(row.rule.ruleId, source.path)"
-              >
-                <MdResultCheckbox
-                  :checked="
-                    CleanupRuleSelectionUtils.sourceSelectable(row.rule, source) &&
-                    sourceSelected(row.rule.ruleId, source.path)
-                  "
-                  :disabled="busy || !CleanupRuleSelectionUtils.sourceSelectable(row.rule, source)"
-                  :aria-label="t('cleanup.selectSource', { path: source.path })"
-                  @update:checked="emit('toggleSource', row.rule.ruleId, source.path)"
-                />
-                <MdApplicationIcon
-                  v-if="isUniversalBinaryRule(row.rule)"
-                  :src="applicationIcons.get(source.path)"
-                  :size="38"
-                  :artwork-size="34"
-                  @error="handleApplicationIconError(source.path)"
-                />
-                <span class="source-primary">
-                  <span class="source-main">
-                    <MdMiddleEllipsis :text="PathUtils.display(source.path)" :tail-length="22" />
-                    <small>
-                      {{
-                        t('cleanup.sourceFiles', { count: FormatService.integer(source.fileCount) }, source.fileCount)
-                      }}
-                      <template v-if="source.modifiedAtMs">
-                        ·
+              <template v-for="(source, sourceIndex) in visibleRuleSources(row.rule)" :key="source.path">
+                <p v-if="worktreeRepositoryHeading(row.rule.sources, sourceIndex)" class="source-group-heading">
+                  <MdIcon :name="ICON_NAMES.brandGit" :size="13" />
+                  <MdMiddleEllipsis
+                    :text="PathUtils.display(worktreeRepositoryHeading(row.rule.sources, sourceIndex) ?? '')"
+                    :tail-length="22"
+                  />
+                </p>
+                <MdResultTableRow
+                  class="source-row"
+                  :class="{ 'with-artwork': isUniversalBinaryRule(row.rule) }"
+                  :data-selected="sourceSelected(row.rule.ruleId, source.path)"
+                >
+                  <MdResultCheckbox
+                    :checked="
+                      CleanupRuleSelectionUtils.sourceSelectable(row.rule, source) &&
+                      sourceSelected(row.rule.ruleId, source.path)
+                    "
+                    :disabled="busy || !CleanupRuleSelectionUtils.sourceSelectable(row.rule, source)"
+                    :aria-label="t('cleanup.selectSource', { path: source.path })"
+                    @update:checked="emit('toggleSource', row.rule.ruleId, source.path)"
+                  />
+                  <MdApplicationIcon
+                    v-if="isUniversalBinaryRule(row.rule)"
+                    :src="applicationIcons.get(source.path)"
+                    :size="38"
+                    :artwork-size="34"
+                    @error="handleApplicationIconError(source.path)"
+                  />
+                  <span class="source-primary">
+                    <span class="source-main">
+                      <MdMiddleEllipsis :text="PathUtils.display(source.path)" :tail-length="22" />
+                      <small v-if="source.worktree">{{ worktreeSourceDetail(source.worktree) }}</small>
+                      <small v-else>
                         {{
-                          t('cleanup.sourceModified', {
-                            time: FormatService.dateTime(source.modifiedAtMs, locale),
-                          })
-                        }}</template
+                          t('cleanup.sourceFiles', { count: FormatService.integer(source.fileCount) }, source.fileCount)
+                        }}
+                        <template v-if="source.modifiedAtMs">
+                          ·
+                          {{
+                            t('cleanup.sourceModified', {
+                              time: FormatService.dateTime(source.modifiedAtMs, locale),
+                            })
+                          }}</template
+                        >
+                        <template v-if="source.blockReason"> · {{ sourceBlockReason(source.blockReason) }}</template>
+                      </small>
+                    </span>
+                    <span class="source-actions">
+                      <MdIconAction
+                        variant="ghost"
+                        :label="t('common.showInFileManager')"
+                        @click="emit('open', source.path)"
                       >
-                      <template v-if="source.blockReason"> · {{ sourceBlockReason(source.blockReason) }}</template>
-                    </small>
+                        <MdIcon :name="ICON_NAMES.folder" :size="16" />
+                      </MdIconAction>
+                    </span>
                   </span>
-                  <span class="source-actions">
-                    <MdIconAction
-                      variant="ghost"
-                      :label="t('common.showInFileManager')"
-                      @click="emit('open', source.path)"
-                    >
-                      <MdIcon :name="ICON_NAMES.folder" :size="16" />
-                    </MdIconAction>
-                  </span>
-                </span>
-                <strong class="md-result-primary">{{ ByteSizeService.bytes(source.bytes) }}</strong>
-              </MdResultTableRow>
+                  <strong class="md-result-primary">{{ ByteSizeService.bytes(source.bytes) }}</strong>
+                </MdResultTableRow>
+              </template>
               <template v-if="remainingRuleSourceCount(row.rule)" #footer>
                 <MdLoadMoreButton
                   :remaining-label="

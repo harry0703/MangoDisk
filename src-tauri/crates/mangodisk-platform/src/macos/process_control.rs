@@ -1,7 +1,5 @@
 use std::{
     collections::{HashMap, HashSet},
-    ffi::OsStr,
-    os::unix::ffi::OsStrExt,
     path::{Path, PathBuf},
     thread,
     time::{Duration, Instant},
@@ -26,11 +24,55 @@ const FORCE_CLOSE_TIMEOUT: Duration = Duration::from_secs(2);
 const CLOSE_QUIESCENCE_INTERVAL: Duration = Duration::from_millis(500);
 const CLOSE_POLL_INTERVAL: Duration = Duration::from_millis(100);
 
+/// Kernel start time of a process. A reused PID always reports a different value.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(super) struct ProcessStartTime {
+    seconds: u64,
+    microseconds: u64,
+}
+
+impl ProcessStartTime {
+    pub(super) const fn as_micros(self) -> u64 {
+        self.seconds
+            .saturating_mul(1_000_000)
+            .saturating_add(self.microseconds)
+    }
+
+    pub(super) const fn from_parts(seconds: u64, microseconds: u64) -> Self {
+        Self {
+            seconds,
+            microseconds,
+        }
+    }
+
+    pub(super) const fn from_micros(micros: u64) -> Self {
+        Self {
+            seconds: micros / 1_000_000,
+            microseconds: micros % 1_000_000,
+        }
+    }
+}
+
+/// Result of signalling one exact process instance.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(super) enum VerifiedSignalOutcome {
+    Delivered,
+    /// The PID no longer exists.
+    NotRunning,
+    /// The PID now belongs to a different process; nothing was signalled.
+    IdentityChanged,
+    /// Ownership or self-protection rules forbid signalling this PID.
+    Refused,
+    Failed,
+}
+
 #[derive(Debug, Clone)]
 struct ProcessInstance {
     pid: i32,
     executable_path: PathBuf,
     display_name: String,
+    /// Captured when the process is matched; `None` fails the signal guard closed.
+    start_time: Option<ProcessStartTime>,
 }
 
 pub(super) fn close(
@@ -74,6 +116,12 @@ pub(super) fn close_many(
         .map(|(target, error)| {
             if error.is_none() {
                 matching_processes_in_snapshot(target, &initial_snapshot)
+                    .into_iter()
+                    .map(|process| ProcessInstance {
+                        start_time: process_start_time(process.pid),
+                        ..process
+                    })
+                    .collect()
             } else {
                 Vec::new()
             }
@@ -222,12 +270,97 @@ fn request_close(process: &ProcessInstance, mode: ApplicationProcessCloseMode) -
     })
 }
 
+/// Guards against PID reuse between the snapshot and the signal.
+///
+/// The check compares the kernel start time instead of the executable path:
+/// `ps` reports the path the process was launched with, while `proc_pidpath`
+/// reports the live image. They legitimately differ when an application
+/// runs from a staged updater copy that was later removed, and a path check
+/// would then permanently refuse to close that process.
 fn can_signal_process(process: &ProcessInstance) -> bool {
-    process_owned_by_current_user(process.pid)
-        && process.pid > 0
-        && process.pid != std::process::id() as i32
-        && current_executable_path(process.pid)
-            .is_some_and(|path| normalize_path(&path) == normalize_path(&process.executable_path))
+    identity_allows_signal(process.pid, process.start_time)
+}
+
+fn identity_allows_signal(pid: i32, expected: Option<ProcessStartTime>) -> bool {
+    process_owned_by_current_user(pid)
+        && pid > 0
+        && pid != std::process::id() as i32
+        && expected.is_some()
+        && process_start_time(pid) == expected
+}
+
+/// Signals `pid` only while it is still the exact instance that was inspected.
+///
+/// Callers pass the start time captured when the process was selected, so a PID
+/// reused after the selection is reported as `IdentityChanged` and never signalled.
+pub(super) fn signal_verified(
+    pid: i32,
+    expected: ProcessStartTime,
+    signal: libc::c_int,
+) -> VerifiedSignalOutcome {
+    match process_start_time(pid) {
+        None => return VerifiedSignalOutcome::NotRunning,
+        Some(live) if live != expected => return VerifiedSignalOutcome::IdentityChanged,
+        Some(_) => {}
+    }
+    if !identity_allows_signal(pid, Some(expected)) {
+        return VerifiedSignalOutcome::Refused;
+    }
+    let accepted = unsafe { libc::kill(pid, signal) == 0 };
+    log::info!(
+        "macos_process_signal pid={pid} signal={signal} accepted={accepted} error={}",
+        if accepted {
+            String::new()
+        } else {
+            crate::diagnostics::text(&format!("{:?}", std::io::Error::last_os_error()))
+        }
+    );
+    if accepted {
+        VerifiedSignalOutcome::Delivered
+    } else {
+        VerifiedSignalOutcome::Failed
+    }
+}
+
+/// True while the exact process instance exists and is not an unreaped zombie.
+pub(super) fn is_live_instance(pid: i32, expected: ProcessStartTime) -> bool {
+    // SAFETY: `proc_bsdinfo` is plain data and the kernel writes at most `size` bytes.
+    let mut info: libc::proc_bsdinfo = unsafe { std::mem::zeroed() };
+    let size = std::mem::size_of::<libc::proc_bsdinfo>() as libc::c_int;
+    let written = unsafe {
+        libc::proc_pidinfo(
+            pid,
+            libc::PROC_PIDTBSDINFO,
+            0,
+            (&mut info as *mut libc::proc_bsdinfo).cast(),
+            size,
+        )
+    };
+    const ZOMBIE: u32 = 5;
+    written == size
+        && info.pbi_status != ZOMBIE
+        && info.pbi_start_tvsec == expected.seconds
+        && info.pbi_start_tvusec == expected.microseconds
+}
+
+pub(super) fn process_start_time(pid: i32) -> Option<ProcessStartTime> {
+    // SAFETY: `proc_bsdinfo` is plain data, so the zeroed value is valid, and
+    // the kernel writes at most `size` bytes into it.
+    let mut info: libc::proc_bsdinfo = unsafe { std::mem::zeroed() };
+    let size = std::mem::size_of::<libc::proc_bsdinfo>() as libc::c_int;
+    let written = unsafe {
+        libc::proc_pidinfo(
+            pid,
+            libc::PROC_PIDTBSDINFO,
+            0,
+            (&mut info as *mut libc::proc_bsdinfo).cast(),
+            size,
+        )
+    };
+    (written == size).then_some(ProcessStartTime {
+        seconds: info.pbi_start_tvsec,
+        microseconds: info.pbi_start_tvusec,
+    })
 }
 
 fn process_owned_by_current_user(pid: i32) -> bool {
@@ -310,22 +443,6 @@ fn snapshot_error_results(
         .collect()
 }
 
-fn current_executable_path(pid: i32) -> Option<PathBuf> {
-    let mut buffer = vec![0_u8; libc::PROC_PIDPATHINFO_MAXSIZE as usize];
-    let length = unsafe {
-        libc::proc_pidpath(
-            pid,
-            buffer.as_mut_ptr().cast(),
-            libc::PROC_PIDPATHINFO_MAXSIZE as u32,
-        )
-    };
-    if length <= 0 {
-        return None;
-    }
-    buffer.truncate(length as usize);
-    Some(PathBuf::from(OsStr::from_bytes(&buffer)))
-}
-
 fn process_matches_path(process: &ProcessInstance, target_path: &Path) -> bool {
     let executable = normalize_path(&process.executable_path);
     if executable == target_path {
@@ -393,6 +510,7 @@ fn parse_process_line(line: &str) -> Option<ProcessInstance> {
         pid,
         executable_path,
         display_name,
+        start_time: None,
     })
 }
 
@@ -425,6 +543,15 @@ mod tests {
 
     static PROCESS_CLOSE_TEST_LOCK: Mutex<()> = Mutex::new(());
 
+    fn instance(pid: i32, start_time: Option<ProcessStartTime>) -> ProcessInstance {
+        ProcessInstance {
+            pid,
+            executable_path: PathBuf::from("/Applications/Test.app/Contents/MacOS/Test"),
+            display_name: "Test".to_owned(),
+            start_time,
+        }
+    }
+
     #[test]
     fn ownership_checks_accept_current_user_and_fail_closed_for_missing_processes() {
         assert!(process_owned_by_current_user(std::process::id() as i32));
@@ -433,16 +560,36 @@ mod tests {
     }
 
     #[test]
-    fn refuses_self_and_stale_executable_identity() {
-        let mut process = ProcessInstance {
-            pid: std::process::id() as i32,
-            executable_path: std::env::current_exe().unwrap(),
-            display_name: "test".to_owned(),
+    fn refuses_self_and_unverifiable_identity() {
+        let own = std::process::id() as i32;
+        assert!(!can_signal_process(&instance(own, process_start_time(own))));
+        let parent = unsafe { libc::getppid() };
+        assert!(
+            !can_signal_process(&instance(parent, None)),
+            "a process without a captured start time must fail closed"
+        );
+    }
+
+    #[test]
+    fn start_time_guard_accepts_the_live_process_and_rejects_a_reused_pid() {
+        let parent = unsafe { libc::getppid() };
+        let start = process_start_time(parent).expect("the parent process should be inspectable");
+        assert!(can_signal_process(&instance(parent, Some(start))));
+        let reused = ProcessStartTime {
+            seconds: start.seconds.wrapping_add(1),
+            ..start
         };
-        assert!(!can_signal_process(&process));
-        process.pid = unsafe { libc::getppid() };
+        assert!(!can_signal_process(&instance(parent, Some(reused))));
+    }
+
+    #[test]
+    fn stale_launch_path_does_not_block_a_live_process() {
+        // Regression: an updater-staged copy leaves `ps` reporting a path that
+        // differs from the live image, which used to veto every close request.
+        let parent = unsafe { libc::getppid() };
+        let mut process = instance(parent, process_start_time(parent));
         process.executable_path = PathBuf::from("/nonexistent/changed-executable");
-        assert!(!can_signal_process(&process));
+        assert!(can_signal_process(&process));
     }
 
     #[test]
@@ -460,6 +607,7 @@ mod tests {
             pid: 42,
             executable_path: PathBuf::from("/Applications/WPS Office.app/Contents/MacOS/wpsoffice"),
             display_name: "wpsoffice".to_string(),
+            start_time: None,
         };
         assert!(process_matches_path(
             &process,
@@ -473,6 +621,7 @@ mod tests {
             pid: 42,
             executable_path: PathBuf::from("/Applications/Other.app/Contents/MacOS/SharedHelper"),
             display_name: "SharedHelper".to_string(),
+            start_time: None,
         }];
         let target = ApplicationProcessTarget {
             executable_names: vec!["SharedHelper".to_string()],
@@ -492,6 +641,7 @@ mod tests {
                 "/System/Applications/Podcasts.app/Contents/XPCServices/PodcastSync.xpc/Contents/MacOS/PodcastSync",
             ),
             display_name: "PodcastSync".to_string(),
+            start_time: None,
         }];
         let target = ApplicationProcessTarget {
             executable_names: vec!["Podcasts".to_string()],
@@ -513,6 +663,7 @@ mod tests {
                 "/Applications/Podcasts Utility.app/Contents/MacOS/Podcasts Utility",
             ),
             display_name: "Podcasts Utility".to_string(),
+            start_time: None,
         }];
         let target = ApplicationProcessTarget {
             executable_names: vec!["Podcasts".to_string()],

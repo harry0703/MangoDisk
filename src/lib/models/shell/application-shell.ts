@@ -58,6 +58,7 @@ export const PROJECT_LINKS = {
 } as const;
 
 export const PAGE_IDS = {
+  overview: 'overview',
   systemOptimization: 'system-optimization',
   systemMaintenance: 'system-maintenance',
   cleanup: 'cleanup',
@@ -67,6 +68,10 @@ export const PAGE_IDS = {
   applicationUninstall: 'application-uninstall',
   privacy: 'privacy',
   startup: 'startup',
+  developerEnvironments: 'developer-environments',
+  openFileHolders: 'open-file-holders',
+  memoryAnalysis: 'memory-analysis',
+  staleAgentSessions: 'stale-agent-sessions',
   history: 'history',
   settings: 'settings',
 } as const;
@@ -79,14 +84,25 @@ const LINUX_UNAVAILABLE_PAGES: ReadonlySet<PageId> = new Set([
   PAGE_IDS.systemOptimization,
 ]);
 
+/** Pages backed by a macOS-only platform adapter (`lsof`, process table). */
+const MACOS_ONLY_PAGES: ReadonlySet<PageId> = new Set([PAGE_IDS.openFileHolders, PAGE_IDS.staleAgentSessions]);
+
 /**
  * Keeps navigation aligned with capabilities that have an actual platform
  * implementation. Programmatic navigation uses the same boundary so tray and
  * window events cannot expose a non-functional workspace.
  */
 export function isPageAvailableOnPlatform(page: PageId, platform: string): boolean {
+  if (MACOS_ONLY_PAGES.has(page)) return platform === 'macos';
   return platform !== 'linux' || !LINUX_UNAVAILABLE_PAGES.has(page);
 }
+
+/** The home page stands above the titled groups and has no group heading. */
+export const OVERVIEW_NAV_GROUP = {
+  id: 'overview',
+  titleKey: null,
+  items: [{ id: PAGE_IDS.overview, icon: ICON_NAMES.home }],
+} as const;
 
 export const PRIMARY_NAV_GROUPS = [
   {
@@ -110,6 +126,10 @@ export const PRIMARY_NAV_GROUPS = [
     items: [
       { id: PAGE_IDS.applicationUninstall, icon: ICON_NAMES.uninstall },
       { id: PAGE_IDS.startup, icon: ICON_NAMES.startup },
+      { id: PAGE_IDS.developerEnvironments, icon: ICON_NAMES.package },
+      { id: PAGE_IDS.openFileHolders, icon: ICON_NAMES.fileSearch },
+      { id: PAGE_IDS.memoryAnalysis, icon: ICON_NAMES.memory },
+      { id: PAGE_IDS.staleAgentSessions, icon: ICON_NAMES.process },
       { id: PAGE_IDS.systemOptimization, icon: ICON_NAMES.systemOptimization },
       { id: PAGE_IDS.systemMaintenance, icon: ICON_NAMES.systemMaintenance },
     ],

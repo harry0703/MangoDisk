@@ -1,0 +1,31 @@
+# Termius stores its downloaded auto-update packages here. Hosts, keys, and
+# vault data live elsewhere.
+id = "app.termius-updater-cache"
+schema_version = 3
+rule_version = 1
+platform = "macos"
+category = "application"
+risk = "safe"
+default_selected = false
+recommended_selected = true
+required_stopped_processes = []
+
+[[applicability]]
+kind = "anyRootExists"
+
+[[roots]]
+template = "${user_library}/Caches/termius-updater"
+
+[matcher]
+kind = "all"
+
+[execution]
+kind = "deleteMatchingContents"
+requires_app_close = false
+
+[verification]
+lifecycle = "verified"
+evidence = "The termius-updater directory under Library/Caches holds downloaded update installers that are fetched again; Termius hosts, keys and vault data are outside the selected root"
+verified_at = "2026-12-01"
+verified_platform = "macos"
+references = ["https://www.electron.build/auto-update"]

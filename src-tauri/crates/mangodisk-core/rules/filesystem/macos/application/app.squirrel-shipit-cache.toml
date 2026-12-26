@@ -1,0 +1,51 @@
+# Squirrel.Mac (Electron auto-update) stages already-downloaded update packages
+# in ~/Library/Caches/<bundle-id>.ShipIt. The updater re-downloads the package
+# when it is missing. Roots are explicit because a child-directory root cannot
+# match a name suffix. Application data and settings are excluded.
+id = "app.squirrel-shipit-cache"
+schema_version = 3
+rule_version = 1
+platform = "macos"
+category = "application"
+risk = "safe"
+default_selected = false
+recommended_selected = true
+required_stopped_processes = []
+
+[[applicability]]
+kind = "anyRootExists"
+
+[[roots]]
+template = "${user_library}/Caches/com.microsoft.VSCode.ShipIt"
+
+[[roots]]
+template = "${user_library}/Caches/com.microsoft.VSCodeInsiders.ShipIt"
+
+[[roots]]
+template = "${user_library}/Caches/im.riot.app.ShipIt"
+
+[[roots]]
+template = "${user_library}/Caches/com.figma.Desktop.ShipIt"
+
+[[roots]]
+template = "${user_library}/Caches/com.anthropic.claudefordesktop.ShipIt"
+
+[[roots]]
+template = "${user_library}/Caches/com.tinyspeck.slackmacgap.ShipIt"
+
+[[roots]]
+template = "${user_library}/Caches/com.hnc.Discord.ShipIt"
+
+[matcher]
+kind = "all"
+
+[execution]
+kind = "deleteMatchingContents"
+requires_app_close = false
+
+[verification]
+lifecycle = "verified"
+evidence = "Squirrel.Mac ShipIt directories hold only downloaded update packages and updater state under Library/Caches; the app downloads them again. App data and settings are outside the roots; no process guard needed"
+verified_at = "2026-12-01"
+verified_platform = "macos"
+references = ["https://github.com/Squirrel/Squirrel.Mac"]

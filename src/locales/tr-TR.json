@@ -106,6 +106,7 @@
     }
   },
   "navigation": {
+    "overview": "Genel Bakış",
     "system-optimization": "Sistem iyileştirme",
     "system-maintenance": "Sistem bakımı",
     "cleanup": "Derin Temizlik",
@@ -116,7 +117,11 @@
     "privacy": "Gizlilik temizliği",
     "startup": "Başlangıç öğeleri",
     "history": "İşlem geçmişi",
-    "settings": "Ayarlar"
+    "settings": "Ayarlar",
+    "developer-environments": "Geliştirici Ortamları",
+    "open-file-holders": "Açık Dosyalar",
+    "memory-analysis": "Bellek",
+    "stale-agent-sessions": "Ajan Oturumları"
   },
   "fullDiskAccessGuidance": {
     "summary": "Disk erişimini kontrol edin",
@@ -298,6 +303,69 @@
     "privacy": "Gizlilik ve güvenlik",
     "system": "Sistem araçları"
   },
+  "overviewPage": {
+    "title": "Genel Bakış",
+    "memory": "RAM",
+    "deviceStatus": {
+      "title": "Cihaz durumu",
+      "openPanel": "Sistem izleyiciyi aç",
+      "cpuTemperature": "CPU sıc",
+      "read": "Okuma",
+      "write": "Yazma",
+      "showDetails": "Ayrıntıları göster: {metric}"
+    },
+    "deviceInformation": {
+      "title": "Cihaz bilgileri",
+      "name": "Ad",
+      "model": "Model",
+      "system": "Sistem",
+      "uptime": "Çalışma süresi",
+      "cores": "{count} çekirdek",
+      "threads": "{count} iş parçacığı",
+      "uptimeDays": "{count} g",
+      "uptimeHours": "{count} sa",
+      "uptimeMinutes": "{count} dk"
+    },
+    "cleanup": {
+      "title": "Alan temizliği",
+      "hint": "Bu sayı, bu oturumdaki en son Derin Temizlik taramasından gelir. Gerçekte boşaltılan alan temizliğin sonucuna bağlıdır",
+      "about": "Bu sayı hakkında",
+      "recommended": "Önerilen temizlik",
+      "notChecked": "Henüz denetlenmedi",
+      "checkedAt": "{volume} · Denetlendi: {time}",
+      "checkAndClean": "Denetle ve temizle",
+      "scan": "Tara",
+      "rescan": "Yeniden tara"
+    },
+    "disk": {
+      "title": "Disk alanı",
+      "free": "Boş alan",
+      "total": "Toplam {size}",
+      "used": "Kullanılan {size}",
+      "analysis": "Alan analizi"
+    },
+    "history": {
+      "title": "Geçmiş",
+      "cleanups": "Temizlikler",
+      "diskSpace": "Disk alanı",
+      "period": "Dönem",
+      "days": "{count} gün",
+      "openHistory": "Geçmiş",
+      "removed": "Kaldırılan veri",
+      "cleanupCount": "Temizlik sayısı: {count}",
+      "cleanupChart": "Günlük kaldırılan veri",
+      "emptyCleanups": "Son {days} günde temizlik kaydı yok",
+      "emptyCleanupsHint": "MangoDisk’te yaptığınız temizlikler burada görünür",
+      "available": "kullanılabilir",
+      "lessOverPeriod": "Dönemde {size} daha az",
+      "moreOverPeriod": "Dönemde {size} daha fazla",
+      "unchanged": "Dönemde değişiklik yok",
+      "diskSpaceChart": "Zaman içinde boş alan",
+      "emptyDisk": "Henüz yeterli veri yok",
+      "emptyDiskHint": "MangoDisk çalışırken boş alanı kaydeder. Grafik iki ölçümden sonra görünür",
+      "loading": "Yükleniyor…"
+    }
+  },
   "systemMaintenance": {
     "title": "Sistem bakımı",
     "scanning": "Bakım görevleri kontrol ediliyor",
@@ -435,6 +503,10 @@
       "macos_maintenance_dns-cache": {
         "name": "DNS önbelleğini yenile",
         "description": "Web sitelerine veya ağ hizmetlerine erişimi engelleyebilen eski DNS kayıtlarını kaldırır"
+      },
+      "macos_maintenance_time-machine-snapshots": {
+        "name": "Eski Time Machine yerel anlık görüntülerini kaldır",
+        "description": "macOS'un azaltamadığı ve yüzlerce gigabayt tutabilen 24 saatten eski yerel anlık görüntüleri siler. Yönetici onayı gerekir; Time Machine diskindeki yedekler korunur"
       },
       "windows_maintenance_system-integrity": {
         "name": "Windows sistem dosyalarını onar",
@@ -1564,7 +1636,19 @@
       "missingIdentity": "Program kimliği eksik",
       "missingTarget": "Hedef dosya eksik",
       "stateUnavailable": "Geçerli durum okunamıyor",
-      "unsupportedFormat": "Bu yapılandırma biçimi desteklenmiyor"
+      "unsupportedFormat": "Bu yapılandırma biçimi desteklenmiyor",
+      "missingApplication": "Bu öğenin ait olduğu uygulama yüklü değil",
+      "brokenLink": "Yapılandırma kopuk bir bağlantı",
+      "strayFile": "launchd yapılandırma dosyası değil"
+    },
+    "leftover": {
+      "badge": "Artık",
+      "reasons": {
+        "missingExecutable": "Bu öğenin başlattığı program artık yok",
+        "missingApplication": "Bu öğenin ait olduğu uygulama artık yüklü değil",
+        "brokenPlistLink": "Bu özellik listesi artık var olmayan bir dosyaya bağlantıdır",
+        "strayFile": "Bu dosya bir launchd yapılandırması değildir ve hiç yüklenmez"
+      }
     },
     "change": {
       "serviceAccessDenied": "Windows bir veya daha fazla hizmette değişikliği reddetti. Yönetici onayı bu hizmetlerin izin kısıtlamalarını aşamayabilir",
@@ -1907,6 +1991,20 @@
     "applicationComponentCount": "Optimize edilebilecek öğe yok | Optimize edilebilecek {count} öğe var | Optimize edilebilecek {count} öğe var",
     "sourceRequiresClose": "Temizlemeden önce uygulamayı kapatın",
     "sourceAccessLimited": "Tam olarak okunamadığı için kapsam dışında bırakıldı",
+    "worktree": {
+      "detachedHead": "Ayrık HEAD",
+      "states": {
+        "merged": "Birleştirildi: temiz ve zaten uzak bir dalda",
+        "stale": "Klasör artık yok; kayıt temizlenebilir",
+        "dirty": "İşlenmemiş değişiklikleri var",
+        "untracked": "İzlenmeyen dosyaları var",
+        "locked": "Kilitli",
+        "unpushed": "Upstream'e gönderilmemiş commit'leri var",
+        "notOnRemote": "Commit'ler hiçbir uzak dalda değil",
+        "localSecrets": "Gizli bilgi veya veri içerebilecek yoksayılan yerel dosyaları var",
+        "unknown": "Denetlenemedi"
+      }
+    },
     "sourceFiles": "{count} dosya",
     "sourceModified": "Son değiştirilme: {time}",
     "aggregateOnlyDetails": "Yalnızca temizleme kapsamı, öğe sayısı ve toplam boyut kullanılabilir; tek tek dosyalar listelenemez",
@@ -3163,6 +3261,21 @@
         "description": "Google Updater tarafından indirilen uzantı güncellemeleri ve geçici yükleme dosyaları.",
         "impact": "Uygulamalar kaldırılmaz. Güncelleme içeriği yeniden indirilebilir."
       },
+      "system.old-installers": {
+        "name": "İndirilenler'deki eski yükleyiciler",
+        "description": "İndirilenler klasöründe doğrudan bulunan ve yedi günden uzun süredir değişmeyen yükleyici dosyaları (.dmg, .pkg, .exe, .apk ve benzerleri).",
+        "impact": "Dosyalar kalıcı olarak silinir. Önce listeyi inceleyin; yükleyiciler genellikle yeniden indirilebilir. Alt klasörler ve diğer dosyalar korunur."
+      },
+      "app.squirrel-shipit-cache": {
+        "name": "Uygulama güncelleme önbelleği",
+        "description": "VS Code, Element, Figma ve Claude gibi Electron uygulamalarının önceden indirdiği güncelleme paketleri (Squirrel ShipIt klasörleri).",
+        "impact": "Uygulamalar çalışmaya devam eder ve gerektiğinde güncellemeyi yeniden indirir."
+      },
+      "app.termius-updater-cache": {
+        "name": "Termius güncelleme önbelleği",
+        "description": "Önceden indirilmiş Termius güncelleme yükleyicileri.",
+        "impact": "Ana bilgisayarlar, anahtarlar ve kasa verileri korunur. Güncelleme gerektiğinde yeniden indirilir."
+      },
       "app.electron-cache": {
         "name": "Masaüstü uygulaması önbelleği",
         "description": "Yaygın masaüstü uygulamalarına ait geçici görüntüleme verileri ve günlükler.",
@@ -3272,6 +3385,11 @@
         "name": "Chrome çevrimdışı önbelleği",
         "description": "Daha hızlı veya çevrimdışı kullanım için Chrome tarafından kaydedilen web sitesi verileri.",
         "impact": "Parolalar, geçmiş ve yer imleri korunur. Bazı siteler çevrimdışı içeriği yeniden indirebilir."
+      },
+      "browser.chrome-on-device-model": {
+        "name": "Chrome cihaz içi yapay zekâ modeli",
+        "description": "Chrome'un yerleşik yapay zekâ özellikleri için indirdiği dil modeli.",
+        "impact": "chrome://flags#optimization-guide-on-device-model devre dışı bırakılmadıkça, bir özellik gerek duyduğunda Chrome modeli yeniden indirir. Profiller, yer imleri ve parolalar korunur. Önce Chrome'u kapatın."
       },
       "browser.brave-origin-cache": {
         "name": "Brave Origin önbelleği",
@@ -3493,6 +3611,16 @@
         "description": "Android geliştirme araçları tarafından oluşturulan yeniden oluşturulabilir kullanıcı önbelleği.",
         "impact": "Projeler, SDK'lar ve emülatörler korunur. Geliştirme araçları gerekli verileri yeniden oluşturur."
       },
+      "dev.android-emulator-devices": {
+        "name": "Android emülatör cihazları",
+        "description": "Android Studio'da oluşturulan sanal cihazlar ve emülatör disk görüntüleri.",
+        "impact": "Seçilen sanal cihazlardaki her şey kaybolur: yüklü uygulamalar, hesaplar ve anlık görüntüler. Cihazlar yeniden oluşturulabilir ancak verileri geri getirilemez. Önce Android Studio'yu ve emülatörü kapatın."
+      },
+      "dev.android-system-images": {
+        "name": "Android emülatör sistem görüntüleri",
+        "description": "Android SDK Manager ile indirilen emülatör sistem görüntüleri.",
+        "impact": "Kaldırılan görüntüyü kullanan sanal cihazlar, görüntü SDK Manager'dan yeniden indirilene kadar açılmaz. Platformlar, derleme araçları ve lisanslar korunur."
+      },
       "dev.package-manager-cache": {
         "name": "Paket yöneticisi önbelleği",
         "description": "Composer, Deno ve vcpkg tarafından kaydedilen indirilmiş paketler.",
@@ -3683,6 +3811,11 @@
         "description": "Godot tarafından oluşturulan içe aktarılmış veriler ve düzenleyici önbelleği.",
         "impact": "Proje varlıkları ve ayarları korunur. Godot kaynakları yeniden içe aktarır."
       },
+      "project.final-cut-pro-generated-files": {
+        "name": "Final Cut Pro işleme ve analiz dosyaları",
+        "description": "Final Cut Pro kitaplık olaylarındaki işleme dosyaları ile Optical Flow ve sabitleme verileri gibi analiz dosyaları.",
+        "impact": "Orijinal medya, dönüştürülmüş ve proxy medya, projeler ve kitaplık korunur. Final Cut Pro gerektiğinde klipleri yeniden işler ve analiz eder; bu uzun sürebilir. Her kitaplığı gözden geçirin ve önce Final Cut Pro'yu kapatın. Bu öğe asla otomatik seçilmez."
+      },
       "project.elixir-build-artifacts": {
         "name": "Elixir derleme artıkları",
         "description": "Mix çıktıları ve dil sunucusu önbellekleri.",
@@ -3733,6 +3866,11 @@
         "description": "Docker'ın kullanılmıyor ve herhangi bir image ile paylaşılmıyor olarak bildirdiği derleme önbelleği.",
         "impact": "Image'lar, konteynerler, ağlar ve volume'ler korunur. Sonraki derlemelerde önbellek yeniden indirilebilir veya oluşturulabilir."
       },
+      "special.time-machine-local-snapshots": {
+        "name": "Time Machine yerel anlık görüntüleri",
+        "description": "Bu Mac'teki 24 saatten eski Time Machine yerel anlık görüntüleri. Boyut, boşaltılabilir alanın tahminidir ve geri kazanılabilir diğer verileri de içerebilir.",
+        "impact": "Burada seçilemez. Anlık görüntüler Sistem Bakımı'nda yönetici onayıyla kaldırılır; Time Machine diskindeki yedekler korunur."
+      },
       "special.conda-cache": {
         "name": "Conda indirme önbelleği",
         "description": "Conda tarafından bildirilen indirilmiş paketler ve geçici veriler.",
@@ -3747,6 +3885,16 @@
         "name": "Ek Rust toolchain'leri",
         "description": "Varsayılan, aktif, override veya algılanmış proje yapılandırması tarafından gerektirilmeyen yüklü Rust sürümleri.",
         "impact": "Yalnızca seçili sürümler rustup üzerinden kaldırılır. Bunlara hâlâ ihtiyaç duyan projelerin sürümleri yeniden indirmesi gerekir."
+      },
+      "special.nvm-node-versions": {
+        "name": "nvm'deki eski Node.js sürümleri",
+        "description": "nvm ile kurulan Node.js sürümlerinden default takma adının işaret ettiği dışındakiler.",
+        "impact": "Yalnızca seçilen sürümler silinir. Kaldırılan sürümü, örneğin .nvmrc ile gerektiren bir proje onu nvm install ile yeniden kurmalıdır. Temizlemeden önce listeyi gözden geçirin."
+      },
+      "special.git-linked-worktrees": {
+        "name": "Birleştirilmiş Git worktree'leri",
+        "description": "Git depolarınızın (Claude Code, Codex veya git worktree ile oluşturulan) işlenmemiş değişikliği olmayan ve commit'leri zaten uzak bir dalda bulunan ek çalışma klasörleri. Klasörü artık olmayan kayıtlar da listelenir.",
+        "impact": "Yalnızca seçilen worktree'ler git worktree remove ile kaldırılır; dallar ve ana depo korunur. Kaldırılan worktree içindeki yoksayılan dosyalar, örneğin yerel bir .env, silinir. Değişikliği, kilidi veya gönderilmemiş commit'i olan worktree'ler yalnızca inceleme için gösterilir. Eski kayıtların temizlenmesi aynı depodaki diğer eski kayıtları da temizler."
       },
       "special.dropbox-cache": {
         "name": "Dropbox geçici önbelleği",
@@ -4719,5 +4867,207 @@
     "viewFiles": "Silinmeyen dosyaları göster",
     "retryHint": "Dosya erişimini veya dosyaları kullanan uygulamaları kontrol edin; gerekirse yeniden tarayın",
     "removedSummary": "{removed} öğe silindi · {size} alan boşaltıldı"
+  },
+  "developerEnvironments": {
+    "title": "Geliştirici Ortamları",
+    "subtitle": "Bu bilgisayarda kurulu Homebrew paketlerini ve Python sanal ortamlarını inceleyin",
+    "rescan": "Yeniden tara",
+    "scanning": "Taranıyor…",
+    "tabs": {
+      "homebrew": "Homebrew",
+      "python": "Python ortamları"
+    },
+    "summary": "{count} öğe · {size}",
+    "homebrew": {
+      "unsupportedTitle": "Homebrew kurulu değil",
+      "unsupportedDescription": "Bu bilgisayarda Homebrew Cellar veya Caskroom bulunamadı",
+      "emptyTitle": "Paket yok",
+      "emptyDescription": "Homebrew ile kurulmuş paket yok",
+      "kinds": {
+        "formula": "Formül",
+        "cask": "Cask"
+      },
+      "roles": {
+        "requested": "Sizin kurduğunuz",
+        "dependency": "Bağımlılık",
+        "unusedDependency": "Kullanılmayan bağımlılık"
+      },
+      "requiredBy": "Gerektiren ({count})",
+      "versions": "Sürümler: {versions}",
+      "installedAt": "Kurulum: {date}",
+      "hint": "Kaldırma işlemini Homebrew yürütür; diğer paketlerin hâlâ ihtiyaç duyduğu bir paketi kaldırmayı reddeder. Komutu kopyalayıp Terminal'de de çalıştırabilirsiniz",
+      "idleTitle": "Homebrew paketlerini inceleyin",
+      "idleDescription": "Kurulu paketleri, hangisinin hangisine bağlı olduğunu ve hangilerini kaldırabileceğinizi görmek için tarayın",
+      "dependsOn": "Bağımlı olduğu ({count})",
+      "dependsOnCount": "{count} pakete bağlı",
+      "requiredByCount": "{count} paket gerektiriyor",
+      "noRelations": "Yok",
+      "blocked": "Önce {names} kaldırın. Bu pakete hâlâ ihtiyaç duyuyorlar",
+      "uninstall": "Kaldır",
+      "uninstallTitle": "{name} kaldırılsın mı?",
+      "uninstallDescription": "Homebrew paketi bu bilgisayardan kaldırır. Bu işlem geri alınamaz",
+      "uninstallSummary": "Yaklaşık olarak boşaltır",
+      "formulaNote": "Yalnızca bu paketin ihtiyaç duyduğu paketler kurulu kalır ve kullanılmayan bağımlılık olarak listelenir",
+      "caskNote": "Bazı cask'ler yönetici parolası gerektirir. Homebrew işlemi tamamlayamazsa kopyalanan komutu Terminal'de çalıştırın",
+      "notices": {
+        "removed": "{name} kaldırıldı ve {size} boşaltıldı",
+        "notInstalled": "{name} zaten kaldırılmış",
+        "stillRequired": "{name}, {names} hâlâ ihtiyaç duyduğu için kaldırılmadı",
+        "stillInstalled": "Homebrew işlemi bitirdi ancak {name} hâlâ kurulu",
+        "failed": "Homebrew {name} paketini kaldıramadı. Nedenini görmek için komutu kopyalayıp Terminal'de çalıştırın"
+      }
+    },
+    "python": {
+      "emptyTitle": "Sanal ortam bulunamadı",
+      "emptyDescription": "Ana klasörünüzde pyvenv.cfg bulunamadı",
+      "incomplete": "Arama boyut veya süre sınırına ulaştığı için erken durdu. Bazı ortamlar eksik olabilir",
+      "flags": {
+        "interpreterMissing": "Python eksik",
+        "homeRoot": "Ana klasörde",
+        "noProject": "Yakınında proje yok",
+        "toolManaged": "Bir araç tarafından yönetiliyor",
+        "systemSitePackages": "Sistem paketlerini kullanıyor"
+      },
+      "version": "Python {version}",
+      "files": "{count} dosya",
+      "createdAt": "Oluşturulma: {date}",
+      "reveal": "Dosya yöneticisinde göster",
+      "hint": "Projesi olmayan veya doğrudan ana klasörde duran ortamların gereksiz olma veya yanlışlıkla genel kurulma olasılığı en yüksektir",
+      "idleTitle": "Python ortamlarını bulun",
+      "idleDescription": "Ana klasörünüzü unutulmuş ve bozuk olanlar dahil Python sanal ortamları için tarayın",
+      "delete": "Sil",
+      "deleteTitle": "{name} silinsin mi?",
+      "deleteDescription": "{path} ve içindeki her şey kalıcı olarak silinecek. Yeniden gerekirse paket yöneticinizle yeniden oluşturun",
+      "deleteSummary": "Yaklaşık olarak boşaltır",
+      "deleteNote": "Yalnızca ortam klasörü silinir; proje dosyalarınıza dokunulmaz",
+      "toolManagedNote": "Bu ortam bir araç tarafından yönetiliyor ve gerektiğinde yeniden oluşturabilir",
+      "notices": {
+        "removed": "{name} silindi ve {size} boşaltıldı",
+        "notFound": "{name} artık yok",
+        "notAnEnvironment": "{name} bir sanal ortam değil, bu yüzden olduğu gibi bırakıldı",
+        "outsideScope": "{name}, MangoDisk'in yönettiği klasörlerin dışında olduğu için olduğu gibi bırakıldı",
+        "unexpectedContents": "{name}, sanal ortamın oluşturmadığı dosyalar (ör. proje dosyaları) içerdiği için olduğu gibi bırakıldı",
+        "failed": "{name} tamamen silinemedi. Onu kullanan programları kapatıp yeniden deneyin"
+      }
+    },
+    "scan": "Tara",
+    "removing": "Kaldırılıyor…"
+  },
+  "openFileHolders": {
+    "title": "Açık Dosyalar",
+    "subtitle": "Hangi uygulamaların dosyaları açık tuttuğunu görün veya bir dosyayı, klasörü ya da birimi neyin tuttuğunu bulun",
+    "pathLabel": "Yol",
+    "pathPlaceholder": "İsteğe bağlı: aranacak dosya, klasör veya birim",
+    "chooseFolder": "Klasör seç",
+    "find": "Ara",
+    "searching": "Aranıyor…",
+    "emptyTitle": "Bu yolu tutan bir şey yok",
+    "emptyDescription": "İnceleyebildiğiniz hiçbir süreç bunu açık tutmuyor",
+    "visibilityNotice": "Yalnızca hesabınıza ait süreçler listelenir. Diğer kullanıcıların ve sistemin süreçleri de dosya tutuyor olabilir",
+    "pid": "PID {pid}",
+    "openFiles": "Açık dosyalar: {count}",
+    "close": "Kapat",
+    "forceClose": "Zorla kapat",
+    "confirmTitle": "{name} kapatılsın mı?",
+    "confirmDescription": "MangoDisk önce uygulamadan çıkmasını ister; böylece uygulama çalışmasını kaydedebilir",
+    "forceConfirmTitle": "{name} zorla kapatılsın mı?",
+    "forceConfirmDescription": "Süreç hemen sonlandırılır ve kaydedilmemiş veriler kaybolabilir",
+    "closed": "Süreç durduruldu",
+    "stillRunning": "Süreç hâlâ çalışıyor. Zorla kapatabilirsiniz",
+    "searchAgain": "Yeniden ara",
+    "idleTitle": "Hangi uygulamaların dosyaları açık tuttuğunu görün",
+    "idleDescription": "Arama, açık dosyası olan her uygulamayı, süreçlerini ve tuttukları dosyaları listeler. Yalnızca bir yolu tutanları bulmak için yol girin",
+    "emptyAllTitle": "Açık dosya bulunamadı",
+    "emptyAllDescription": "İnceleyebildiğiniz hiçbir sürecin açık dosyası yok",
+    "summary": "{applications} uygulama · {processes} süreç · {files} açık dosya",
+    "holdingPath": "{path} yolunu tutuyor",
+    "processCount": "{count} süreç",
+    "moreFiles": "ve {count} tane daha",
+    "helperBadge": "Yardımcı"
+  },
+  "staleAgentSessions": {
+    "title": "Ajan Oturumları",
+    "subtitle": "Arka planda bellek kullanmaya devam eden unutulmuş yapay zekâ ajanı oturumlarını ve MCP sunucularını bulun",
+    "scan": "Tara",
+    "rescan": "Yeniden tara",
+    "scanning": "Taranıyor…",
+    "idleTitle": "Unutulmuş ajan oturumlarını bulun",
+    "idleDescription": "MangoDisk, günlerdir boşta olan Claude, Codex, Gemini, Aider ve benzeri oturumları ile MCP sunucularını arar",
+    "emptyTitle": "Unutulmuş oturum yok",
+    "emptyDescription": "Bir uygulamanın dışında 3 günden uzun süredir boşta olan ajan oturumu yok",
+    "unsupportedTitle": "Bu sistemde kullanılamıyor",
+    "unsupportedDescription": "Ajan oturumu algılama yalnızca macOS'ta kullanılabilir",
+    "criteriaNotice": "Yalnızca en az 3 günlük, tarama sırasında boşta olan ve terminal uygulamaları dahil hiçbir uygulamanın altında çalışmayan oturumlar listelenir",
+    "summary": "{sessions} oturum · {processes} işlem · {memory}",
+    "age": "{days} günlük",
+    "children": "{count} alt işlem",
+    "pid": "PID {pid}",
+    "terminate": "Oturumu sonlandır",
+    "confirmTitle": "Bu oturum sonlandırılsın mı?",
+    "confirmDescription": "MangoDisk, önce alt işlemler olmak üzere {count} işlemden durmasını ister ve durmayanları zorla sonlandırır. İçlerindeki kaydedilmemiş çalışma kaybolur",
+    "resultCompleted": "Oturum durduruldu",
+    "resultPartial": "Bazı işlemler hâlâ çalışıyor",
+    "kind": {
+      "claude": "Claude",
+      "codex": "Codex",
+      "gemini": "Gemini",
+      "aider": "Aider",
+      "opencode": "OpenCode",
+      "cursorAgent": "Cursor Agent",
+      "mcpServer": "MCP sunucusu"
+    },
+    "outcome": {
+      "terminated": "Durduruldu",
+      "killed": "Zorla sonlandırıldı",
+      "alreadyExited": "Zaten sonlanmıştı",
+      "identityChanged": "Atlandı: bu işlem kimliği artık başka bir işleme ait",
+      "failed": "Durdurulamadı",
+      "stillRunning": "Hâlâ çalışıyor"
+    }
+  },
+  "memoryAnalysis": {
+    "title": "Bellek",
+    "subtitle": "RAM'i neyin kullandığını ve hangi uygulamaları kapatmanız gerektiğini görün",
+    "refresh": "Yenile",
+    "analyzing": "Bellek analiz ediliyor…",
+    "idleTitle": "Belleği neyin kullandığını bulun",
+    "idleDescription": "MangoDisk belleğin nereye gittiğini ölçer ve uygulamaları kullanımlarına göre sıralar; sistemin sıkıştırdığı veya diske taşıdığı bellek de dahildir",
+    "analyze": "Belleği analiz et",
+    "barLabel": "Belleğin kullanım dağılımı",
+    "categories": {
+      "application": "Uygulama belleği",
+      "wired": "Sabit",
+      "compressed": "Sıkıştırılmış",
+      "cached": "Önbellekteki dosyalar",
+      "free": "Boş"
+    },
+    "categoryHints": {
+      "application": "Çalışan uygulamaların tuttuğu bellek",
+      "wired": "Sıkıştırılamayan veya diske taşınamayan sistem belleği",
+      "compressed": "Yer açmak için sıkıştırılan etkin olmayan bellek; uygulamalar uyandığında işlemciyi yorar",
+      "cached": "Hız için tutulan yakın zamanda kullanılmış dosyalar; uygulamalar yer istediğinde serbest bırakılır",
+      "free": "Kullanılmayan bellek"
+    },
+    "pressure": {
+      "label": "Bellek baskısı",
+      "normal": "Normal",
+      "warning": "Yüksek",
+      "critical": "Kritik"
+    },
+    "swap": "Takas: {total} içinde {used}",
+    "findings": {
+      "pressureCritical": "Bellek baskısı kritik. Yavaşlamayı önlemek için aşağıdaki en büyük uygulamaları kapatın",
+      "pressureWarning": "Bellek baskısı yüksek. Aşağıdaki en büyük uygulamalardan birini kapatmak yardımcı olur",
+      "swapInUse": "{size} bellek içeriği diske (takas) taşındı. Sistem geri okumak zorunda kaldığında uygulamalar yavaşlar",
+      "heavyCompression": "{size} bellek sıkıştırılmış. Uygulamalarınız RAM'e sığandan fazla veri tutuyor"
+    },
+    "consumersTitle": "Bellek kullanımına göre uygulamalar",
+    "metricFootprint": "Bellek ayak izi",
+    "metricResident": "Yerleşik bellek",
+    "footprintHint": "Ayak izi, sistemin sıkıştırdığı veya diske taşıdığı belleği de içerir; bu yüzden toplam RAM'inizden büyük olabilir. Uygulamaları sıralamak için kullanın",
+    "noConsumers": "Hiçbir uygulama bellek kullanımı bildirmedi",
+    "moreProcesses": "ve {count} daha küçük süreç",
+    "approximateHint": "Bazı süreçler ayak izinin okunmasına izin vermez, bu yüzden yerleşik boyutları kullanılır (≈)",
+    "pid": "PID {pid}"
   }
 }

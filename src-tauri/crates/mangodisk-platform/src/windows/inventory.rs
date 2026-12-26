@@ -121,6 +121,7 @@ const TOOL_NAMES: &[&str] = &[
     "conda.exe",
     "docker.exe",
     "dotnet.exe",
+    "git.exe",
     "go.exe",
     "java.exe",
     "node.exe",

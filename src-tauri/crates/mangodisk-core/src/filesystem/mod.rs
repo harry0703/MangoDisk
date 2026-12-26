@@ -5,6 +5,7 @@ pub use scan_exclusions::ScanExclusionOptions;
 mod directory_selection;
 pub(crate) mod metadata;
 mod models;
+mod open_file_holders;
 pub(crate) mod permanent_delete;
 #[cfg(windows)]
 pub(crate) mod permanent_delete_diagnostics;
@@ -17,3 +18,4 @@ pub use models::{
     PermanentDeleteFailureDetails, PermanentDeleteFailureReason, PermanentDeleteFailureStage,
     VolumeInfo,
 };
+pub use open_file_holders::{OpenFileHolder, OpenFileHolderService, OpenFileHoldersResult};

@@ -51,6 +51,7 @@ describe('cleanup rule icons', () => {
     expect(cleanupRuleIcon('special.codex-archived-sessions', 'development')).toBe(ICON_NAMES.brandOpenai);
     expect(cleanupRuleIcon('app.codex-diagnostic-cache', 'application')).toBe(ICON_NAMES.brandOpenai);
     expect(cleanupRuleIcon('special.rust-toolchains', 'development')).toBe(ICON_NAMES.brandRust);
+    expect(cleanupRuleIcon('special.git-linked-worktrees', 'development')).toBe(ICON_NAMES.brandGit);
     expect(cleanupRuleIcon(CLEANUP_RULE_IDS.windowsRecycleBin, 'system')).toBe(ICON_NAMES.trash);
   });
 

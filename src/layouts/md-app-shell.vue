@@ -45,10 +45,14 @@ import { useApplicationStore } from '@/stores/application-store';
 import { useAppUpdateStore } from '@/stores/app-update-store';
 import { useAppStore } from '@/stores/app-store';
 import { useCleanupStore } from '@/stores/cleanup-store';
+import { useDeveloperEnvironmentsStore } from '@/stores/developer-environments-store';
 import { useDuplicateFilesStore } from '@/stores/duplicate-files-store';
 import { useHistoryStore } from '@/stores/history-store';
 import { useLargeFilesStore } from '@/stores/large-files-store';
+import { useMemoryAnalysisStore } from '@/stores/memory-analysis-store';
+import { useOpenFileHoldersStore } from '@/stores/open-file-holders-store';
 import { usePrivacyStore } from '@/stores/privacy-store';
+import { useStaleAgentSessionsStore } from '@/stores/stale-agent-sessions-store';
 import { useStorageScopeStore } from '@/stores/storage-scope-store';
 import { useStartupStore } from '@/stores/startup-store';
 import { useSystemSettingsStore } from '@/stores/system-settings-store';
@@ -67,38 +71,55 @@ import { duplicateFileDeleteNotification } from './components/duplicate-file-del
 
 const MdFileDeleteResultDialog = defineAsyncComponent(() => import('./components/md-file-delete-result-dialog.vue'));
 
-// Cleanup is the startup page. Secondary pages remain separate chunks, while
+// Overview is the startup page and loads at once; cleanup stays eager because it is its main destination. Secondary pages remain separate chunks, while
 // idle preloading and guarded navigation prevent their first render from
 // replacing the current page with an empty async-component placeholder.
 const loadAnalysisPage = () => import('@/pages/analysis/index.vue');
 const loadApplicationUninstallPage = () => import('@/pages/application-uninstall/index.vue');
+const loadDeveloperEnvironmentsPage = () => import('@/pages/developer-environments/index.vue');
 const loadDuplicateFilesPage = () => import('@/pages/duplicate-files/index.vue');
 const loadHistoryPage = () => import('@/pages/history/index.vue');
 const loadLargeFilesPage = () => import('@/pages/large-files/index.vue');
+const loadOverviewPage = () => import('@/pages/overview/index.vue');
+const loadMemoryAnalysisPage = () => import('@/pages/memory-analysis/index.vue');
+const loadOpenFileHoldersPage = () => import('@/pages/open-file-holders/index.vue');
 const loadPrivacyPage = () => import('@/pages/privacy/index.vue');
 const loadSettingsPage = () => import('@/pages/settings/index.vue');
+const loadStaleAgentSessionsPage = () => import('@/pages/stale-agent-sessions/index.vue');
 const loadStartupPage = () => import('@/pages/startup/index.vue');
 const loadSystemOptimizationPage = () => import('@/pages/system-optimization/index.vue');
 const loadSystemMaintenancePage = () => import('@/pages/system-maintenance/index.vue');
 const pageLoaders: Partial<Record<PageId, () => Promise<unknown>>> = {
   [PAGE_IDS.analysis]: loadAnalysisPage,
   [PAGE_IDS.applicationUninstall]: loadApplicationUninstallPage,
+  [PAGE_IDS.developerEnvironments]: loadDeveloperEnvironmentsPage,
   [PAGE_IDS.duplicateFiles]: loadDuplicateFilesPage,
   [PAGE_IDS.history]: loadHistoryPage,
   [PAGE_IDS.largeFiles]: loadLargeFilesPage,
+  [PAGE_IDS.memoryAnalysis]: loadMemoryAnalysisPage,
+  [PAGE_IDS.openFileHolders]: loadOpenFileHoldersPage,
+  [PAGE_IDS.overview]: loadOverviewPage,
   [PAGE_IDS.privacy]: loadPrivacyPage,
   [PAGE_IDS.settings]: loadSettingsPage,
+  [PAGE_IDS.staleAgentSessions]: loadStaleAgentSessionsPage,
   [PAGE_IDS.startup]: loadStartupPage,
   [PAGE_IDS.systemOptimization]: loadSystemOptimizationPage,
   [PAGE_IDS.systemMaintenance]: loadSystemMaintenancePage,
 };
 const AnalysisPage = defineAsyncComponent(loadAnalysisPage);
 const ApplicationUninstallPage = defineAsyncComponent(loadApplicationUninstallPage);
+const DeveloperEnvironmentsPage = defineAsyncComponent(loadDeveloperEnvironmentsPage);
 const DuplicateFilesPage = defineAsyncComponent(loadDuplicateFilesPage);
 const HistoryPage = defineAsyncComponent(loadHistoryPage);
 const LargeFilesPage = defineAsyncComponent(loadLargeFilesPage);
+const MemoryAnalysisPage = defineAsyncComponent(loadMemoryAnalysisPage);
+const OpenFileHoldersPage = defineAsyncComponent(loadOpenFileHoldersPage);
+const OverviewPage = defineAsyncComponent(loadOverviewPage);
+// The startup page must not wait for the idle preload before its first render.
+void loadOverviewPage();
 const PrivacyPage = defineAsyncComponent(loadPrivacyPage);
 const SettingsPage = defineAsyncComponent(loadSettingsPage);
+const StaleAgentSessionsPage = defineAsyncComponent(loadStaleAgentSessionsPage);
 const StartupPage = defineAsyncComponent(loadStartupPage);
 const SystemOptimizationPage = defineAsyncComponent(loadSystemOptimizationPage);
 const SystemMaintenancePage = defineAsyncComponent(loadSystemMaintenancePage);
@@ -149,6 +170,10 @@ const historyStore = useHistoryStore();
 const largeFilesStore = useLargeFilesStore();
 const privacyStore = usePrivacyStore();
 const duplicateFilesStore = useDuplicateFilesStore();
+const developerEnvironmentsStore = useDeveloperEnvironmentsStore();
+const memoryAnalysisStore = useMemoryAnalysisStore();
+const openFileHoldersStore = useOpenFileHoldersStore();
+const staleAgentSessionsStore = useStaleAgentSessionsStore();
 const storageScopeStore = useStorageScopeStore();
 const startupStore = useStartupStore();
 const systemSettingsStore = useSystemSettingsStore();
@@ -244,6 +269,10 @@ const busyPages = computed<PageId[]>(() => [
     ? [PAGE_IDS.systemOptimization]
     : []),
   ...(systemMaintenanceStore.scanning || systemMaintenanceStore.executing ? [PAGE_IDS.systemMaintenance] : []),
+  ...(developerEnvironmentsStore.busy ? [PAGE_IDS.developerEnvironments] : []),
+  ...(memoryAnalysisStore.analyzing ? [PAGE_IDS.memoryAnalysis] : []),
+  ...(openFileHoldersStore.busy ? [PAGE_IDS.openFileHolders] : []),
+  ...(staleAgentSessionsStore.busy ? [PAGE_IDS.staleAgentSessions] : []),
   ...(historyStore.loading ? [PAGE_IDS.history] : []),
 ]);
 
@@ -743,7 +772,16 @@ async function cancelDeepCleanup() {
     />
     <div class="content-shell">
       <KeepAlive>
-        <SystemOptimizationPage v-if="store.currentPage === PAGE_IDS.systemOptimization" />
+        <OverviewPage
+          v-if="store.currentPage === PAGE_IDS.overview"
+          :disk="store.disk"
+          :scan="cleanupStore.scan"
+          :scanning="cleanupBusy"
+          :history="localizedHistory"
+          @navigate="navigate"
+          @scan="scanCleanup(cleanupStore.scanScope)"
+        />
+        <SystemOptimizationPage v-else-if="store.currentPage === PAGE_IDS.systemOptimization" />
         <SystemMaintenancePage v-else-if="store.currentPage === PAGE_IDS.systemMaintenance" />
         <CleanupPage
           v-else-if="store.currentPage === PAGE_IDS.cleanup"
@@ -898,6 +936,10 @@ async function cancelDeepCleanup() {
           @open="openPath"
           @error="store.reportError"
         />
+        <DeveloperEnvironmentsPage v-else-if="store.currentPage === PAGE_IDS.developerEnvironments" />
+        <OpenFileHoldersPage v-else-if="store.currentPage === PAGE_IDS.openFileHolders" />
+        <MemoryAnalysisPage v-else-if="store.currentPage === PAGE_IDS.memoryAnalysis" />
+        <StaleAgentSessionsPage v-else-if="store.currentPage === PAGE_IDS.staleAgentSessions" />
         <HistoryPage
           v-else-if="store.currentPage === PAGE_IDS.history"
           :history="localizedHistory"

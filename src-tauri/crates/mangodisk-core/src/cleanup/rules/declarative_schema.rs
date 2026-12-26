@@ -166,6 +166,7 @@ pub(crate) enum DeclarativeApplicabilitySource {
 #[serde(tag = "kind", rename_all = "camelCase", deny_unknown_fields)]
 pub(crate) enum DeclarativeMatcherSource {
     All,
+    FileOnly,
     NameEquals {
         values: Vec<String>,
     },
@@ -600,6 +601,11 @@ fn final_root_parts(
     }
 }
 
+pub(crate) const DOWNLOADS_PARTIAL_EXTENSIONS: [&str; 4] =
+    ["crdownload", "download", "partial", "part"];
+pub(crate) const DOWNLOADS_INSTALLER_EXTENSIONS: [&str; 8] =
+    ["dmg", "pkg", "mpkg", "xip", "exe", "msi", "apk", "appimage"];
+
 fn validate_personal_root_policy(
     rule: &DeclarativeRuleSource,
     parts: &RootTemplateParts,
@@ -608,11 +614,11 @@ fn validate_personal_root_policy(
         return Ok(());
     }
 
-    // Downloads contains personal data. Only stale incomplete downloads may
-    // enter it under a strict matcher. Build validation prevents rule drift,
+    // Downloads contains personal data. Only two narrow rules may enter it:
+    // stale incomplete downloads (depth <= 3) and old installer files
+    // (top-level regular files only). Build validation prevents rule drift,
     // while the executor repeats the check against canonical paths and the
     // compiled matcher to guard future rule packs and filesystem changes.
-    let allowed_extensions = ["crdownload", "download", "partial", "part"];
     let DeclarativeMatcherSource::AllOf { items } = &rule.matcher else {
         return Err(format!(
             "declarative rule {} cannot use Downloads as a general cleanup root",
@@ -622,26 +628,43 @@ fn validate_personal_root_policy(
     let has_age_gate = items
         .iter()
         .any(|item| matches!(item, DeclarativeMatcherSource::OlderThan { days } if *days >= 7));
-    let has_strict_extension_gate = items.iter().any(|item| {
-        let DeclarativeMatcherSource::ExtensionIn { values } = item else {
-            return false;
-        };
-        !values.is_empty()
-            && values.iter().all(|value| {
-                allowed_extensions
-                    .iter()
-                    .any(|allowed| value.trim_start_matches('.').eq_ignore_ascii_case(allowed))
-            })
-    });
-    let has_depth_gate = items
+    let extensions_within = |allowed: &[&str]| {
+        items.iter().any(|item| {
+            let DeclarativeMatcherSource::ExtensionIn { values } = item else {
+                return false;
+            };
+            !values.is_empty()
+                && values.iter().all(|value| {
+                    allowed.iter().any(|candidate| {
+                        value
+                            .trim_start_matches('.')
+                            .eq_ignore_ascii_case(candidate)
+                    })
+                })
+        })
+    };
+    let max_depth = |limit: usize| {
+        items.iter().any(
+            |item| matches!(item, DeclarativeMatcherSource::MaxDepth { depth } if *depth <= limit),
+        )
+    };
+    let has_file_only = items
         .iter()
-        .any(|item| matches!(item, DeclarativeMatcherSource::MaxDepth { depth } if *depth <= 3));
-    if rule.id != "system.stale-partial-downloads"
+        .any(|item| matches!(item, DeclarativeMatcherSource::FileOnly));
+    let shape_ok = match rule.id.as_str() {
+        "system.stale-partial-downloads" => {
+            extensions_within(&DOWNLOADS_PARTIAL_EXTENSIONS) && max_depth(3)
+        }
+        "system.old-installers" => {
+            extensions_within(&DOWNLOADS_INSTALLER_EXTENSIONS) && max_depth(1) && has_file_only
+        }
+        _ => false,
+    };
+    if !shape_ok
         || !matches!(rule.risk, SourceRisk::Recoverable)
         || rule.default_selected
+        || rule.recommended_selected == Some(true)
         || !has_age_gate
-        || !has_strict_extension_gate
-        || !has_depth_gate
     {
         return Err(format!(
             "declarative rule {} does not meet the Downloads safety policy",
@@ -1080,7 +1103,7 @@ fn validate_matcher(
         ));
     }
     match matcher {
-        DeclarativeMatcherSource::All => Ok(()),
+        DeclarativeMatcherSource::All | DeclarativeMatcherSource::FileOnly => Ok(()),
         DeclarativeMatcherSource::NameEquals { values }
         | DeclarativeMatcherSource::ExtensionIn { values }
         | DeclarativeMatcherSource::PathSegmentIn { values } => {
@@ -1458,6 +1481,34 @@ items = [
         assert!(
             parse_catalog(&[("macos/system/system.download-cleanup.toml", &wrong_rule,)]).is_err()
         );
+    }
+
+    #[test]
+    fn downloads_installer_rule_requires_top_level_files_only() {
+        let valid = fixture_source(
+            "system.old-installers",
+            "macos",
+            "${home}/Downloads",
+            "verified",
+            r#"kind = "allOf"
+items = [
+  { kind = "fileOnly" },
+  { kind = "olderThan", days = 7 },
+  { kind = "extensionIn", values = ["dmg", "pkg"] },
+  { kind = "maxDepth", depth = 1 },
+]"#,
+        )
+        .replace(r#"risk = "safe""#, r#"risk = "recoverable""#);
+        let path = "macos/system/system.old-installers.toml";
+        assert!(parse_catalog(&[(path, &valid)]).is_ok());
+        for broken in [
+            valid.replace("depth = 1", "depth = 2"),
+            valid.replace("  { kind = \"fileOnly\" },\n", ""),
+            valid.replace("days = 7", "days = 6"),
+            valid.replace("\"pkg\"", "\"zip\""),
+        ] {
+            assert!(parse_catalog(&[(path, &broken)]).is_err());
+        }
     }
 
     #[test]

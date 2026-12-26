@@ -30,6 +30,7 @@ const CLEANUP_RULE_ICONS: Readonly<Record<string, IconName>> = {
   'system.parsecd-cache': ICON_NAMES.search,
   'system.quicklook-cache': ICON_NAMES.cleanupPreviewCache,
   'system.stale-partial-downloads': ICON_NAMES.download,
+  'system.old-installers': ICON_NAMES.download,
   'system.thumbnail-cache': ICON_NAMES.fileImage,
   'system.apple-media-cache': ICON_NAMES.brandApple,
   'system.apple-intelligence-cache': ICON_NAMES.brandApple,
@@ -108,6 +109,8 @@ const CLEANUP_RULE_ICONS: Readonly<Record<string, IconName>> = {
   'app.iwork-cache': ICON_NAMES.brandApple,
   'app.core-device-cache': ICON_NAMES.brandApple,
   'app.google-updater-cache': ICON_NAMES.brandGoogle,
+  'app.squirrel-shipit-cache': ICON_NAMES.brandElectron,
+  'app.termius-updater-cache': ICON_NAMES.cleanupApplicationCache,
   'app.wechat-cache': ICON_NAMES.brandWechat,
   'app.wechat-rendering-cache': ICON_NAMES.brandWechat,
   'app.wecom-cache': ICON_NAMES.brandWechat,
@@ -150,6 +153,7 @@ const CLEANUP_RULE_ICONS: Readonly<Record<string, IconName>> = {
 
   'browser.chrome-cache': ICON_NAMES.brandChrome,
   'browser.chrome-offline-cache': ICON_NAMES.brandChrome,
+  'browser.chrome-on-device-model': ICON_NAMES.brandChrome,
   'browser.uc-cache': ICON_NAMES.brandUcBrowser,
   'browser.360-speed-cache': ICON_NAMES.brand360Browser,
   'browser.sogou-cache': ICON_NAMES.brandSogou,
@@ -203,6 +207,8 @@ const CLEANUP_RULE_ICONS: Readonly<Record<string, IconName>> = {
   'dev.visual-studio-cache': ICON_NAMES.brandVisualStudio,
   'dev.android-cache': ICON_NAMES.brandAndroid,
   'dev.android-user-cache': ICON_NAMES.brandAndroid,
+  'dev.android-emulator-devices': ICON_NAMES.brandAndroid,
+  'dev.android-system-images': ICON_NAMES.brandAndroid,
   'dev.deno-cache': ICON_NAMES.brandDeno,
   'dev.copilot-cli-cache': ICON_NAMES.brandGithubCopilot,
   'dev.jetbrains-cache': ICON_NAMES.brandJetbrains,
@@ -241,6 +247,8 @@ const CLEANUP_RULE_ICONS: Readonly<Record<string, IconName>> = {
   'special.codex-archived-sessions': ICON_NAMES.brandOpenai,
   'app.codex-diagnostic-cache': ICON_NAMES.brandOpenai,
   'special.rust-toolchains': ICON_NAMES.brandRust,
+  'special.nvm-node-versions': ICON_NAMES.brandNodejs,
+  'special.git-linked-worktrees': ICON_NAMES.brandGit,
   'special.dropbox-cache': ICON_NAMES.brandDropbox,
   'special.iqiyi-offline-videos': ICON_NAMES.brandIqiyi,
   'special.iqiyi-playback-cache': ICON_NAMES.brandIqiyi,
@@ -253,6 +261,7 @@ const CLEANUP_RULE_ICONS: Readonly<Record<string, IconName>> = {
 
   'project.rust-build-artifacts': ICON_NAMES.brandRust,
   'project.node-build-artifacts': ICON_NAMES.brandNodejs,
+  'project.final-cut-pro-generated-files': ICON_NAMES.brandApple,
   'project.react-native-build-artifacts': ICON_NAMES.brandReactNative,
   'project.python-build-artifacts': ICON_NAMES.brandPython,
   'project.dotnet-build-artifacts': ICON_NAMES.brandCSharp,
@@ -288,6 +297,7 @@ const CLEANUP_RULE_ICONS: Readonly<Record<string, IconName>> = {
 
   [CLEANUP_RULE_IDS.dockerBuildCache]: ICON_NAMES.cleanupContainerCache,
   [CLEANUP_RULE_IDS.macosUniversalBinaries]: ICON_NAMES.cleanupUniversalBinary,
+  [CLEANUP_RULE_IDS.timeMachineLocalSnapshots]: ICON_NAMES.history,
 };
 
 export function cleanupGroupIcon(group: CleanupResultGroup): IconName {
