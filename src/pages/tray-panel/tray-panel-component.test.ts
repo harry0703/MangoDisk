@@ -29,6 +29,7 @@ import ruRU from '@/locales/ru-RU.json';
 import deDE from '@/locales/de-DE.json';
 import frFR from '@/locales/fr-FR.json';
 import esES from '@/locales/es-ES.json';
+import itIT from '@/locales/it-IT.json';
 
 import TrayPanelPage from './index.vue';
 import MemoryOverview from './components/md-memory-overview.vue';
@@ -528,6 +529,7 @@ describe('monitoring panel interactions', () => {
     ['de-DE', deDE],
     ['fr-FR', frFR],
     ['es-ES', esES],
+    ['it-IT', itIT],
   ] as const)('keeps compact navigation and full accessible names in %s', async (_locale, messages) => {
     const { wrapper } = render(TrayPanelPage, {}, false, messages);
     await flushPromises();
@@ -1158,7 +1160,7 @@ describe('memory presentation', () => {
     return { wrapper, application, dialog: wrapper.getComponent(MdConfirmDialog) };
   }
 
-  it.each([enUS, zhCN, zhTW, jaJP, koKR, trTR, ptBR, ruRU, deDE, frFR, esES])(
+  it.each([enUS, zhCN, zhTW, jaJP, koKR, trTR, ptBR, ruRU, deDE, frFR, esES, itIT])(
     'requires explicit confirmation and makes cancel side-effect free in every locale',
     async messages => {
       const { dialog } = await forceDialog(messages);

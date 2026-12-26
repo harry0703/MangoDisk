@@ -7,6 +7,7 @@ import deDE from '@/locales/de-DE.json';
 import enUS from '@/locales/en-US.json';
 import esES from '@/locales/es-ES.json';
 import frFR from '@/locales/fr-FR.json';
+import itIT from '@/locales/it-IT.json';
 import jaJP from '@/locales/ja-JP.json';
 import koKR from '@/locales/ko-KR.json';
 import ptBR from '@/locales/pt-BR.json';
@@ -15,7 +16,7 @@ import trTR from '@/locales/tr-TR.json';
 import zhCN from '@/locales/zh-CN.json';
 import zhTW from '@/locales/zh-TW.json';
 
-const localeResources = [zhCN, zhTW, jaJP, koKR, ruRU, enUS, trTR, ptBR, frFR, deDE, esES];
+const localeResources = [zhCN, zhTW, jaJP, koKR, ruRU, enUS, trTR, ptBR, frFR, deDE, esES, itIT];
 
 function leafKeys(value: unknown, prefix = ''): string[] {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return [prefix];
@@ -57,7 +58,7 @@ describe('i18n resources', () => {
     const englishEntries = new Map(leafEntries(enUS));
     const argumentsIn = (value: unknown) =>
       typeof value === 'string' ? [...new Set(value.match(/\{[a-zA-Z][a-zA-Z0-9_]*\}/gu) ?? [])].sort() : [];
-    for (const resource of [trTR, ptBR, ruRU, frFR, deDE, esES]) {
+    for (const resource of [trTR, ptBR, ruRU, frFR, deDE, esES, itIT]) {
       const mismatchedKeys = leafEntries(resource)
         .filter(
           ([key, value]) => JSON.stringify(argumentsIn(value)) !== JSON.stringify(argumentsIn(englishEntries.get(key)))
@@ -107,7 +108,7 @@ describe('i18n resources', () => {
   });
 
   it('preserves product names in the new locale rule titles', () => {
-    for (const resource of [frFR, deDE, esES]) {
+    for (const resource of [frFR, deDE, esES, itIT]) {
       for (const [id, name] of [
         ['app.slack-cache', 'Slack'],
         ['app.chatgpt-cache', 'Codex'],
@@ -125,7 +126,7 @@ describe('i18n resources', () => {
   });
 
   it('preserves literal filesystem names in translated examples and safety descriptions', () => {
-    for (const resource of [frFR, deDE, esES]) {
+    for (const resource of [frFR, deDE, esES, itIT]) {
       expect(resource.storageScanExclusions.namePlaceholder).toContain('node_modules');
       for (const [id, literal] of [
         ['project.composer-build-artifacts', 'composer.json'],
@@ -161,6 +162,7 @@ describe('i18n resources', () => {
       [LANGUAGE_IDS.frFR]: 'Ouvrir',
       [LANGUAGE_IDS.deDE]: 'Öffnen',
       [LANGUAGE_IDS.esES]: 'Abrir',
+      [LANGUAGE_IDS.itIT]: 'Apri',
     };
 
     for (const locale of i18n.global.availableLocales) {
@@ -171,7 +173,7 @@ describe('i18n resources', () => {
 
   it('matches supported system languages and falls back to English', () => {
     expect(LanguageService.resolveSupportedLanguage(['zh-Hans-CN', 'en-US'])).toBe(LANGUAGE_IDS.zhCN);
-    expect(LanguageService.resolveSupportedLanguage(['it-IT', 'en-GB'])).toBe(LANGUAGE_IDS.enUS);
+    expect(LanguageService.resolveSupportedLanguage(['sv-SE', 'en-GB'])).toBe(LANGUAGE_IDS.enUS);
     expect(LanguageService.resolveSupportedLanguage(['zh-Hant-HK', 'en-US'])).toBe(LANGUAGE_IDS.zhTW);
     expect(LanguageService.resolveSupportedLanguage(['ja-JP'])).toBe(LANGUAGE_IDS.jaJP);
     expect(LanguageService.resolveSupportedLanguage(['ko-KR', 'en-US'])).toBe(LANGUAGE_IDS.koKR);
@@ -199,6 +201,9 @@ describe('i18n resources', () => {
     ['es-ES', LANGUAGE_IDS.esES],
     ['es-MX', LANGUAGE_IDS.esES],
     ['es', LANGUAGE_IDS.esES],
+    ['it-IT', LANGUAGE_IDS.itIT],
+    ['it-CH', LANGUAGE_IDS.itIT],
+    ['it', LANGUAGE_IDS.itIT],
   ])('detects %s ahead of a secondary English preference', (language, expected) => {
     expect(LanguageService.resolveSupportedLanguage([language, 'en-US'])).toBe(expected);
   });
@@ -207,6 +212,7 @@ describe('i18n resources', () => {
     [LANGUAGE_IDS.frFR, 'Ouvrir', '0 fichier', '1 fichier', '2 fichiers'],
     [LANGUAGE_IDS.deDE, 'Öffnen', '0 Dateien', '1 Datei', '2 Dateien'],
     [LANGUAGE_IDS.esES, 'Abrir', '0 archivos', '1 archivo', '2 archivos'],
+    [LANGUAGE_IDS.itIT, 'Apri', '0 file', '1 file', '2 file'],
   ] as const)('switches to %s and renders counts without fallback', (locale, open, zero, one, two) => {
     const documentStub = { documentElement: { lang: '' } };
     vi.stubGlobal('document', documentStub);

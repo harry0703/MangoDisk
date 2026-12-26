@@ -27,7 +27,7 @@ impl NativeLabels {
     }
     pub fn for_locale(locale: &str) -> Self {
         let locale = supported_locale(locale);
-        static MESSAGES: OnceLock<[Value; 11]> = OnceLock::new();
+        static MESSAGES: OnceLock<[Value; 12]> = OnceLock::new();
         let values = MESSAGES.get_or_init(|| {
             [
                 include_str!("../../../src/locales/en-US.json"),
@@ -41,6 +41,7 @@ impl NativeLabels {
                 include_str!("../../../src/locales/fr-FR.json"),
                 include_str!("../../../src/locales/de-DE.json"),
                 include_str!("../../../src/locales/es-ES.json"),
+                include_str!("../../../src/locales/it-IT.json"),
             ]
             .map(|text| serde_json::from_str(text).expect("validated locale resource"))
         });
@@ -55,6 +56,7 @@ impl NativeLabels {
             "fr-FR" => 8,
             "de-DE" => 9,
             "es-ES" => 10,
+            "it-IT" => 11,
             _ => 0,
         };
         Self {
@@ -88,6 +90,7 @@ fn supported_locale(locale: &str) -> &'static str {
         ("fr", "fr-FR"),
         ("de", "de-DE"),
         ("es", "es-ES"),
+        ("it", "it-IT"),
         ("en", "en-US"),
     ] {
         if locale == prefix || locale.starts_with(&format!("{prefix}-")) {
@@ -104,7 +107,7 @@ mod tests {
     fn runtime_prompts_are_complete_in_every_supported_locale() {
         for locale in [
             "en-US", "zh-CN", "zh-TW", "ja-JP", "ko-KR", "tr-TR", "pt-BR", "ru-RU", "fr-FR",
-            "de-DE", "es-ES",
+            "de-DE", "es-ES", "it-IT",
         ] {
             let labels = NativeLabels::for_locale(locale);
             for key in [
@@ -127,6 +130,7 @@ mod tests {
             ("fr-FR", "Ouvrir MangoDisk", "Réglages", "Quitter"),
             ("de-DE", "MangoDisk öffnen", "Einstellungen", "Beenden"),
             ("es-ES", "Abrir MangoDisk", "Ajustes", "Salir"),
+            ("it-IT", "Apri MangoDisk", "Impostazioni", "Esci"),
         ] {
             let labels = NativeLabels::for_locale(locale);
             assert_eq!(labels.text("/systemStatus/openMain"), open);
@@ -164,7 +168,10 @@ mod tests {
             ("french", "en-US"),
             ("desktop", "en-US"),
             ("estonian", "en-US"),
-            ("it-IT", "en-US"),
+            ("it-IT", "it-IT"),
+            ("it", "it-IT"),
+            ("it-CH", "it-IT"),
+            ("italian", "en-US"),
         ] {
             assert_eq!(NativeLabels::for_locale(input).locale, expected);
         }

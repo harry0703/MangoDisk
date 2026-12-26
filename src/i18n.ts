@@ -5,6 +5,7 @@ import deDE from '@/locales/modules/de-de';
 import enUS from '@/locales/modules/en-us';
 import esES from '@/locales/modules/es-es';
 import frFR from '@/locales/modules/fr-fr';
+import itIT from '@/locales/modules/it-it';
 import jaJP from '@/locales/modules/ja-jp';
 import koKR from '@/locales/modules/ko-kr';
 import ptBR from '@/locales/modules/pt-br';
@@ -65,6 +66,7 @@ export const i18n = createI18n<[MessageSchema], SupportedLocale, false>({
     [LANGUAGE_IDS.frFR]: frFR,
     [LANGUAGE_IDS.deDE]: deDE,
     [LANGUAGE_IDS.esES]: esES,
+    [LANGUAGE_IDS.itIT]: itIT,
   },
 });
 
@@ -77,6 +79,7 @@ if (import.meta.hot) {
       './locales/modules/en-us',
       './locales/modules/es-es',
       './locales/modules/fr-fr',
+      './locales/modules/it-it',
       './locales/modules/ja-jp',
       './locales/modules/ko-kr',
       './locales/modules/pt-br',
@@ -91,6 +94,7 @@ if (import.meta.hot) {
         LANGUAGE_IDS.enUS,
         LANGUAGE_IDS.esES,
         LANGUAGE_IDS.frFR,
+        LANGUAGE_IDS.itIT,
         LANGUAGE_IDS.jaJP,
         LANGUAGE_IDS.koKR,
         LANGUAGE_IDS.ptBR,

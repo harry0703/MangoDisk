@@ -195,8 +195,8 @@ mod tests {
     fn confirmed_idle_and_failed_sampling_never_share_a_display_value() {
         use mangodisk_platform::system_resources::cpu::details::CpuFrequencyActivity;
         for locale in [
-            "en-US", "zh-CN", "zh-TW", "ja-JP", "ko-KR", "de-DE", "es-ES", "fr-FR", "pt-BR",
-            "ru-RU", "tr-TR",
+            "en-US", "zh-CN", "zh-TW", "ja-JP", "ko-KR", "de-DE", "es-ES", "fr-FR", "it-IT",
+            "pt-BR", "ru-RU", "tr-TR",
         ] {
             let labels = Labels::for_locale(locale);
             let mut values = readings();
@@ -242,8 +242,8 @@ mod tests {
     #[test]
     fn frequency_units_and_core_classes_keep_their_meaning() {
         for locale in [
-            "en-US", "zh-CN", "zh-TW", "ja-JP", "ko-KR", "de-DE", "es-ES", "fr-FR", "pt-BR",
-            "ru-RU", "tr-TR",
+            "en-US", "zh-CN", "zh-TW", "ja-JP", "ko-KR", "de-DE", "es-ES", "fr-FR", "it-IT",
+            "pt-BR", "ru-RU", "tr-TR",
         ] {
             let labels = Labels::for_locale(locale);
             for (id, expected, marker) in [
@@ -300,8 +300,8 @@ mod tests {
             ),
         ] {
             for locale in [
-                "en-US", "zh-CN", "zh-TW", "ja-JP", "ko-KR", "de-DE", "es-ES", "fr-FR", "pt-BR",
-                "ru-RU", "tr-TR",
+                "en-US", "zh-CN", "zh-TW", "ja-JP", "ko-KR", "de-DE", "es-ES", "fr-FR", "it-IT",
+                "pt-BR", "ru-RU", "tr-TR",
             ] {
                 let labels = Labels::for_locale(locale);
                 let mut values = readings();

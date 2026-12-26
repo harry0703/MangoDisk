@@ -22,6 +22,7 @@ describe('volume capacity platform hint', () => {
     ['fr-FR', '100.00 GB disponibles / 500.00 GB'],
     ['de-DE', '100.00 GB verfügbar / 500.00 GB'],
     ['es-ES', '100.00 GB libres / 500.00 GB'],
+    ['it-IT', '100.00 GB liberi / 500.00 GB'],
   ] as const)('describes available disk space in %s', (locale, expected) => {
     const previousLocale = i18n.global.locale.value;
     i18n.global.locale.value = locale;
