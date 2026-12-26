@@ -102,10 +102,12 @@ mod tests {
         for row in &rows {
             assert!(!row.interface.id.is_empty());
             assert!(identities.insert(&row.interface.id));
-            if row.interface.connected && row.interface.physical {
+            if row.interface.connected
+                && (row.interface.physical || row.interface.default_route_metric.is_some())
+            {
                 assert!(
                     row.counters.is_some(),
-                    "connected physical interface needs counters"
+                    "connected physical or routed interface needs counters"
                 );
             }
         }

@@ -83,7 +83,8 @@ addresses are not diagnostic fields.
 ## Network source selection
 
 A connected manual interface takes priority. When it disconnects or disappears,
-Core temporarily uses the automatic physical/default-route selection policy;
+Core temporarily uses the automatic physical/default-route selection policy (falling
+back to a routed virtual link only when no connected physical link exists);
 the saved preference remains unchanged. A stable return restores the manual
 interface. Background source changes require matching successful observations
 at least one second apart, with no gap over five seconds. Failed enumeration,

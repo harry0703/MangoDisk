@@ -1,11 +1,13 @@
 use std::{
-    collections::HashMap,
+    collections::{HashMap, HashSet},
     ptr,
     time::{Duration, Instant},
 };
 
 #[path = "windows_changes.rs"]
 mod changes;
+#[path = "windows_ip_counters.rs"]
+mod ip_counters;
 
 use windows_sys::Win32::{
     NetworkManagement::{
@@ -118,6 +120,7 @@ pub struct Reader {
     subscription: Option<changes::Subscription>,
     registration_attempted: bool,
     route_failed: bool,
+    ip_counters: ip_counters::FallbackState,
 }
 impl Reader {
     pub fn read(&mut self) -> PlatformResult<Vec<InterfaceSample>> {
@@ -176,6 +179,8 @@ impl Reader {
             self.addresses_refreshed = Some((now, epoch));
         }
         let routes = &self.routes;
+        let addresses = &self.addresses;
+        let ip_counters = &mut self.ip_counters;
         let mut table: *mut MIB_IF_TABLE2 = ptr::null_mut();
         unsafe {
             if GetIfTable2(&mut table) != 0 || table.is_null() {
@@ -187,8 +192,32 @@ impl Reader {
             let _owned = Table(table.cast());
             let rows =
                 std::slice::from_raw_parts((*table).Table.as_ptr(), (*table).NumEntries as usize);
+            let mut fallback_candidates = rows
+                .iter()
+                .filter(|row| row.InterfaceAndOperStatusFlags._bitfield & 2 == 0)
+                .filter_map(|row| {
+                    let physical = row.InterfaceAndOperStatusFlags._bitfield & 1 != 0;
+                    let connected = row.OperStatus == IfOperStatusUp;
+                    let metric = routes.get(&row.InterfaceIndex).copied()?;
+                    ip_counters::needs_fallback(
+                        connected,
+                        physical,
+                        true,
+                        row.InOctets,
+                        row.OutOctets,
+                    )
+                    .then_some((metric, row.InterfaceIndex))
+                })
+                .collect::<Vec<_>>();
+            ip_counters::cap_candidates(&mut fallback_candidates);
+            let fallback_set = fallback_candidates
+                .iter()
+                .map(|(_, index)| *index)
+                .collect::<HashSet<_>>();
+            ip_counters.retain_candidates(&fallback_set);
             Ok(rows
                 .iter()
+                .filter(|row| row.InterfaceAndOperStatusFlags._bitfield & 2 == 0)
                 .map(|row| {
                     let physical = row.InterfaceAndOperStatusFlags._bitfield & 1 != 0;
                     let kind = match (physical, row.Type) {
@@ -204,12 +233,28 @@ impl Reader {
                         .iter()
                         .map(|byte| format!("{byte:02x}"))
                         .collect::<String>();
+                    let counters = if connected {
+                        let resolved = if fallback_set.contains(&row.InterfaceIndex) {
+                            ip_counters.resolve(row.InterfaceIndex, row.InOctets, row.OutOctets)
+                        } else {
+                            Some((row.InOctets, row.OutOctets))
+                        };
+                        resolved.map(|(received, transmitted)| NetworkCounters {
+                            received,
+                            transmitted,
+                            receive_link_bps: (row.ReceiveLinkSpeed > 0)
+                                .then_some(row.ReceiveLinkSpeed),
+                            transmit_link_bps: (row.TransmitLinkSpeed > 0)
+                                .then_some(row.TransmitLinkSpeed),
+                        })
+                    } else {
+                        None
+                    };
                     InterfaceSample {
                         interface: NetworkInterface {
                             details: Some(NetworkInterfaceDetails {
                                 wifi: None,
-                                addresses: self
-                                    .addresses
+                                addresses: addresses
                                     .get(&row.InterfaceIndex)
                                     .cloned()
                                     .unwrap_or_default(),
@@ -237,14 +282,7 @@ impl Reader {
                             physical,
                             default_route_metric: routes.get(&row.InterfaceIndex).copied(),
                         },
-                        counters: connected.then_some(NetworkCounters {
-                            received: row.InOctets,
-                            transmitted: row.OutOctets,
-                            receive_link_bps: (row.ReceiveLinkSpeed > 0)
-                                .then_some(row.ReceiveLinkSpeed),
-                            transmit_link_bps: (row.TransmitLinkSpeed > 0)
-                                .then_some(row.TransmitLinkSpeed),
-                        }),
+                        counters,
                     }
                 })
                 .collect())
