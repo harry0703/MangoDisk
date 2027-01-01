@@ -15,6 +15,7 @@ const expectedLocaleIds = new Set([
   'tr-tr',
   'zh-cn',
   'zh-tw',
+  'vi-vn',
 ]);
 const maximumApplicationChunkBytes = 300 * 1024;
 // Allow a small raw-size margin for localized scan, monitoring and disk-capacity guidance while
@@ -116,6 +117,8 @@ const maximumLocaleGzipBytes = 60 * 1024;
 // Cached-reading and observation-time hints add two localized strings.
 // Round only exceeded measured locale sizes to 32 raw / 16 gzip bytes.
 const localeChunkLimitOverrides = new Map([
+  // Vietnamese measures 325,680 raw / 62,260 gzip bytes.
+  ['vi-vn', { bytes: 325_760, gzipBytes: 62_336 }],
   // SystemTemp and administrator restart add six strings per locale. Measured
   // de/es/fr/ja/ko/pt/ru raw sizes: 318229/320136/328638/342040/312385/313458/413113.
   // The shared elevation notice adds three strings. Largest measured raw/gzip
