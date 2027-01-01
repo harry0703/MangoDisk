@@ -12,10 +12,11 @@ import koKR from '@/locales/ko-KR.json';
 import ptBR from '@/locales/pt-BR.json';
 import ruRU from '@/locales/ru-RU.json';
 import trTR from '@/locales/tr-TR.json';
+import viVN from '@/locales/vi-VN.json';
 import zhCN from '@/locales/zh-CN.json';
 import zhTW from '@/locales/zh-TW.json';
 
-const localeResources = [zhCN, zhTW, jaJP, koKR, ruRU, enUS, trTR, ptBR, frFR, deDE, esES];
+const localeResources = [zhCN, zhTW, jaJP, koKR, ruRU, enUS, trTR, ptBR, frFR, deDE, esES, viVN];
 
 function leafKeys(value: unknown, prefix = ''): string[] {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return [prefix];
@@ -161,6 +162,7 @@ describe('i18n resources', () => {
       [LANGUAGE_IDS.frFR]: 'Ouvrir',
       [LANGUAGE_IDS.deDE]: 'Öffnen',
       [LANGUAGE_IDS.esES]: 'Abrir',
+      [LANGUAGE_IDS.viVN]: 'Mở',
     };
 
     for (const locale of i18n.global.availableLocales) {

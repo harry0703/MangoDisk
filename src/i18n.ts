@@ -10,6 +10,7 @@ import koKR from '@/locales/modules/ko-kr';
 import ptBR from '@/locales/modules/pt-br';
 import ruRU from '@/locales/modules/ru-ru';
 import trTR from '@/locales/modules/tr-tr';
+import viVN from '@/locales/modules/vi-vn';
 import zhCN from '@/locales/modules/zh-cn';
 import zhTW from '@/locales/modules/zh-tw';
 
@@ -61,6 +62,7 @@ export const i18n = createI18n<[MessageSchema], SupportedLocale, false>({
     [LANGUAGE_IDS.ruRU]: ruRU,
     [LANGUAGE_IDS.enUS]: enUS,
     [LANGUAGE_IDS.trTR]: trTR,
+    [LANGUAGE_IDS.viVN]: viVN,
     [LANGUAGE_IDS.ptBR]: ptBR,
     [LANGUAGE_IDS.frFR]: frFR,
     [LANGUAGE_IDS.deDE]: deDE,
@@ -82,6 +84,7 @@ if (import.meta.hot) {
       './locales/modules/pt-br',
       './locales/modules/ru-ru',
       './locales/modules/tr-tr',
+      './locales/modules/vi-vn',
       './locales/modules/zh-cn',
       './locales/modules/zh-tw',
     ],
@@ -96,6 +99,7 @@ if (import.meta.hot) {
         LANGUAGE_IDS.ptBR,
         LANGUAGE_IDS.ruRU,
         LANGUAGE_IDS.trTR,
+        LANGUAGE_IDS.viVN,
         LANGUAGE_IDS.zhCN,
         LANGUAGE_IDS.zhTW,
       ];

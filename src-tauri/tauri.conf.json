@@ -75,7 +75,8 @@
           "SimpChinese",
           "TradChinese",
           "Korean",
-          "Russian"
+          "Russian",
+          "Vietnamese"
         ],
         "sidebarImage": "icons/nsis/installer-sidebar.bmp",
         "uninstallerHeaderImage": "icons/nsis/installer-header.bmp",
